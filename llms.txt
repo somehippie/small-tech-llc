@@ -27,6 +27,7 @@ Inquiries go by email to pbonaccorsi@gmail.com: say what you're working on and w
 - [Credit card strategy](https://somehippie.github.io/small-tech-llc/services.html#svc-credit-cards): Personal Finance. The card, or combination of cards, that fits how you actually spend.
 - [Bills and the cost of living](https://somehippie.github.io/small-tech-llc/services.html#svc-bills): Personal Finance. A plan for annual bills, and spending less on food, travel and housing.
 - [Housing, jobs and commuting](https://somehippie.github.io/small-tech-llc/services.html#svc-housing): Personal Finance. An affordable place to live, a job where you want to be, and the commute that fits.
+- [Resumes and staffing-agency job hunting](https://somehippie.github.io/small-tech-llc/services.html#svc-job-hunting): Personal Finance. A resume tailored to each role, and a plan for working with staffing agencies.
 - [Home-buying math](https://somehippie.github.io/small-tech-llc/services.html#svc-home-buying): Personal Finance. Mortgage, rent-vs-buy and investment calculations.
 - [Hobbies and life coaching](https://somehippie.github.io/small-tech-llc/services.html#svc-hobbies): Getting started with something new.
 - [Home and garden](https://somehippie.github.io/small-tech-llc/services.html#svc-home-garden): Home maintenance, gardening and house plants, and hot tub care.

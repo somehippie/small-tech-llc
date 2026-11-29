@@ -32,7 +32,7 @@ Mono eyebrow labels with a dash, uppercase tracked kickers, 01 to 04 numbering, 
 
 ## Voice
 
-Plain, specific, a little dry; first person singular, sentence case. Keep existing copy unless asked. Never mention Paolo's other businesses on this site.
+Plain, specific, a little dry; first person singular, sentence case. Keep existing copy unless asked. Never mention Paolo's other businesses on this site, with one exception: the Home-buying math service links to his real estate site, and that line must carry his name and CA DRE number.
 
 ## Workflow
 
