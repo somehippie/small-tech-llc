@@ -34,7 +34,7 @@ Inquiries go by email to pbonaccorsi@gmail.com: say what you're working on and w
 
 ## Published artifacts
 
-- [Monthly Rotation - Music Calendar](https://somehippie.github.io/playlists/): a monthly playlist calendar, refreshed every Monday from Spotify. Source: [GitHub](https://github.com/somehippie/playlists)
+- [Monthly Rotation - Music Calendar](https://somehippie.github.io/playlists/): a monthly playlist calendar, refreshed every Monday from Spotify. Also has an app for Android and iPhone. Source: [GitHub](https://github.com/somehippie/playlists)
 - [Privacy Curtain](https://github.com/somehippie/privacy-curtain): a Windows privacy screen for when an AI is driving the PC: it hides the screen and blocks the physical keyboard and mouse while the AI keeps working, with phone alerts, a fail-open design and a live weather and system display. MIT-licensed.
 - [Fremont ballot measures, November 2026](https://claude.ai/artifact/615UaKHforP1SSn8RsK7M7): a plain-language voter guide with both sides of all 15 measures, kept as a record.
 

@@ -368,3 +368,16 @@
     execute: function(input){ return Promise.resolve(out(form.fillBrief(input))); }
   });
 })();
+
+/* "this site" on Web presence: you're already here, so it says so for two seconds instead of going anywhere. No motion. */
+(function(){
+  document.querySelectorAll('.here-link').forEach(function(b){
+    var label = b.textContent, live = b.nextElementSibling, t;
+    b.addEventListener('click', function(){
+      b.textContent = "you're here";
+      if (live) live.textContent = "You're here.";
+      clearTimeout(t);
+      t = setTimeout(function(){ b.textContent = label; if (live) live.textContent = ''; }, 2000);
+    });
+  });
+})();

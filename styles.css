@@ -103,6 +103,11 @@ section .flow > * + * { margin-top: var(--space-4); }
 .artifact-facts, .service-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-1) var(--space-4); max-width: 52ch; }
 .artifact-facts dt, .service-facts dt { color: var(--ink-faint); }
 .artifact-facts dd, .service-facts dd { margin: 0; text-wrap: pretty; }
+.artifact-facts a, .service-facts a { padding-block: var(--space-1); }
+/* "this site" on Web presence: looks like a link, stays put, and says so. Plain text without scripts. */
+[data-flavor] .here-link { font: inherit; color: var(--accent); background: none; border: 0; padding: var(--space-1) 0; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: pointer; }
+[data-flavor] .here-link:hover { color: var(--accent-ink); }
+html:not(.js) .here-link { color: inherit; text-decoration: none; cursor: auto; pointer-events: none; }
 .artifact-foot { padding-top: var(--space-2); display: flex; flex-wrap: wrap; gap: var(--space-3); }
 .artifacts-note { margin-top: var(--space-3); color: var(--ink-faint); text-align: right; max-width: none; }
 [data-flavor] .artifacts-note a { color: var(--ink-faint); text-decoration: underline; }
