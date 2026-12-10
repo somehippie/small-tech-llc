@@ -1,6 +1,6 @@
 # Small Tech LLC
 
-> Paolo Bonaccorsi's one-person practice in Fremont, California, across creative direction, AI training and personal finance. Direction means he shapes the work with you; coaching means you learn to do it yourself. The common thread is separating signal from noise.
+> Paolo Bonaccorsi's one-person practice in Fremont, California, across creative direction, AI training and personal finance. Direction means he shapes the work with you; coaching means you learn to do it yourself. The common thread is separating signal from noise. The AI work is for business, operations and creative thinking; he doesn't teach AI image or video generation, and leaves flyers, graphics, music and art to humans.
 
 Inquiries go by email to pbonaccorsi@gmail.com: say what you're working on and what's not working about it. The site has no logins and no forms that submit anywhere; the brief on the home page only drafts an email for the person to send. In browsers with WebMCP, the pages expose small_tech_contact, small_tech_services and, on the home page, small_tech_draft_inquiry, which drafts but never sends.
 
