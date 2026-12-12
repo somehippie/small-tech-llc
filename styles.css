@@ -89,7 +89,7 @@ section .flow > * + * { margin-top: var(--space-4); }
 
 /* ---- artifacts and services: ruled entries, not boxes ---- */
 .artifacts, .services { display: grid; }
-.artifact, .service {
+.artifact, .service, .network-entry {
   display: grid; gap: var(--space-4);
   padding-block: var(--space-8); border-top: 1px solid var(--rule);
 }
@@ -97,7 +97,7 @@ section .flow > * + * { margin-top: var(--space-4); }
 .artifact-head, .service-head { display: flex; flex-direction: column; gap: var(--space-2); }
 .artifact-tag, .service-tag { display: flex; align-items: center; gap: var(--space-2); color: var(--ink-faint); }
 .artifact-tag .knob, .service-tag .knob { width: var(--space-3); height: var(--space-3); flex: none; border-radius: var(--radius-knob); background: var(--ch); }
-.artifact h3, .service h3 { text-wrap: balance; max-width: 24ch; }
+.artifact h3, .service h3, .network-entry h3 { text-wrap: balance; max-width: 24ch; }
 .artifact-body, .service-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
 .artifact-desc, .service-desc { color: var(--ink-soft); }
 .artifact-facts, .service-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-1) var(--space-4); max-width: 52ch; }
@@ -243,7 +243,7 @@ textarea.input { resize: vertical; }
   }
   .hero-photo { aspect-ratio: 4 / 5; }
   .section-grid { grid-template-columns: 5fr 7fr; gap: var(--space-12); align-items: start; }
-  .artifact, .service { grid-template-columns: 5fr 7fr; gap: var(--space-12); }
+  .artifact, .service, .network-entry { grid-template-columns: 5fr 7fr; gap: var(--space-12); }
   .brief { grid-template-columns: 7fr 5fr; gap: var(--space-12); align-items: start; }
   .brief-preview { position: sticky; top: var(--space-6); }
 }
@@ -257,6 +257,6 @@ textarea.input { resize: vertical; }
   .wrap { max-width: none; }
   section, .hero, .page-intro { padding-block: var(--space-6); }
   .services, .artifacts { display: block; }
-  .service, .artifact { break-inside: avoid; }
+  .service, .artifact, .network-entry { break-inside: avoid; }
   .brief-preview { position: static; }
 }

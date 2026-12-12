@@ -41,7 +41,7 @@ the brief stay hidden and the plain email button does the job.
 
 | Feature | Where | How it works |
 |---|---|---|
-| Menu console | `services.html` | Solo a practice or group and search the menu. Words match from their start. The address keeps the filter (`?solo=ai&q=files`), so a filtered menu can be shared. `/` jumps to the search box. "Print this menu" prints what is showing, in the light theme. |
+| Menu console | `services.html` | Solo a practice or group and search the menu. Words match from their start. The address keeps the filter (`?solo=ai&q=files`), so a filtered menu can be shared. `/` jumps to the search box. "Print this menu" prints what is showing, in the light theme. The Network section at the end isn't part of the menu: it isn't counted and it hides while a filter is on. |
 | Ask about this | `services.html` | Each service links to the brief with that service already picked (`index.html?about=credit-cards#contact`). |
 | The brief | `index.html#contact` | A few choices and two short answers become an email the visitor reads, then sends from their own app, or copies. Links can pre-fill it: `?about=`, `?practice=`, `?when=`, `?q=`. |
 | On-device subject line | the brief | Shows only where Chrome's built-in Summarizer is already on the computer. It never starts the model download, and the text never leaves the browser. |

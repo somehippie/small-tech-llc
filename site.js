@@ -96,6 +96,7 @@
   var empty = panel.querySelector('.menu-empty');
   var emptyLink = empty ? empty.querySelector('a') : null;
   var print = panel.querySelector('.menu-print');
+  var network = document.getElementById('network');
   var texts = services.map(function(s){ return s.textContent.replace(/\s+/g, ' ').toLowerCase(); });
   // Words match from their start, so "tub" finds "hot tub" but not "YouTube".
   function finds(text, term){ return new RegExp('(^|[^a-z0-9])' + term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(text); }
@@ -115,6 +116,7 @@
       if (match) shown++;
     });
     sections.forEach(function(sec){ sec.hidden = !sec.querySelector('.service[data-practice]:not([hidden])'); });
+    if (network) network.hidden = solo !== 'all' || terms.length > 0;
     buttons.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-solo') === solo ? 'true' : 'false'); });
     count.textContent = shown === services.length ? services.length + ' services' : 'Showing ' + shown + ' of ' + services.length + ' services';
     if (empty) empty.hidden = shown !== 0;

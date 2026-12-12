@@ -32,6 +32,15 @@ Inquiries go by email to pbonaccorsi@gmail.com: say what you're working on and w
 - [Hobbies and life coaching](https://somehippie.github.io/small-tech-llc/services.html#svc-hobbies): Getting started with something new.
 - [Home and garden](https://somehippie.github.io/small-tech-llc/services.html#svc-home-garden): Home maintenance, gardening and house plants, and hot tub care.
 
+## Network
+
+People Paolo brings in when a project needs more than him. Each works independently; he makes the introduction.
+
+- Arjun Atwal: real estate agent at Realty ONE Group, backed by builders and general contractors
+- David Bonaccorsi: attorney and partner at Bernard, Balgley & Bonaccorsi in Newark (land use and real estate, business and contract law, civil litigation)
+- Mechanics for Chrysler and BMW cars, BMW motorcycles and most other motorcycle brands, especially Harley-Davidson
+- Joyride Rentals, San Jose: private drivers and luxury rentals
+
 ## Published artifacts
 
 - [Monthly Rotation - Music Calendar](https://somehippie.github.io/playlists/): a monthly playlist calendar, refreshed every Monday from Spotify. Also has an app for Android and iPhone. Source: [GitHub](https://github.com/somehippie/playlists)
