@@ -102,6 +102,7 @@
   function finds(text, term){ return new RegExp('(^|[^a-z0-9])' + term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(text); }
   var params = new URLSearchParams(location.search);
   var solo = params.get('solo') || 'all';
+  if (solo === 'teams') solo = 'pgm'; // the group was called For teams until Dec 2026; old links still work
   if (!buttons.some(function(b){ return b.getAttribute('data-solo') === solo; })) solo = 'all';
   search.value = params.get('q') || '';
 
@@ -336,9 +337,9 @@
   register({
     name: 'small_tech_services',
     title: 'Search the Small Tech menu',
-    description: 'Lists the services Small Tech LLC offers, optionally filtered by practice (cd = Creative Direction, ai = AI Training, fin = Personal Finance, or teams, life, home) or by words to match. Read-only.',
+    description: 'Lists the services Small Tech LLC offers, optionally filtered by practice (cd = Creative Direction, ai = AI Training, fin = Personal Finance, pgm = Program management, or the groups life and home) or by words to match. Read-only.',
     inputSchema: { type: 'object', properties: {
-      practice: { type: 'string', enum: ['cd', 'ai', 'fin', 'teams', 'life', 'home'], description: 'Only services in this practice or group' },
+      practice: { type: 'string', enum: ['cd', 'ai', 'fin', 'pgm', 'life', 'home'], description: 'Only services in this practice or group' },
       query: { type: 'string', description: 'Words to look for in a service title or description' }
     } },
     annotations: { readOnlyHint: true },
