@@ -13,19 +13,30 @@ channel knobs, engraved labels. One typeface, Archivo, does all the work, and
 its width axis is the voice: expanded for headlines, condensed for labels and
 buttons. Pine is the only accent.
 
-The four practices sit in a ChannelStrip, laid out like channels on a desk, one
-soloed at a time. Each practice keeps its own channel colour. The solo bar
-sliding in when you pick a channel is the only motion on the page.
+The home page leads with one core service, AI coaching for real life, and is
+written for people skimming on a phone, most of them arriving from Instagram.
+The headline, the line under it and both buttons fit the first screen; every
+heading says what its section holds, so the headings alone tell the story. In
+order: the hero; "What we can work on", six ruled entries that each open their
+part of the full menu, filtered, starting at its count (`services.html?solo=fin#menu-count`); "How it works" in
+three steps named in words, not numbers; the artifacts; who you'd be working
+with, ending in the practices' ChannelStrip; and the brief.
+
+The practices sit in a ChannelStrip, laid out like channels on a desk, one
+soloed at a time (AI Training, to start). Each practice keeps its own channel
+colour. The solo bar sliding in when you pick a channel is the only motion on
+the page.
 
 The hero photograph is The Orb, a perforated pavilion, shot by Paolo
-Bonaccorsi, shown in a framed panel beside the headline with its credit as a
-caption. Below the hero, every section shares one grid: the heading in a
-narrower left column, the content in the right. Artifacts are ruled entries
-in that grid rather than boxed cards.
+Bonaccorsi, with its credit as a caption: a 2:1 band under the buttons on
+phones, a 4:5 panel beside the headline on wider screens. The masthead keeps the
+theme switch beside the wordmark on phones, so the four links fit one row.
 
 The Artifacts section links to plain-language guides hosted on claude.ai. Each
-card states the date its facts were last checked, so when a guide is revised,
-update that date here too. A card tied to one of the four practices carries that
+entry is short: what it is, a picture and one button, with the rest under "Show
+details"; on wider screens the three sit side by side, lined up by a subgrid.
+Each states the date its facts were last checked, so when a guide is revised,
+update that date here too. An entry tied to one of the practices carries that
 practice's channel colour as a small knob; anything else gets a plain label.
 
 The services page, `services.html`, is the full menu: the specific services

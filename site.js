@@ -10,7 +10,7 @@
       channels.forEach(function(o){ o.setAttribute('aria-pressed', o === ch ? 'true' : 'false'); });
       var m = ch.className.match(/\bch-(cd|ai|fin)\b/);
       if (menuLink && m) {
-        menuLink.href = 'services.html?solo=' + m[1];
+        menuLink.href = 'services.html?solo=' + m[1] + '#menu-count'; // lands on the filtered menu, its count first
         menuLink.textContent = 'See the ' + names[m[1]] + ' services';
       }
     });

@@ -1,12 +1,12 @@
 # Small Tech LLC
 
-> Paolo Bonaccorsi's one-person practice in Fremont, California, across creative direction, AI training and personal finance. Direction means he shapes the work with you; coaching means you learn to do it yourself. The common thread is separating signal from noise. The AI work is for business, operations and creative thinking; he doesn't teach AI image or video generation, and leaves flyers, graphics, music and art to humans.
+> AI coaching for real life: Paolo Bonaccorsi, in Fremont, California, finds the AI tools worth using for your work, money, home and hobbies, sets them up with you, and teaches you to use them yourself. His one-person practice also covers creative direction and personal finance. Direction means he shapes the work with you; coaching means you learn to do it yourself. The common thread is separating signal from noise. The AI work is for business, operations and creative thinking; he doesn't teach AI image or video generation, and leaves flyers, graphics, music and art to humans.
 
 Inquiries go by email to pbonaccorsi@gmail.com: say what you're working on and what's not working about it. The site has no logins and no forms that submit anywhere; the brief on the home page only drafts an email for the person to send. In browsers with WebMCP, the pages expose small_tech_contact, small_tech_services and, on the home page, small_tech_draft_inquiry, which drafts but never sends.
 
 ## Pages
 
-- [Home](https://somehippie.github.io/small-tech-llc/): the practice, published artifacts, background and the brief
+- [Home](https://somehippie.github.io/small-tech-llc/): the core service, what we can work on (each part opens its place in the full menu), how it works, published artifacts, background and the practice, and the brief
 - [Services](https://somehippie.github.io/small-tech-llc/services.html): the full menu, sorted into engagements, direction and coaching
 
 ## Engagements
