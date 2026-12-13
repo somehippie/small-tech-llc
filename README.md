@@ -7,7 +7,7 @@ personal finance and creative direction.
 
 ## About
 
-A two-page static site built on the "st" flavor of Paolo Bonaccorsi's design
+A three-page static site built on the "st" flavor of Paolo Bonaccorsi's design
 system. The character comes from a mixing desk: a grey faceplate, colour-coded
 channel knobs, engraved labels. One typeface, Archivo, does all the work, and
 its width axis is the voice: expanded for headlines, condensed for labels and
@@ -17,19 +17,29 @@ The four practices sit in a ChannelStrip, laid out like channels on a desk, one
 soloed at a time. Each practice keeps its own channel colour. The solo bar
 sliding in when you pick a channel is the only motion on the page.
 
-The hero photograph is The Orb, a perforated pavilion, shot by Paolo
-Bonaccorsi, shown in a framed panel beside the headline with its credit as a
-caption. Below the hero, every section shares one grid: the heading in a
-narrower left column, the content in the right. Artifacts are ruled entries
-in that grid rather than boxed cards.
+The home page is the main message on one short page, for people skimming on a
+phone: the hero, the practice, where this comes from, and how to start a
+conversation. The three practices named in the hero's first line each open
+their part of the menu (`services.html?solo=cd#menu-count`). The brief stays
+folded under its heading until someone opens it or arrives to fill it in. The
+deeper material has its own pages: the full menu, and the published artifacts.
 
-The Artifacts section links to plain-language guides hosted on claude.ai. Each
-card states the date its facts were last checked, so when a guide is revised,
-update that date here too. A card tied to one of the four practices carries that
-practice's channel colour as a small knob; anything else gets a plain label.
+The hero photograph is The Orb, a perforated pavilion, shot by Paolo
+Bonaccorsi, with its credit as a caption: a 2:1 band under the buttons on
+phones, a 4:5 panel beside the headline on wider screens. Below the hero, every
+section shares one grid: the heading in a narrower left column, the content in
+the right. On phones the masthead keeps the theme switch beside the wordmark, so
+the five links fit one row.
+
+The artifacts page, `artifacts.html`, links to plain-language guides hosted on
+claude.ai and to open-source tools. Artifacts are ruled entries rather than
+boxed cards. Each states the date its facts were last checked, so when a guide
+is revised, update that date here too. An entry tied to one of the practices
+carries that practice's channel colour as a small knob; anything else gets a
+plain label.
 
 The services page, `services.html`, is the full menu: the specific services
-under the two ways of working, direction and coaching. It shares the home page's
+under the two ways of working, direction and coaching. All pages share the
 masthead, footer, theme switch and stylesheets. Services are ruled entries like
 the artifacts and follow the same rule: a practice's knob, or a plain label.
 
@@ -42,11 +52,11 @@ the brief stay hidden and the plain email button does the job.
 | Feature | Where | How it works |
 |---|---|---|
 | Menu console | `services.html` | Solo a practice or group and search the menu. Words match from their start. The address keeps the filter (`?solo=ai&q=files`), so a filtered menu can be shared. `/` jumps to the search box. "Print this menu" prints what is showing, in the light theme. The Network section at the end isn't part of the menu: it isn't counted and it hides while a filter is on. |
-| Ask about this | `services.html` | Each service links to the brief with that service already picked (`index.html?about=credit-cards#contact`). |
-| The brief | `index.html#contact` | A few choices and two short answers become an email the visitor reads, then sends from their own app, or copies. Links can pre-fill it: `?about=`, `?practice=`, `?when=`, `?q=`. |
+| Ask about this | `services.html` | Each service links to the brief with that service already picked and the brief open (`index.html?about=credit-cards#contact`). |
+| The brief | `index.html#brief` | Folded under "Or fill in a short brief" until opened; a link with `#brief` or any pre-fill opens it. A few choices and two short answers become an email the visitor reads, then sends from their own app, or copies. Links can pre-fill it: `?about=`, `?practice=`, `?when=`, `?q=`. |
 | On-device subject line | the brief | Shows only where Chrome's built-in Summarizer is already on the computer. It never starts the model download, and the text never leaves the browser. |
-| Agent tools (WebMCP) | both pages | Feature-detected tools an AI agent in the visitor's browser can call: `small_tech_contact`, `small_tech_services`, and on the home page `small_tech_draft_inquiry`, which fills the brief but never sends. Inert in browsers without WebMCP. |
-| Structured data | both pages | schema.org JSON-LD: the business, Paolo, and the service catalog. |
+| Agent tools (WebMCP) | every page | Feature-detected tools an AI agent in the visitor's browser can call: `small_tech_contact`, `small_tech_services`, and on the home page `small_tech_draft_inquiry`, which fills the brief but never sends. Inert in browsers without WebMCP. |
+| Structured data | home and services | schema.org JSON-LD: the business, Paolo, and the service catalog. |
 | `llms.txt` | root | A plain summary of the site for AI tools, linked from the footer. |
 | `404.html` | root | GitHub Pages serves it for any missing path. |
 

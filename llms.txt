@@ -6,8 +6,9 @@ Inquiries go by email to pbonaccorsi@gmail.com: say what you're working on and w
 
 ## Pages
 
-- [Home](https://somehippie.github.io/small-tech-llc/): the practice, published artifacts, background and the brief
+- [Home](https://somehippie.github.io/small-tech-llc/): the practice, background and the brief
 - [Services](https://somehippie.github.io/small-tech-llc/services.html): the full menu, sorted into engagements, direction and coaching
+- [Published artifacts](https://somehippie.github.io/small-tech-llc/artifacts.html): the guides and open-source tools listed below, with screenshots
 
 ## Engagements
 
@@ -50,4 +51,4 @@ People Paolo brings in when a project needs more than him. Each works independen
 ## Contact
 
 - [Email Paolo](mailto:pbonaccorsi@gmail.com): the first step for any of the above
-- [The brief](https://somehippie.github.io/small-tech-llc/#contact): drafts that email in the browser; nothing is sent until the person sends it
+- [The brief](https://somehippie.github.io/small-tech-llc/#brief): drafts that email in the browser; nothing is sent until the person sends it

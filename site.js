@@ -10,7 +10,7 @@
       channels.forEach(function(o){ o.setAttribute('aria-pressed', o === ch ? 'true' : 'false'); });
       var m = ch.className.match(/\bch-(cd|ai|fin)\b/);
       if (menuLink && m) {
-        menuLink.href = 'services.html?solo=' + m[1];
+        menuLink.href = 'services.html?solo=' + m[1] + '#menu-count'; // lands on the filtered menu, its count first
         menuLink.textContent = 'See the ' + names[m[1]] + ' services';
       }
     });
@@ -162,6 +162,9 @@
   var copy = form.querySelector('.brief-copy');
   var status = form.querySelector('.brief-status');
   var subjectEdited = false;
+  // The brief stays folded under its heading until someone opens it, or arrives to fill it in.
+  var more = form.closest('details');
+  function openBrief(){ if (more && !more.open) more.open = true; }
 
   function checked(name){ var r = form.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ''; }
   function check(name, value){
@@ -239,6 +242,8 @@
   if (params.get('practice')) check('practice', params.get('practice'));
   if (params.get('when')) check('when', params.get('when'));
   if (params.get('q')) working.value = "Something I didn't see on the menu: " + params.get('q').slice(0, 200);
+  if (['about', 'practice', 'when', 'q'].some(function(k){ return params.get(k); }) || location.hash === '#brief') openBrief();
+  window.addEventListener('hashchange', function(){ if (location.hash === '#brief') openBrief(); });
 
   // The same fill, for an AI agent working in the visitor's browser (see the WebMCP block below). It never sends.
   form.fillBrief = function(d){
@@ -252,14 +257,22 @@
     if (d.start) check('when', d.start);
     if (typeof d.working_on === 'string') working.value = d.working_on.slice(0, 500);
     if (typeof d.not_working === 'string') stuck.value = d.not_working.slice(0, 500);
+    openBrief();
     update();
     return { to: EMAIL, subject: subject.value, body: body(), mailto: mailto(),
       note: 'Nothing was sent. The brief on the page now shows this draft; the person reviews it and sends it from their own email app.' };
   };
 
-  // The plain email button stays for anyone who would rather skip the brief; the brief's button becomes the main one.
+  // The plain email button stays for anyone who would rather skip the brief; once the brief is open, its button becomes the main one.
   var plain = document.querySelector('.contact-email');
-  if (plain) { plain.classList.remove('btn-primary'); plain.classList.add('btn-secondary'); }
+  function rank(){
+    if (!plain) return;
+    var open = !more || more.open;
+    plain.classList.toggle('btn-primary', !open);
+    plain.classList.toggle('btn-secondary', open);
+  }
+  if (more) more.addEventListener('toggle', rank);
+  rank();
   update();
 
   // On-device subject line: only where Chrome's built-in Summarizer is already on this computer.
@@ -316,7 +329,7 @@
       return Promise.resolve(out({
         email: 'pbonaccorsi@gmail.com',
         first_message: "Say what you're working on and what's not working about it.",
-        brief: base + 'index.html#contact',
+        brief: base + 'index.html#brief',
         location: 'Fremont, California',
         note: 'The site has no forms that submit anywhere. Inquiries go by email, sent by the person.'
       }));
