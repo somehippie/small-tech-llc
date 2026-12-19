@@ -71,3 +71,13 @@
 .st-body { font-family: var(--font-archivo); font-size: 17px; line-height: 1.6; font-weight: 400; }
 .st-label { font-family: var(--font-archivo); font-size: 14px; line-height: 1.3; font-weight: 600; letter-spacing: 0.01em; }
 .st-small { font-family: var(--font-archivo); font-size: 14px; line-height: 1.45; font-weight: 400; }
+/* Lead-in: the softer line or two that set up a display headline ("Starting a project?" before "Call me first."). */
+.st-display .lead-in { display: block; font-size: 33px; line-height: 1.2; font-weight: 600; letter-spacing: -0.005em; margin-bottom: 0.2em; }
+
+/* Phones (Dec 2026): the same voice, sized for a 390px screen, so headlines read as a statement rather than a poster.
+   Added in the Small Tech copy first; carry back to the shared system. */
+@media (max-width: 720px) {
+  .st-display { font-size: 44px; line-height: 1.04; }
+  .st-display .lead-in { font-size: 24px; line-height: 1.25; }
+  .st-h2 { font-size: 27px; line-height: 1.15; }
+}

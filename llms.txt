@@ -1,37 +1,48 @@
 # Small Tech LLC
 
-> Paolo Bonaccorsi's one-person practice in Fremont, California, across creative direction, AI training and personal finance. Direction means he shapes the work with you; coaching means you learn to do it yourself. The common thread is separating signal from noise. The AI work is for business, operations and creative thinking; he doesn't teach AI image or video generation, and leaves flyers, graphics, music and art to humans.
+> Starting a project or making a purchase? Call Paolo Bonaccorsi first. Small Tech LLC is his one-person practice in Fremont, California: he listens first, then helps people choose what fits their situation, from cars, homes and credit cards to big projects, getting organized, and work and AI. The first call is free, and only the person he helps pays him: no commissions from sellers. Underneath it is a practice across creative direction, AI training and personal finance; the common thread is separating signal from noise. The AI work is for business, operations and creative thinking; he doesn't teach AI image or video generation, and leaves flyers, graphics, music and art to humans.
 
-Inquiries go by email to pbonaccorsi@gmail.com: say what you're working on and what's not working about it. The site has no logins and no forms that submit anywhere; the brief on the home page only drafts an email for the person to send. In browsers with WebMCP, the pages expose small_tech_contact, small_tech_services and, on the home page, small_tech_draft_inquiry, which drafts but never sends.
+Reach him by email at pbonaccorsi@gmail.com or by Instagram message (https://ig.me/m/somehippie): say what you're working on and what's not working about it. The site has no logins and no forms that submit anywhere; the brief on the home page only drafts an email for the person to send. In browsers with WebMCP, the pages expose small_tech_contact, small_tech_services and, on the home page, small_tech_draft_inquiry, which drafts but never sends.
 
 ## Pages
 
-- [Home](https://somehippie.github.io/small-tech-llc/): the practice, background and the brief
-- [Services](https://somehippie.github.io/small-tech-llc/services.html): the full menu, sorted into engagements, direction and coaching
-- [Published artifacts](https://somehippie.github.io/small-tech-llc/artifacts.html): the guides and open-source tools listed below, with screenshots
+- [Home](https://somehippie.github.io/small-tech-llc/): what he helps with, how it works, who you'll talk to, and the brief
+- [The full menu](https://somehippie.github.io/small-tech-llc/services.html): every service, sorted by situation, each with a one-line summary and the full write-up
+- [About](https://somehippie.github.io/small-tech-llc/artifacts.html): where the practice comes from, and the guides and open-source tools listed below
 
-## Engagements
+## Buying a car
 
-- [AI consulting for professionals](https://somehippie.github.io/small-tech-llc/services.html#svc-ai-consulting): AI Training. Monthly work with owners and professionals putting AI to work in their business.
-- [New-laptop setup for Claude Code](https://somehippie.github.io/small-tech-llc/services.html#svc-laptop-setup): AI Training. A new laptop set up for professional work with Claude Code, with guardrails, backups and phone alerts, and a first real project done with it.
-- [Operations, QA and NPI](https://somehippie.github.io/small-tech-llc/services.html#svc-operations): Program management for data collection, QA, hardware testing and NPI teams, by the project or the month.
+- [Car buying](https://somehippie.github.io/small-tech-llc/services.html#svc-car-buying): Personal Finance. What you need the car to do, the models that fit, what they cost to own, and a fair price before talking to a dealer; mechanics he trusts for a used car.
 
-## Direction
+## Buying a home
 
-- [Artist and creator development](https://somehippie.github.io/small-tech-llc/services.html#svc-artist-development): Creative Direction. Shaping a release and finding the pocket for musicians; a theme you can run with for YouTubers.
-- [Web presence](https://somehippie.github.io/small-tech-llc/services.html#svc-web-presence): Creative Direction. A GitHub portfolio site, a Linktree landing page, and LinkedIn and GitHub profiles that point to each other.
+- [Home-buying math](https://somehippie.github.io/small-tech-llc/services.html#svc-home-buying): Personal Finance. Mortgage, rent-vs-buy and investment calculations.
+- [Housing, jobs and commuting](https://somehippie.github.io/small-tech-llc/services.html#svc-housing): Personal Finance. An affordable place to live, a job where you want to be, and the commute that fits.
 
-## Coaching
+## Credit cards and bills
 
-- [File organization and backups](https://somehippie.github.io/small-tech-llc/services.html#svc-file-organization): AI Training. Using AI to sort years of files into a structure built around how you work.
-- [AI as a hobby](https://somehippie.github.io/small-tech-llc/services.html#svc-ai-hobby): AI Training. Which tools are worth your time and a first project to build.
 - [Credit card strategy](https://somehippie.github.io/small-tech-llc/services.html#svc-credit-cards): Personal Finance. The card, or combination of cards, that fits how you actually spend.
 - [Bills and the cost of living](https://somehippie.github.io/small-tech-llc/services.html#svc-bills): Personal Finance. A plan for annual bills, and spending less on food, travel and housing.
-- [Housing, jobs and commuting](https://somehippie.github.io/small-tech-llc/services.html#svc-housing): Personal Finance. An affordable place to live, a job where you want to be, and the commute that fits.
-- [Resumes and staffing-agency job hunting](https://somehippie.github.io/small-tech-llc/services.html#svc-job-hunting): Personal Finance. A resume tailored to each role, and a plan for working with staffing agencies.
-- [Home-buying math](https://somehippie.github.io/small-tech-llc/services.html#svc-home-buying): Personal Finance. Mortgage, rent-vs-buy and investment calculations.
+
+## Starting a big project
+
+- [Big-project planning](https://somehippie.github.io/small-tech-llc/services.html#svc-big-projects): Program management. For renovations, moves, new businesses and builds: what to buy, which tools to use, and in what order. A plan, a budget and a first step.
+- [New-laptop setup for Claude Code](https://somehippie.github.io/small-tech-llc/services.html#svc-laptop-setup): AI Training. A new laptop set up for professional work with Claude Code, with guardrails, backups and phone alerts, and a first real project done with it.
+- [Web presence](https://somehippie.github.io/small-tech-llc/services.html#svc-web-presence): Creative Direction. A GitHub portfolio site, a Linktree landing page, and LinkedIn and GitHub profiles that point to each other.
+- [Artist and creator development](https://somehippie.github.io/small-tech-llc/services.html#svc-artist-development): Creative Direction. Shaping a release and finding the pocket for musicians; a theme you can run with for YouTubers.
+
+## Feeling overwhelmed
+
+- [File organization and backups](https://somehippie.github.io/small-tech-llc/services.html#svc-file-organization): AI Training. Using AI to sort years of files into a structure built around how you work.
 - [Hobbies and life coaching](https://somehippie.github.io/small-tech-llc/services.html#svc-hobbies): Getting started with something new.
 - [Home and garden](https://somehippie.github.io/small-tech-llc/services.html#svc-home-garden): Home maintenance, gardening and house plants, and hot tub care.
+
+## Work and AI
+
+- [AI consulting for professionals](https://somehippie.github.io/small-tech-llc/services.html#svc-ai-consulting): AI Training. Monthly work with owners and professionals putting AI to work in their business.
+- [Operations, QA and NPI](https://somehippie.github.io/small-tech-llc/services.html#svc-operations): Program management for data collection, QA, hardware testing and NPI teams, by the project or the month.
+- [Resumes and staffing-agency job hunting](https://somehippie.github.io/small-tech-llc/services.html#svc-job-hunting): Personal Finance. A resume tailored to each role, and a plan for working with staffing agencies.
+- [AI as a hobby](https://somehippie.github.io/small-tech-llc/services.html#svc-ai-hobby): AI Training. Which tools are worth your time and a first project to build.
 
 ## Network
 
@@ -50,5 +61,6 @@ People Paolo brings in when a project needs more than him. Each works independen
 
 ## Contact
 
-- [Email Paolo](mailto:pbonaccorsi@gmail.com): the first step for any of the above
+- [Email Paolo](mailto:pbonaccorsi@gmail.com): the first step for any of the above; the first call is free
+- [Message on Instagram](https://ig.me/m/somehippie)
 - [The brief](https://somehippie.github.io/small-tech-llc/#brief): drafts that email in the browser; nothing is sent until the person sends it

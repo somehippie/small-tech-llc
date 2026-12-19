@@ -24,41 +24,44 @@ strong { font-weight: 600; }
 [data-flavor] .skip-link { color: var(--ink); text-decoration: none; }
 .skip-link:focus { top: var(--space-2); }
 
-/* ---- masthead: on phones the theme switch shares the wordmark's row and the links get one row of their own; wider, all in one row ---- */
+/* ---- masthead: the wordmark and the three links share one row; on the narrowest phones the links wrap under it ---- */
 .masthead {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
-  gap: var(--space-3) var(--space-6); padding-block: var(--space-4);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--space-2) var(--space-4); padding-block: var(--space-3);
   border-bottom: 1px solid var(--rule);
 }
-.masthead nav.top { grid-column: 1 / -1; grid-row: 2; }
-[data-flavor] .wordmark { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--ink); text-decoration: none; justify-self: start; }
+[data-flavor] .wordmark { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--ink); text-decoration: none; }
 [data-flavor] .wordmark:hover { color: var(--ink); text-decoration: underline; }
 .wordmark img { width: 24px; height: 24px; flex: none; border-radius: var(--radius-sm); }
-nav.top { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
-/* the narrowest phones: the wordmark keeps its row, the switch goes under the links */
-@media (max-width: 359px) {
-  .masthead { grid-template-columns: minmax(0, 1fr); }
-  .theme-toggle { justify-self: start; }
-}
-nav.top a { color: var(--ink-soft); text-decoration: none; padding-block: var(--space-1); }
+nav.top { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+nav.top a { color: var(--ink-soft); text-decoration: none; padding-block: var(--space-2); }
 nav.top a:hover { color: var(--ink); text-decoration: underline; }
 nav.top a[aria-current="page"] { color: var(--ink); text-decoration: underline; }
+/* the theme switch lives in the footer, a quiet text control on every page */
 .theme-toggle {
-  font-family: inherit; color: var(--ink-soft); background: none; border: 1px solid var(--rule); border-radius: var(--radius-sm);
-  padding: var(--space-1) var(--space-3); cursor: pointer;
+  font-family: inherit; color: var(--ink-faint); background: none; border: 0; border-radius: var(--radius-sm);
+  padding: var(--space-1) 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
 }
-.theme-toggle:hover { color: var(--ink); border-color: var(--ink-faint); }
+.theme-toggle:hover { color: var(--ink); }
 
 /* ---- hero ---- */
 .hero { display: grid; gap: var(--space-8); padding-block: var(--space-12) var(--space-12); border-bottom: 1px solid var(--rule); }
 .hero-text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-6); }
 .hero h1 { text-wrap: balance; max-width: 14ch; }
 .hero .lede { max-width: 48ch; }
-/* the three practices in the lede open their part of the menu */
-.hero .lede a { padding-block: var(--space-1); }
 .hero-cta { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+/* the two promises, set like engraved labels on a ruled strip under the buttons */
+.assurances {
+  list-style: none; margin: 0; padding: 0; align-self: stretch; max-width: 48ch;
+  display: grid; grid-template-columns: auto minmax(0, 1fr);
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+}
+.assurances li { padding: var(--space-3) var(--space-4); color: var(--ink); }
+.assurances li:first-child { padding-left: 0; }
+.assurances li + li { border-left: 1px solid var(--rule); }
+
 .hero-figure { margin: 0; display: flex; flex-direction: column; gap: var(--space-3); }
-/* on phones the photo is a band under the buttons, so the practice comes sooner; beside the headline it stands tall */
+/* on phones the photo is a full-width band above the headline; beside the headline it stands tall */
 .hero-photo {
   display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: 62% 45%;
   border-radius: var(--radius-md);
@@ -81,8 +84,12 @@ section .flow > * + * { margin-top: var(--space-4); }
 
 /* pull quote in the background section: the thesis, set in the heading column */
 .thesis { max-width: 22ch; text-wrap: balance; }
+/* no single word left alone on the last line of the intro */
+#about .st-body { text-wrap: pretty; }
 
 /* ---- buses: the strip is split into direction and coaching ---- */
+/* only the soloed channel shows its description, so the strip reads as names and titles */
+.buses .channel[aria-pressed="false"] .desc { display: none; }
 .buses { display: grid; gap: var(--space-8); }
 .bus { display: flex; flex-direction: column; gap: var(--space-4); }
 .bus-head { display: flex; flex-direction: column; gap: var(--space-1); padding-bottom: var(--space-3); border-bottom: 1px solid var(--rule); }
@@ -95,6 +102,30 @@ section .flow > * + * { margin-top: var(--space-4); }
 
 /* ---- channels: the soloed channel reads at full ink ---- */
 .channel[aria-pressed="true"] .desc { color: var(--ink); }
+
+/* ---- home: what I help with, as a list of situations that open their part of the menu ---- */
+.situations { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.situations li { border-bottom: 1px solid var(--rule); }
+[data-flavor] .situations a {
+  position: relative; display: flex; flex-direction: column; gap: var(--space-1);
+  padding: var(--space-4) var(--space-8) var(--space-4) 0; color: var(--ink); text-decoration: none;
+}
+.situations a::after {
+  content: ""; position: absolute; right: var(--space-2); top: 50%; width: var(--space-2); height: var(--space-2);
+  border-top: 2px solid var(--ink-faint); border-right: 2px solid var(--ink-faint); transform: translateY(-50%) rotate(45deg);
+}
+.situations a:hover .st-h3 { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.situations a:hover::after { border-color: var(--ink); }
+[data-flavor] .more-link { display: inline-block; color: var(--ink); text-underline-offset: 3px; padding-block: var(--space-2); }
+[data-flavor] .more-link:hover { color: var(--accent); }
+
+/* ---- home: how it works, three short steps named in words ---- */
+.steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.steps li {
+  display: grid; grid-template-columns: var(--space-16) minmax(0, 1fr); gap: var(--space-4); align-items: baseline;
+  padding-block: var(--space-4); border-bottom: 1px solid var(--rule);
+}
+.steps .st-body { color: var(--ink-soft); }
 
 /* ---- artifacts and services: ruled entries, not boxes ---- */
 .artifacts, .services { display: grid; }
@@ -122,10 +153,49 @@ html:not(.js) .here-link { color: inherit; text-decoration: none; cursor: auto; 
 [data-flavor] .artifacts-note a { color: var(--ink-faint); text-decoration: underline; }
 [data-flavor] .artifacts-note a:hover { color: var(--ink); }
 
+/* ---- the menu: sorted by situation; each service folds to its title and one line, and its write-up opens under it ---- */
+.menu-index { align-self: stretch; }
+.menu-index ul {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6);
+}
+.menu-index li { border-top: 1px solid var(--rule); }
+.menu-index li:nth-last-child(-n+2) { border-bottom: 1px solid var(--rule); }
+[data-flavor] .menu-index a { display: block; padding-block: var(--space-3); color: var(--ink); text-decoration: none; }
+.menu-index a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+/* a situation closes on its last service's rule, so the next heading needs no second line above it */
+.situation { border-bottom: 0; padding-bottom: 0; }
+.situation > h2 { text-wrap: balance; }
+.situation > .services { margin-top: var(--space-6); }
+details.service { display: block; padding-block: 0; }
+details.service:last-child { border-bottom: 1px solid var(--rule); }
+details.service > summary {
+  position: relative; display: flex; flex-direction: column; gap: var(--space-1);
+  padding: var(--space-6) var(--space-8) var(--space-6) 0; cursor: pointer; list-style: none;
+}
+details.service > summary::-webkit-details-marker { display: none; }
+/* the chevron: points down while folded, up once open; it turns without animating */
+details.service > summary::after {
+  content: ""; position: absolute; right: var(--space-2); top: calc(var(--space-6) + var(--space-2));
+  width: var(--space-2); height: var(--space-2);
+  border-right: 2px solid var(--ink-faint); border-bottom: 2px solid var(--ink-faint); transform: rotate(45deg);
+}
+details.service[open] > summary::after { transform: rotate(-135deg); top: calc(var(--space-6) + var(--space-3)); }
+details.service > summary:hover h3 { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+details.service > summary:hover::after { border-color: var(--ink); }
+details.service h3 { max-width: none; }
+.service-sum { color: var(--ink-soft); text-wrap: pretty; }
+details.service > .service-body { padding-bottom: var(--space-8); }
+.menu-status { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-4); }
+[data-flavor] .menu-reset { font-family: inherit; background: none; border: 0; padding: var(--space-2) 0; cursor: pointer; }
+.how-copy { display: flex; flex-direction: column; gap: var(--space-4); }
+.how-copy + .section-body { margin-top: var(--space-8); }
+
 /* ---- services page: intro, hobby list, home and garden parts ---- */
 .page-intro { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-6); }
 .page-intro h1 { text-wrap: balance; max-width: 14ch; }
 .page-intro .lede { max-width: 48ch; }
+.about-copy { display: flex; flex-direction: column; gap: var(--space-4); }
 .service-list {
   align-self: stretch; list-style: none; margin: 0; padding: 0;
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2) var(--space-6);
@@ -250,8 +320,8 @@ textarea.input { resize: vertical; }
 @media (min-width: 721px) {
   .wrap { padding-inline: var(--space-6); }
   section { padding-block: var(--space-16); }
-  .masthead { grid-template-columns: auto minmax(0, 1fr) auto; }
-  .masthead nav.top { grid-column: 2; grid-row: 1; justify-self: end; }
+  .masthead { padding-block: var(--space-4); }
+  nav.top { gap: var(--space-2) var(--space-6); }
   .hero {
     grid-template-columns: 7fr 5fr; align-items: center; gap: var(--space-12);
     padding-block: var(--space-16) var(--space-16);
@@ -259,6 +329,18 @@ textarea.input { resize: vertical; }
   .hero-photo { aspect-ratio: 4 / 5; }
   .section-grid { grid-template-columns: 5fr 7fr; gap: var(--space-12); align-items: start; }
   .artifact, .service, .network-entry { grid-template-columns: 5fr 7fr; gap: var(--space-12); }
+  .menu-index ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .menu-index li:nth-last-child(-n+3) { border-bottom: 1px solid var(--rule); }
+  /* a folded service reads as a menu line: the title on the left, its one line on the right; the write-up opens in the right column */
+  details.service > summary, details.service > .service-body {
+    display: grid; grid-template-columns: 5fr 7fr; column-gap: var(--space-12); padding-right: var(--space-8);
+  }
+  details.service > summary { align-items: baseline; }
+  details.service > summary::after { top: calc(var(--space-6) + var(--space-3)); }
+  details.service[open] > summary::after { top: calc(var(--space-6) + var(--space-4)); }
+  details.service > .service-body { row-gap: var(--space-4); justify-items: start; }
+  details.service > .service-body > * { grid-column: 2; }
+  .how-copy { max-width: 62ch; }
   .brief { grid-template-columns: 7fr 5fr; gap: var(--space-12); align-items: start; }
   .brief-preview { position: sticky; top: var(--space-6); }
 }
@@ -266,9 +348,23 @@ textarea.input { resize: vertical; }
   .hero, .page-intro { padding-block: var(--space-24) var(--space-16); }
 }
 
+/* ---- phones: the photo opens the page edge to edge, the main buttons run the full width; printing is for desktops ---- */
+@media (max-width: 720px) {
+  .hero { padding-top: 0; gap: var(--space-6); }
+  .hero-figure { order: -1; margin-inline: calc(-1 * var(--space-4)); }
+  .hero-photo { aspect-ratio: 5 / 2; object-position: 62% 40%; border-radius: 0; }
+  .hero-figure figcaption { display: none; }
+  .assurances { max-width: none; }
+  .hero-text, .contact-body { align-items: stretch; }
+  .hero-cta, .contact-actions { flex-direction: column; align-items: stretch; }
+  .contact-body > .more-link { align-self: flex-start; }
+  .menu-print { display: none; }
+}
+
 /* ---- print: the menu on paper, without the controls (site.js switches to the light theme while printing) ---- */
 @media print {
-  .skip-link, nav.top, .theme-toggle, .menu-console, .ask, .practice-more, .hero-cta, .brief-more, .brief, .artifact-foot, .contact-actions .btn-secondary, .lightbox { display: none !important; }
+  .skip-link, nav.top, .theme-toggle, .menu-console, .menu-index, .ask, .practice-more, .hero-cta, .brief-more, .brief, .artifact-foot, .contact-actions .btn-secondary, .contact-body > .more-link, .lightbox, #how-i-work .buses { display: none !important; }
+  details.service > summary::after { display: none; }
   .wrap { max-width: none; }
   section, .hero, .page-intro { padding-block: var(--space-6); }
   .services, .artifacts { display: block; }

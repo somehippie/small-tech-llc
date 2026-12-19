@@ -63,3 +63,11 @@
 .ch-ar { --ch: var(--st-ch-ar); } .ch-ai { --ch: var(--st-ch-ai); }
 .ch-fin { --ch: var(--st-ch-fin); } .ch-cd { --ch: var(--st-ch-cd); }
 @media (prefers-reduced-motion: reduce) { .channel::before { transition: none; } }
+
+/* Lead-in sits at normal width in the softer ink; the answer after it keeps the expanded voice. */
+.st-display .lead-in { font-stretch: 100%; color: var(--ink-soft); }
+/* Phones: a little less width, so headlines break into fewer, longer lines. */
+@media (max-width: 720px) {
+  .st-display { font-stretch: 108%; }
+  .st-h2 { font-stretch: 104%; }
+}

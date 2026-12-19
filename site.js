@@ -85,26 +85,33 @@
 })();
 
 (function(){
-  // Services page: solo a practice and search the menu. The address keeps the filter, so a filtered menu can be shared.
+  // Services page: the menu, sorted by situation. Each service is folded to its title and one line until opened.
+  // Links can narrow it to one practice (?solo=ai) and the search box narrows it by words; the address keeps both, so a filtered menu can be shared.
   var panel = document.querySelector('.menu-console');
   if (!panel) return;
   var services = Array.prototype.slice.call(document.querySelectorAll('.service[data-practice]'));
   var sections = Array.prototype.slice.call(document.querySelectorAll('[data-menu-section]'));
-  var buttons = Array.prototype.slice.call(panel.querySelectorAll('[data-solo]'));
   var search = panel.querySelector('#menu-q');
   var count = panel.querySelector('.menu-count');
+  var reset = panel.querySelector('.menu-reset');
   var empty = panel.querySelector('.menu-empty');
   var emptyLink = empty ? empty.querySelector('a') : null;
   var print = panel.querySelector('.menu-print');
   var network = document.getElementById('network');
+  var NAMES = { cd: 'Creative Direction', ai: 'AI Training', fin: 'Personal Finance', pgm: 'Program management', life: 'For life', home: 'For the home' };
   var texts = services.map(function(s){ return s.textContent.replace(/\s+/g, ' ').toLowerCase(); });
   // Words match from their start, so "tub" finds "hot tub" but not "YouTube".
   function finds(text, term){ return new RegExp('(^|[^a-z0-9])' + term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(text); }
   var params = new URLSearchParams(location.search);
   var solo = params.get('solo') || 'all';
   if (solo === 'teams') solo = 'pgm'; // the group was called For teams until Dec 2026; old links still work
-  if (!buttons.some(function(b){ return b.getAttribute('data-solo') === solo; })) solo = 'all';
+  if (!NAMES[solo]) solo = 'all';
   search.value = params.get('q') || '';
+
+  // A search opens what it finds; clearing it folds them again. One the visitor folds during a search stays folded.
+  services.forEach(function(s){
+    s.addEventListener('toggle', function(){ if (!s.open && s.hasAttribute('data-auto-open')) s.setAttribute('data-kept-folded', ''); });
+  });
 
   function apply(){
     var raw = search.value.trim();
@@ -115,11 +122,20 @@
         terms.every(function(t){ return finds(texts[i], t); });
       s.hidden = !match;
       if (match) shown++;
+      if (terms.length) {
+        if (match && !s.open && !s.hasAttribute('data-kept-folded')) { s.open = true; s.setAttribute('data-auto-open', ''); }
+      } else {
+        if (s.hasAttribute('data-auto-open')) s.open = false;
+        s.removeAttribute('data-auto-open');
+        s.removeAttribute('data-kept-folded');
+      }
     });
     sections.forEach(function(sec){ sec.hidden = !sec.querySelector('.service[data-practice]:not([hidden])'); });
     if (network) network.hidden = solo !== 'all' || terms.length > 0;
-    buttons.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-solo') === solo ? 'true' : 'false'); });
-    count.textContent = shown === services.length ? services.length + ' services' : 'Showing ' + shown + ' of ' + services.length + ' services';
+    var all = shown === services.length;
+    count.textContent = (all ? services.length + ' services' : 'Showing ' + shown + ' of ' + services.length + ' services') +
+      (solo !== 'all' ? ', ' + NAMES[solo] + ' only' : '');
+    if (reset) reset.hidden = solo === 'all' && !terms.length;
     if (empty) empty.hidden = shown !== 0;
     if (emptyLink) emptyLink.href = 'index.html' + (raw ? '?q=' + encodeURIComponent(raw) : '') + '#contact';
     var p = new URLSearchParams();
@@ -129,10 +145,8 @@
     try { history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash); } catch (e) {} // sandboxed previews may refuse
   }
 
-  buttons.forEach(function(b){
-    b.addEventListener('click', function(){ solo = b.getAttribute('data-solo'); apply(); });
-  });
   search.addEventListener('input', apply);
+  if (reset) reset.addEventListener('click', function(){ solo = 'all'; search.value = ''; apply(); search.focus(); });
   if (print) print.addEventListener('click', function(){ window.print(); });
   // "/" jumps to the search box; typing in a field is left alone.
   document.addEventListener('keydown', function(e){
@@ -142,7 +156,33 @@
     e.preventDefault();
     search.focus();
   });
+
+  // Arriving at a service opens it; arriving at a situation with a single service opens that one.
+  function openTarget(){
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    if (el.matches('details.service')) el.open = true;
+    else if (el.hasAttribute('data-menu-section')) {
+      var list = el.querySelectorAll('details.service');
+      if (list.length === 1) list[0].open = true;
+    }
+  }
+  window.addEventListener('hashchange', openTarget);
+
+  // Paper shows every write-up: folded services open for printing and fold again after.
+  var foldedForPrint = [];
+  window.addEventListener('beforeprint', function(){
+    foldedForPrint = services.filter(function(s){ return !s.open; });
+    foldedForPrint.forEach(function(s){ s.open = true; });
+  });
+  window.addEventListener('afterprint', function(){
+    foldedForPrint.forEach(function(s){ s.open = false; });
+    foldedForPrint = [];
+  });
+
   apply();
+  openTarget();
 })();
 
 (function(){
@@ -264,12 +304,14 @@
   };
 
   // The plain email button stays for anyone who would rather skip the brief; once the brief is open, its button becomes the main one.
+  // Once a booking link is on the page, booking is the main way in and email steps back too.
   var plain = document.querySelector('.contact-email');
+  var book = document.querySelector('.contact-book');
   function rank(){
     if (!plain) return;
-    var open = !more || more.open;
-    plain.classList.toggle('btn-primary', !open);
-    plain.classList.toggle('btn-secondary', open);
+    var second = !more || more.open || (book && !book.hidden);
+    plain.classList.toggle('btn-primary', !second);
+    plain.classList.toggle('btn-secondary', second);
   }
   if (more) more.addEventListener('toggle', rank);
   rank();
@@ -326,21 +368,32 @@
     inputSchema: { type: 'object', properties: {} },
     annotations: { readOnlyHint: true },
     execute: function(){
-      return Promise.resolve(out({
+      var info = {
         email: 'pbonaccorsi@gmail.com',
+        instagram: 'https://ig.me/m/somehippie',
+        first_call: 'Free',
+        fees: 'Paid only by the person he helps; no commissions from sellers.',
         first_message: "Say what you're working on and what's not working about it.",
         brief: base + 'index.html#brief',
         location: 'Fremont, California',
-        note: 'The site has no forms that submit anywhere. Inquiries go by email, sent by the person.'
-      }));
+        note: 'The site has no forms that submit anywhere. Inquiries go by email or message, sent by the person.'
+      };
+      // the booking page and phone number, once they're on the page
+      var bookLink = document.querySelector('.contact-book:not([hidden])');
+      var callLink = document.querySelector('.contact-call:not([hidden])');
+      if (bookLink) info.book_a_call = bookLink.href;
+      if (callLink) info.phone = callLink.getAttribute('href').replace(/^(tel|sms):/, '');
+      return Promise.resolve(out(info));
     }
   });
 
   function menu(){
     var items = document.querySelectorAll('.service[data-practice]');
     if (items.length) return Array.prototype.map.call(items, function(s){
-      var desc = Array.prototype.map.call(s.querySelectorAll('.service-desc, .service-list li, .service-part h4'), function(n){ return n.textContent.trim(); }).join(' ');
-      return { id: s.id.replace(/^svc-/, ''), title: s.querySelector('h3').textContent.trim(), practice: s.getAttribute('data-practice'), description: desc, url: base + 'services.html#' + s.id };
+      var desc = Array.prototype.map.call(s.querySelectorAll('.service-sum, .service-desc, .service-list li, .service-part h4'), function(n){ return n.textContent.trim(); }).join(' ');
+      var section = s.closest('[data-menu-section]');
+      var situation = section && section.querySelector('h2') ? section.querySelector('h2').textContent.trim() : '';
+      return { id: s.id.replace(/^svc-/, ''), title: s.querySelector('h3').textContent.trim(), situation: situation, practice: s.getAttribute('data-practice'), description: desc, url: base + 'services.html#' + s.id };
     });
     return Array.prototype.map.call(document.querySelectorAll('#brief-service option'), function(o){
       if (!o.value) return null;
