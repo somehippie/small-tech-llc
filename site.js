@@ -159,7 +159,7 @@ var SMALL_TECH_SERVICES = [
   ['file-organization', 'File organization and backups', 'ai'], ['hobbies', 'Hobbies and life coaching', 'life'],
   ['home-garden', 'Home and garden', 'home'], ['ai-consulting', 'AI consulting for professionals', 'ai'],
   ['operations', 'Operations, QA and NPI', 'pgm'], ['job-hunting', 'Resumes and staffing-agency job hunting', 'fin'],
-  ['ai-hobby', 'AI as a hobby', 'ai']
+  ['photography', 'Photography lessons', 'cd'], ['ai-hobby', 'AI as a hobby', 'ai']
 ];
 
 (function(){
@@ -188,7 +188,12 @@ var SMALL_TECH_SERVICES = [
       { id: 'business', label: 'AI for my business', says: 'I want to put AI to work in my business', subject: 'AI consulting for professionals' },
       { id: 'laptop', label: 'A new laptop', says: "I'm setting up a new laptop for Claude Code", subject: 'New-laptop setup for Claude Code' },
       { id: 'resume', label: 'My resume', says: "I'm working on my resume and job hunt", subject: 'Resumes and staffing-agency job hunting' },
-      { id: 'hobby', label: 'AI as a hobby', says: 'I want to get into AI as a hobby', subject: 'AI as a hobby' } ] }
+      { id: 'ops', label: 'Operations or QA', says: 'I need help with operations or QA', subject: 'Operations, QA and NPI' } ] },
+    { id: 'learn', label: 'Learning a new skill', next: [
+      { id: 'photo', label: 'Photography', says: "I'd like photography lessons", subject: 'Photography lessons' },
+      { id: 'ai', label: 'AI as a hobby', says: 'I want to get into AI as a hobby', subject: 'AI as a hobby' },
+      { id: 'hobby', label: 'A new hobby', says: "I'm getting into a new hobby", subject: 'Hobbies and life coaching' },
+      { id: 'other', label: 'Something else', says: "I'd like to learn something new", subject: 'Learning a new skill' } ] }
   ];
   var WHEN = [
     { id: 'week', label: 'This week', says: "I'm hoping to start this week." },
@@ -200,7 +205,7 @@ var SMALL_TECH_SERVICES = [
     'car-buying': ['buy', 'car'], 'home-buying': ['buy', 'home'], 'credit-cards': ['buy', 'card'], 'big-projects': ['project', 'other'],
     'file-organization': ['overwhelmed', 'files'], 'bills': ['overwhelmed', 'money'], 'home-garden': ['overwhelmed', 'house'],
     'hobbies': ['overwhelmed', 'start'], 'ai-consulting': ['work', 'business'], 'laptop-setup': ['work', 'laptop'],
-    'job-hunting': ['work', 'resume'], 'ai-hobby': ['work', 'hobby']
+    'job-hunting': ['work', 'resume'], 'operations': ['work', 'ops'], 'ai-hobby': ['learn', 'ai'], 'photography': ['learn', 'photo']
   };
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var state = { what: null, which: null, custom: null, when: null, extra: '', step: 1 };

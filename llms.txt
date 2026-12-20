@@ -1,6 +1,6 @@
 # Small Tech LLC
 
-> Starting a project or making a purchase? Call Paolo Bonaccorsi first. Small Tech LLC is his one-person practice in Fremont, California: he listens first, then helps people choose what fits their situation, from cars, homes and credit cards to big projects, getting organized, and work and AI. The first call is free, and only the person he helps pays him: no commissions from sellers. Underneath it is a practice across creative direction, AI training and personal finance; the common thread is separating signal from noise. The AI work is for business, operations and creative thinking; he doesn't teach AI image or video generation, and leaves flyers, graphics, music and art to humans.
+> Starting a project or making a purchase? Call Paolo Bonaccorsi first. Small Tech LLC is his one-person practice in Fremont, California: he listens first, then helps people choose what fits their situation, from cars, homes and credit cards to big projects, getting organized, work and AI, and learning a new skill like photography. The first call is free, and only the person he helps pays him: no commissions from sellers. Underneath it is a practice across creative direction, AI training and personal finance; the common thread is separating signal from noise. The AI work is for business, operations and creative thinking; he doesn't teach AI image or video generation, and leaves flyers, graphics, music and art to humans.
 
 Reach him by email at pbonaccorsi@gmail.com or by Instagram message (https://ig.me/m/somehippie): say what you're working on and what's not working about it. The site has no logins and no forms that submit anywhere; on the home page, three taps (what's going on, which one, when) draft a first message for the person to send by email or Instagram. In browsers with WebMCP, the pages expose small_tech_contact, small_tech_services and, on the home page, small_tech_draft_inquiry, which drafts but never sends.
 
@@ -42,6 +42,10 @@ Reach him by email at pbonaccorsi@gmail.com or by Instagram message (https://ig.
 - [AI consulting for professionals](https://somehippie.github.io/small-tech-llc/services.html#svc-ai-consulting): AI Training. Monthly work with owners and professionals putting AI to work in their business.
 - [Operations, QA and NPI](https://somehippie.github.io/small-tech-llc/services.html#svc-operations): Program management for data collection, QA, hardware testing and NPI teams, by the project or the month.
 - [Resumes and staffing-agency job hunting](https://somehippie.github.io/small-tech-llc/services.html#svc-job-hunting): Personal Finance. A resume tailored to each role, and a plan for working with staffing agencies.
+
+## Learning a new skill
+
+- [Photography lessons](https://somehippie.github.io/small-tech-llc/services.html#svc-photography): Creative Direction. Mostly composition, built around nature, architecture, cities and “small people, big world”; basic color correction and small touch-ups, not full editing.
 - [AI as a hobby](https://somehippie.github.io/small-tech-llc/services.html#svc-ai-hobby): AI Training. Which tools are worth your time and a first project to build.
 
 ## Network

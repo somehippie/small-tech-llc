@@ -56,6 +56,8 @@ main:has(> .field-sky:last-child) + footer .footer { border-top: 0; }
 /* the words start under the photo on every screen, so nothing cuts into it */
 .cover-plate { padding: var(--space-6) var(--space-4) 0; }
 .cover-plate .byline { margin-bottom: var(--space-3); }
+/* name and place, divided by a thin rule like the strip under the buttons */
+.byline-place { margin-left: var(--space-3); padding-left: var(--space-3); border-left: 1px solid var(--ink-faint); }
 .cover-plate h1 { text-wrap: balance; }
 .cover-rest { display: flex; flex-direction: column; gap: var(--space-6); padding: var(--space-6) var(--space-4) 0; }
 .cover-rest .lede { max-width: 46ch; }

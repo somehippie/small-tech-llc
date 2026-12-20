@@ -24,7 +24,7 @@ skimming: the headline ("Starting a project? Making a purchase? Call me
 first."), one line on how he works, the two buttons, and a ruled strip with
 "First call free" and "No commissions from sellers". Under it, the situations people come with (buying a car, buying a
 home, credit cards and bills, starting a big project, feeling overwhelmed, work
-and AI), each opening its part of the menu; three steps named in words (Call,
+and AI, learning a new skill), each opening its part of the menu; three steps named in words (Call,
 Plan, Decide, set large); "Who you'll talk to", with the thesis set as a
 statement; and "Start a conversation" on a field of the Orb's sky, where three
 taps draft a first message. The deeper material has its own pages: the full
@@ -36,8 +36,8 @@ width. The two questions in the headline are a softer lead-in (`.lead-in`)
 before "Call me first." These phone sizes were added to this copy of the design
 system first; carry them back to the shared system.
 
-The home page opens on a cover: The Orb, a perforated pavilion shot by Paolo
-Bonaccorsi, runs edge to edge as a still band, and the words start under it on
+The home page opens on a cover: The Orb in Mountain View, a perforated pavilion
+shot by Paolo Bonaccorsi, runs edge to edge as a still band, and the words start under it on
 every screen. On wider screens the photo's credit sits under it on the right. Below the cover, sections
 are set apart by space and their headings rather than rules. The masthead is one row, the wordmark and the three links
 (Menu, About, Contact); on the narrowest phones the links wrap under the
