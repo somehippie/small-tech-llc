@@ -26,6 +26,10 @@ Motion: the channel solo bar is the only animation on the page. Remove the scrol
 
 Buttons use `btn btn-primary` and `btn btn-secondary`, sentence case, labels that name what happens, no arrows.
 
+## Approved bends (Paolo, Dec 2026)
+
+These depart from the rules above on purpose; keep them unless Paolo says otherwise. The sky field (`--st-sky` and its partners in `design/tokens.css`, roles `--sky`, `--on-sky`, `--sky-soft`, `--sky-rule`, `--sky-2`) is the one extra colour, used only for "Start a conversation" at the end of a page. Two extra sizes: `st-word` (the steps) and `st-statement` (the thesis). Besides the channel solo bar, one animation: each step of the three taps slides in as it answers a tap, off under reduced motion. The home page opens on a still, edge-to-edge photo of The Orb; on wider screens the headline sits on a cut-out of the page over its lower left, on phones it starts under the photo. No dragging, panning or parallax.
+
 ## Retired patterns, do not reintroduce
 
 Mono eyebrow labels with a dash, uppercase tracked kickers, 01 to 04 numbering, fade-up reveals, the scroll progress bar, the radial gradient wash, the blurred sticky header, Inter, JetBrains Mono.

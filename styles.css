@@ -8,8 +8,8 @@ body { margin: 0; -webkit-font-smoothing: antialiased; }
 .wrap { max-width: 1080px; margin-inline: auto; padding-inline: var(--space-4); }
 h1, h2, h3, p, dl { margin: 0; }
 [hidden] { display: none !important; }
-/* The console and the brief need script; without it they stay out of the way (the head script adds .js before paint). */
-html:not(.js) .menu-console, html:not(.js) .brief, html:not(.js) .brief-more { display: none; }
+/* The menu console and the three taps need script; without it they stay out of the way (the head script adds .js before paint). */
+html:not(.js) .menu-console, html:not(.js) .taps { display: none; }
 p { max-width: 62ch; }
 strong { font-weight: 600; }
 .soft { color: var(--ink-soft); }
@@ -44,29 +44,31 @@ nav.top a[aria-current="page"] { color: var(--ink); text-decoration: underline; 
 }
 .theme-toggle:hover { color: var(--ink); }
 
-/* ---- hero ---- */
-.hero { display: grid; gap: var(--space-8); padding-block: var(--space-12) var(--space-12); border-bottom: 1px solid var(--rule); }
-.hero-text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-6); }
-.hero h1 { text-wrap: balance; max-width: 14ch; }
-.hero .lede { max-width: 48ch; }
+/* ---- home: the cover. The Orb runs edge to edge, and the headline sits on a piece of the page cut into its lower left ---- */
+.cover { position: relative; padding-top: 0; padding-bottom: var(--space-4); border-bottom: 0; }
+/* the home sections are set apart by space and their headings, not rules, so nothing doubles up under the cover */
+#help, #how, #about { border-bottom: 0; }
+/* the sky field already ends the page, so the footer needs no rule of its own */
+main:has(> .field-sky:last-child) + footer .footer { border-top: 0; }
+.cover-photo { position: relative; margin: 0; height: min(42svh, 400px); background: var(--surface-2); }
+.cover-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.cover-photo figcaption { display: none; color: var(--ink-faint); }
+/* on phones the words start under the photo; the cut-out into the photo is for wider screens, where it has room */
+.cover-plate { position: relative; z-index: 1; padding: var(--space-6) var(--space-4) 0; background: var(--paper); }
+.cover-plate .byline { margin-bottom: var(--space-3); }
+.cover-plate h1 { text-wrap: balance; }
+.cover-rest { display: flex; flex-direction: column; gap: var(--space-6); padding: var(--space-6) var(--space-4) 0; }
+.cover-rest .lede { max-width: 46ch; }
 .hero-cta { display: flex; gap: var(--space-3); flex-wrap: wrap; }
 /* the two promises, set like engraved labels on a ruled strip under the buttons */
 .assurances {
-  list-style: none; margin: 0; padding: 0; align-self: stretch; max-width: 48ch;
+  list-style: none; margin: 0; padding: 0; max-width: 52ch;
   display: grid; grid-template-columns: auto minmax(0, 1fr);
   border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
 }
 .assurances li { padding: var(--space-3) var(--space-4); color: var(--ink); }
 .assurances li:first-child { padding-left: 0; }
 .assurances li + li { border-left: 1px solid var(--rule); }
-
-.hero-figure { margin: 0; display: flex; flex-direction: column; gap: var(--space-3); }
-/* on phones the photo is a full-width band above the headline; beside the headline it stands tall */
-.hero-photo {
-  display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: 62% 45%;
-  border-radius: var(--radius-md);
-}
-.hero-figure figcaption { color: var(--ink-faint); }
 
 /* ---- sections: a heading column and a content column ---- */
 section { padding-block: var(--space-12); border-bottom: 1px solid var(--rule); }
@@ -82,10 +84,13 @@ section .flow > * + * { margin-top: var(--space-4); }
 @media (min-width: 721px) { .section-intro .lede .line { display: block; } }
 .section-intro + .section-body { margin-top: var(--space-8); }
 
-/* pull quote in the background section: the thesis, set in the heading column */
+/* pull quote: the thesis */
 .thesis { max-width: 22ch; text-wrap: balance; }
-/* no single word left alone on the last line of the intro */
-#about .st-body { text-wrap: pretty; }
+/* who you'll talk to: the intro, then the thesis set large */
+#about h2, #how h2 { text-wrap: balance; }
+.about-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-6); margin-top: var(--space-6); }
+.about-body .st-body { max-width: 58ch; text-wrap: pretty; }
+.about-body .thesis { max-width: 20ch; }
 
 /* ---- buses: the strip is split into direction and coaching ---- */
 /* only the soloed channel shows its description, so the strip reads as names and titles */
@@ -119,13 +124,10 @@ section .flow > * + * { margin-top: var(--space-4); }
 [data-flavor] .more-link { display: inline-block; color: var(--ink); text-underline-offset: 3px; padding-block: var(--space-2); }
 [data-flavor] .more-link:hover { color: var(--accent); }
 
-/* ---- home: how it works, three short steps named in words ---- */
-.steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-.steps li {
-  display: grid; grid-template-columns: var(--space-16) minmax(0, 1fr); gap: var(--space-4); align-items: baseline;
-  padding-block: var(--space-4); border-bottom: 1px solid var(--rule);
-}
-.steps .st-body { color: var(--ink-soft); }
+/* ---- home: how it works, three steps named in words and set wide ---- */
+.steps { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; border-top: 1px solid var(--rule); }
+.steps li { display: grid; gap: var(--space-2); padding-block: var(--space-6); border-bottom: 1px solid var(--rule); }
+.steps .st-body { color: var(--ink-soft); max-width: 36ch; }
 
 /* ---- artifacts and services: ruled entries, not boxes ---- */
 .artifacts, .services { display: grid; }
@@ -238,20 +240,6 @@ details.service > .service-body { padding-bottom: var(--space-8); }
 }
 html:has(.lightbox[open]) { overflow: hidden; }
 
-/* ---- chips: the brief's choices and the menu's solo buttons ---- */
-.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.chip {
-  position: relative; display: inline-flex; align-items: center; gap: var(--space-2);
-  min-height: 44px; padding: var(--space-2) var(--space-4); cursor: pointer;
-  color: var(--ink-soft); background: var(--surface);
-  border: 1px solid var(--rule); border-radius: var(--radius-sm);
-}
-.chip:hover { color: var(--ink); border-color: var(--ink-faint); }
-.chip[aria-pressed="true"], .chip:has(input:checked) { color: var(--ink); background: var(--surface-2); border-color: var(--ink); }
-.chip input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
-.chip:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
-.chip .knob { width: var(--space-3); height: var(--space-3); flex: none; border-radius: var(--radius-knob); background: var(--ch); }
-
 /* ---- form fields ---- */
 .field { display: flex; flex-direction: column; gap: var(--space-2); }
 .field .faint { font-weight: 400; }
@@ -261,9 +249,6 @@ html:has(.lightbox[open]) { overflow: hidden; }
   border: 1px solid var(--rule); border-radius: var(--radius-sm);
 }
 .input:hover { border-color: var(--ink-faint); }
-textarea.input { resize: vertical; }
-.group { margin: 0; padding: 0; border: 0; min-width: 0; }
-.group legend { padding: 0; margin-bottom: var(--space-3); }
 
 /* ---- services page: the console above the menu ---- */
 .menu-console { align-self: stretch; display: flex; flex-direction: column; gap: var(--space-4); padding-top: var(--space-2); }
@@ -273,34 +258,47 @@ textarea.input { resize: vertical; }
 [data-flavor] .ask { color: var(--ink-faint); text-decoration: underline; padding-block: var(--space-1); }
 [data-flavor] .ask:hover { color: var(--ink); }
 
-/* ---- contact ---- */
+/* ---- contact: the conversation, on the Orb's sky ---- */
 .contact-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-6); }
 .contact-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.contact-actions:not(:has(> :not([hidden]))) { display: none; }
+.field-sky {
+  background: var(--sky); color: var(--on-sky); border-bottom: 0;
+  --ink: var(--on-sky); --ink-soft: var(--sky-soft); --ink-faint: var(--sky-soft); --rule: var(--sky-rule);
+}
+[data-flavor] .field-sky a:not(.btn) { color: var(--on-sky); }
+[data-flavor] .field-sky :focus-visible { outline-color: var(--on-sky); }
+.contact-head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+.contact-head h2 { text-wrap: balance; }
+.contact-direct a { overflow-wrap: anywhere; }
 
-/* the brief: folded under its heading until opened, so the page stays short; then fields on one side, the email it becomes on the other */
-.brief-more { margin-top: var(--space-12); padding-top: var(--space-12); border-top: 1px solid var(--rule); }
-.brief-more > summary { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); cursor: pointer; list-style: none; }
-.brief-more > summary::-webkit-details-marker { display: none; }
-.brief-more > summary h3 { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.brief-more > summary:hover h3 { color: var(--accent-ink); }
-.brief { display: grid; gap: var(--space-8); margin-top: var(--space-8); }
-.brief-fields { display: flex; flex-direction: column; gap: var(--space-6); min-width: 0; }
-.brief-preview {
-  display: flex; flex-direction: column; gap: var(--space-4); min-width: 0;
-  padding: var(--space-6); background: var(--surface);
-  border: 1px solid var(--rule); border-radius: var(--radius-md);
+/* the first message in three taps: what's going on, which one, and when. Each step slides in as it answers a tap. */
+.taps { min-width: 0; }
+.taps-progress { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); margin-bottom: var(--space-2); }
+.taps-progress span { height: 4px; border-radius: 2px; background: var(--sky-rule); }
+.taps-progress span.done { background: var(--on-sky); }
+.taps-count { color: var(--ink-soft); margin: 0 0 var(--space-4); }
+.taps-q { margin: 0 0 var(--space-4); }
+.taps-q:focus { outline: none; }
+.taps-options { display: grid; gap: var(--space-2); }
+.taps-opt {
+  display: flex; align-items: center; min-height: 52px; padding: var(--space-3) var(--space-4); text-align: left;
+  font: 600 17px/1.3 var(--face); color: var(--on-sky); background: var(--sky-2);
+  border: 1px solid var(--sky-rule); border-radius: var(--radius-sm); cursor: pointer;
 }
-.brief-to { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-1) var(--space-4); }
-.brief-to dt { color: var(--ink-faint); }
-.brief-to dd { margin: 0; }
-.brief-message {
-  max-height: calc(var(--space-24) * 3); overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere;
-  padding: var(--space-3); color: var(--ink-soft); background: var(--paper);
-  border: 1px solid var(--rule); border-radius: var(--radius-sm);
-}
-.brief-suggest { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
-.brief-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-.brief-status:empty { display: none; }
+.taps-opt:hover { border-color: var(--on-sky); }
+.taps-opt[aria-pressed="true"] { background: var(--on-sky); color: var(--sky); border-color: var(--on-sky); }
+.taps-foot { display: flex; justify-content: space-between; margin-top: var(--space-3); }
+.taps-link { font: 400 14px/1.45 var(--face); color: var(--on-sky); background: none; border: 0; padding: var(--space-2) 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.taps-step.is-in, .taps-result.is-in { animation: taps-in .3s cubic-bezier(.2, .8, .2, 1); }
+@keyframes taps-in { from { opacity: 0; transform: translateX(14px); } }
+@media (prefers-reduced-motion: reduce) { .taps-step.is-in, .taps-result.is-in { animation: none; } }
+.taps-subject { color: var(--ink-soft); margin: 0 0 var(--space-2); }
+.taps-draft { white-space: pre-line; margin: 0 0 var(--space-4); padding: var(--space-4); background: var(--sky-2); border-radius: var(--radius-md); }
+.taps-send { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.taps-status { margin: var(--space-2) 0 0; }
+.taps-status:empty { display: none; }
+.taps-note { color: var(--ink-soft); margin: var(--space-3) 0 0; }
 
 /* ---- 404 ---- */
 .lost-links { display: flex; flex-wrap: wrap; gap: var(--space-3); }
@@ -322,11 +320,14 @@ textarea.input { resize: vertical; }
   section { padding-block: var(--space-16); }
   .masthead { padding-block: var(--space-4); }
   nav.top { gap: var(--space-2) var(--space-6); }
-  .hero {
-    grid-template-columns: 7fr 5fr; align-items: center; gap: var(--space-12);
-    padding-block: var(--space-16) var(--space-16);
-  }
-  .hero-photo { aspect-ratio: 4 / 5; }
+  .cover-photo { height: min(60vh, 600px); }
+  .cover-photo figcaption { display: block; position: absolute; right: var(--space-6); top: calc(100% + var(--space-3)); }
+  .cover-plate { width: min(680px, 62%); margin-top: -180px; padding: var(--space-12) var(--space-12) 0 max(var(--space-6), calc((100% - 1080px) / 2 + var(--space-6))); }
+  .cover-rest { padding-left: max(var(--space-6), calc((100% - 1080px) / 2 + var(--space-6))); padding-right: var(--space-6); }
+  .cover { padding-top: 0; padding-bottom: var(--space-8); }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); border-top: 0; }
+  .steps li { border-bottom: 0; border-top: 1px solid var(--ink); padding-top: var(--space-4); }
+  .taps-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .section-grid { grid-template-columns: 5fr 7fr; gap: var(--space-12); align-items: start; }
   .artifact, .service, .network-entry { grid-template-columns: 5fr 7fr; gap: var(--space-12); }
   .menu-index ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -341,33 +342,27 @@ textarea.input { resize: vertical; }
   details.service > .service-body { row-gap: var(--space-4); justify-items: start; }
   details.service > .service-body > * { grid-column: 2; }
   .how-copy { max-width: 62ch; }
-  .brief { grid-template-columns: 7fr 5fr; gap: var(--space-12); align-items: start; }
-  .brief-preview { position: sticky; top: var(--space-6); }
 }
 @media (min-width: 981px) {
-  .hero, .page-intro { padding-block: var(--space-24) var(--space-16); }
+  .page-intro { padding-block: var(--space-24) var(--space-16); }
 }
 
 /* ---- phones: the photo opens the page edge to edge, the main buttons run the full width; printing is for desktops ---- */
 @media (max-width: 720px) {
-  .hero { padding-top: 0; gap: var(--space-6); }
-  .hero-figure { order: -1; margin-inline: calc(-1 * var(--space-4)); }
-  .hero-photo { aspect-ratio: 5 / 2; object-position: 62% 40%; border-radius: 0; }
-  .hero-figure figcaption { display: none; }
   .assurances { max-width: none; }
-  .hero-text, .contact-body { align-items: stretch; }
-  .hero-cta, .contact-actions { flex-direction: column; align-items: stretch; }
-  .contact-body > .more-link { align-self: flex-start; }
+  .contact-body, .contact-head { align-items: stretch; }
+  .hero-cta, .contact-actions, .taps-send { flex-direction: column; align-items: stretch; }
+  .contact-body > .more-link, .contact-head > p { align-self: flex-start; }
   .menu-print { display: none; }
 }
 
 /* ---- print: the menu on paper, without the controls (site.js switches to the light theme while printing) ---- */
 @media print {
-  .skip-link, nav.top, .theme-toggle, .menu-console, .menu-index, .ask, .practice-more, .hero-cta, .brief-more, .brief, .artifact-foot, .contact-actions .btn-secondary, .contact-body > .more-link, .lightbox, #how-i-work .buses { display: none !important; }
+  .skip-link, nav.top, .theme-toggle, .menu-console, .menu-index, .ask, .practice-more, .hero-cta, .taps, .artifact-foot, .contact-actions, .contact-body > .more-link, .lightbox, #how-i-work .buses { display: none !important; }
+  .field-sky { background: none; }
   details.service > summary::after { display: none; }
   .wrap { max-width: none; }
-  section, .hero, .page-intro { padding-block: var(--space-6); }
+  section, .cover, .page-intro { padding-block: var(--space-6); }
   .services, .artifacts { display: block; }
   .service, .artifact, .network-entry { break-inside: avoid; }
-  .brief-preview { position: static; }
 }

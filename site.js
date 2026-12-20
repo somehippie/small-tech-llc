@@ -185,170 +185,179 @@
   openTarget();
 })();
 
+// The services, by id: what the three taps, the agent tools and the menu's "Ask about this" links share.
+var SMALL_TECH_SERVICES = [
+  ['car-buying', 'Car buying', 'fin'], ['home-buying', 'Home-buying math', 'fin'], ['housing', 'Housing, jobs and commuting', 'fin'],
+  ['credit-cards', 'Credit card strategy', 'fin'], ['bills', 'Bills and the cost of living', 'fin'],
+  ['big-projects', 'Big-project planning', 'pgm'], ['laptop-setup', 'New-laptop setup for Claude Code', 'ai'],
+  ['web-presence', 'Web presence', 'cd'], ['artist-development', 'Artist and creator development', 'cd'],
+  ['file-organization', 'File organization and backups', 'ai'], ['hobbies', 'Hobbies and life coaching', 'life'],
+  ['home-garden', 'Home and garden', 'home'], ['ai-consulting', 'AI consulting for professionals', 'ai'],
+  ['operations', 'Operations, QA and NPI', 'pgm'], ['job-hunting', 'Resumes and staffing-agency job hunting', 'fin'],
+  ['ai-hobby', 'AI as a hobby', 'ai']
+];
+
 (function(){
-  // Home page: the brief. Choices and two short answers become an email the visitor reads, then sends from their own app.
-  // Nothing is sent or stored by the page.
-  var form = document.querySelector('.brief');
-  if (!form) return;
-  var EMAIL = 'pbonaccorsi@gmail.com';
-  var PRACTICE = { cd: 'Creative Direction', ai: 'AI Training', fin: 'Personal Finance', unsure: 'Not sure yet' };
-  var WHEN = { week: 'This week', month: 'This month', exploring: 'Just exploring' };
-  var service = form.querySelector('#brief-service');
-  var working = form.querySelector('#brief-working');
-  var stuck = form.querySelector('#brief-stuck');
-  var subject = form.querySelector('#brief-subject');
-  var message = form.querySelector('.brief-message');
-  var send = form.querySelector('.brief-send');
-  var copy = form.querySelector('.brief-copy');
-  var status = form.querySelector('.brief-status');
-  var subjectEdited = false;
-  // The brief stays folded under its heading until someone opens it, or arrives to fill it in.
-  var more = form.closest('details');
-  function openBrief(){ if (more && !more.open) more.open = true; }
-
-  function checked(name){ var r = form.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ''; }
-  function check(name, value){
-    var r = Array.prototype.filter.call(form.querySelectorAll('input[name="' + name + '"]'), function(i){ return i.value === value; })[0];
-    if (r) r.checked = true;
-    return !!r;
-  }
-  function option(){ var o = service.options[service.selectedIndex]; return o && o.value ? o : null; }
-  function optionPractice(o){ return o && o.parentNode && o.parentNode.getAttribute ? (o.parentNode.getAttribute('data-practice') || '') : ''; }
-
-  function defaultSubject(){
-    var o = option(), p = checked('practice');
-    if (o) return 'Small Tech: ' + o.textContent.trim();
-    if (p && p !== 'unsure') return 'Small Tech: ' + PRACTICE[p];
-    return 'Small Tech: starting a conversation';
-  }
-  function body(){
-    var o = option(), p = checked('practice') || 'unsure';
-    var about = [p !== 'unsure' ? PRACTICE[p] : '', o ? o.textContent.trim() : ''].filter(Boolean).join(', ') || PRACTICE.unsure;
-    return [
-      'Hi Paolo,', '',
-      'About: ' + about,
-      'Hoping to start: ' + (WHEN[checked('when')] || WHEN.exploring), '',
-      "What I'm working on:", working.value.trim() || '(left blank)', '',
-      "What's not working about it:", stuck.value.trim() || '(left blank)', '',
-      '(Written with the brief on the Small Tech LLC site.)'
-    ].join('\n');
-  }
-  function mailto(){
-    return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject.value.trim() || defaultSubject()) +
-      '&body=' + encodeURIComponent(body().replace(/\n/g, '\r\n'));
-  }
-  function update(){
-    if (!subjectEdited) subject.value = defaultSubject();
-    message.textContent = body();
-    send.href = mailto();
-    status.textContent = '';
-  }
-
-  // A service picked from the menu sets its practice; a practice that doesn't fit the picked service clears it.
-  service.addEventListener('change', function(){ var p = optionPractice(option()); if (p) check('practice', p); update(); });
-  form.addEventListener('change', function(e){
-    if (e.target.name === 'practice') {
-      var p = optionPractice(option());
-      if (p && p !== e.target.value) service.value = '';
-    }
-    update();
-  });
-  form.addEventListener('input', function(e){
-    if (e.target === subject) subjectEdited = subject.value.trim() !== '';
-    update();
-  });
-  form.addEventListener('submit', function(e){ e.preventDefault(); });
-  send.addEventListener('click', function(){
-    send.href = mailto();
-    status.textContent = 'Opening your email app. If nothing opens, copy the message instead.';
-  });
-  copy.addEventListener('click', function(){
-    var text = 'To: ' + EMAIL + '\nSubject: ' + (subject.value.trim() || defaultSubject()) + '\n\n' + body();
-    function done(ok){
-      status.textContent = ok ? 'Copied. Paste it into an email to ' + EMAIL + '.' : "Copying didn't work here. Select the message and copy it by hand.";
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(false); });
-    else done(false);
-  });
-
-  // Links can pre-fill the brief: index.html?about=web-presence#contact, ?practice=ai, ?when=month, ?q=words from the menu search.
-  var params = new URLSearchParams(location.search);
-  var about = params.get('about');
-  if (about && Array.prototype.some.call(service.options, function(o){ return o.value === about; })) {
-    service.value = about;
-    var ap = optionPractice(option());
-    if (ap) check('practice', ap);
-  }
-  if (params.get('practice')) check('practice', params.get('practice'));
-  if (params.get('when')) check('when', params.get('when'));
-  if (params.get('q')) working.value = "Something I didn't see on the menu: " + params.get('q').slice(0, 200);
-  if (['about', 'practice', 'when', 'q'].some(function(k){ return params.get(k); }) || location.hash === '#brief') openBrief();
-  window.addEventListener('hashchange', function(){ if (location.hash === '#brief') openBrief(); });
-
-  // The same fill, for an AI agent working in the visitor's browser (see the WebMCP block below). It never sends.
-  form.fillBrief = function(d){
-    d = d || {};
-    if (d.service && Array.prototype.some.call(service.options, function(o){ return o.value === d.service; })) {
-      service.value = d.service;
-      var sp = optionPractice(option());
-      if (sp) check('practice', sp);
-    }
-    if (d.practice) check('practice', d.practice);
-    if (d.start) check('when', d.start);
-    if (typeof d.working_on === 'string') working.value = d.working_on.slice(0, 500);
-    if (typeof d.not_working === 'string') stuck.value = d.not_working.slice(0, 500);
-    openBrief();
-    update();
-    return { to: EMAIL, subject: subject.value, body: body(), mailto: mailto(),
-      note: 'Nothing was sent. The brief on the page now shows this draft; the person reviews it and sends it from their own email app.' };
+  // Home page: the first message in three taps (what's going on, which one, when). It becomes an email or a message
+  // the visitor reads and sends from their own app. Nothing is sent or stored by the page.
+  var root = document.getElementById('taps');
+  if (!root) return;
+  var EMAIL = 'pbonaccorsi@gmail.com', IG = 'https://ig.me/m/somehippie';
+  var ASK = [
+    { id: 'buy', label: 'Making a purchase', next: [
+      { id: 'car', label: 'A car', says: "I'm buying a car", subject: 'Car buying' },
+      { id: 'home', label: 'A home', says: "I'm buying a home", subject: 'Home-buying math' },
+      { id: 'card', label: 'A credit card', says: "I'm choosing a credit card", subject: 'Credit card strategy' },
+      { id: 'other', label: 'Something else', says: "I'm making a purchase", subject: 'Making a purchase' } ] },
+    { id: 'project', label: 'Starting a project', next: [
+      { id: 'build', label: 'A renovation or build', says: "I'm starting a renovation or build", subject: 'Big-project planning' },
+      { id: 'move', label: 'A move', says: "I'm planning a move", subject: 'Big-project planning' },
+      { id: 'business', label: 'A new business', says: "I'm starting a new business", subject: 'Big-project planning' },
+      { id: 'other', label: 'Something else', says: "I'm starting a big project", subject: 'Big-project planning' } ] },
+    { id: 'overwhelmed', label: 'Feeling overwhelmed', next: [
+      { id: 'files', label: 'Files and backups', says: "I'm overwhelmed by my files and backups", subject: 'File organization and backups' },
+      { id: 'money', label: 'Bills and money', says: "I'm overwhelmed by bills and money", subject: 'Bills and the cost of living' },
+      { id: 'house', label: 'Home and garden', says: "I'm behind on home and garden upkeep", subject: 'Home and garden' },
+      { id: 'start', label: 'Where to start', says: "I'm feeling overwhelmed and not sure where to start", subject: 'Feeling overwhelmed' } ] },
+    { id: 'work', label: 'Work and AI', next: [
+      { id: 'business', label: 'AI for my business', says: 'I want to put AI to work in my business', subject: 'AI consulting for professionals' },
+      { id: 'laptop', label: 'A new laptop', says: "I'm setting up a new laptop for Claude Code", subject: 'New-laptop setup for Claude Code' },
+      { id: 'resume', label: 'My resume', says: "I'm working on my resume and job hunt", subject: 'Resumes and staffing-agency job hunting' },
+      { id: 'hobby', label: 'AI as a hobby', says: 'I want to get into AI as a hobby', subject: 'AI as a hobby' } ] }
+  ];
+  var WHEN = [
+    { id: 'week', label: 'This week', says: "I'm hoping to start this week." },
+    { id: 'month', label: 'This month', says: "I'm hoping to start this month." },
+    { id: 'exploring', label: 'Just exploring', says: "I'm just exploring for now." }
+  ];
+  // A service picked elsewhere (the menu's "Ask about this", an agent) starts at "when", already filled in.
+  var FOR_SERVICE = {
+    'car-buying': ['buy', 'car'], 'home-buying': ['buy', 'home'], 'credit-cards': ['buy', 'card'], 'big-projects': ['project', 'other'],
+    'file-organization': ['overwhelmed', 'files'], 'bills': ['overwhelmed', 'money'], 'home-garden': ['overwhelmed', 'house'],
+    'hobbies': ['overwhelmed', 'start'], 'ai-consulting': ['work', 'business'], 'laptop-setup': ['work', 'laptop'],
+    'job-hunting': ['work', 'resume'], 'ai-hobby': ['work', 'hobby']
   };
-
-  // The plain email button stays for anyone who would rather skip the brief; once the brief is open, its button becomes the main one.
-  // Once a booking link is on the page, booking is the main way in and email steps back too.
-  var plain = document.querySelector('.contact-email');
-  var book = document.querySelector('.contact-book');
-  function rank(){
-    if (!plain) return;
-    var second = !more || more.open || (book && !book.hidden);
-    plain.classList.toggle('btn-primary', !second);
-    plain.classList.toggle('btn-secondary', second);
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var state = { what: null, which: null, custom: null, when: null, extra: '', step: 1 };
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function opts(list, picked){
+    return list.map(function(o){ return '<button type="button" class="taps-opt" data-v="' + o.id + '" aria-pressed="' + (o.id === picked) + '">' + esc(o.label) + '</button>'; }).join('');
   }
-  if (more) more.addEventListener('toggle', rank);
-  rank();
-  update();
+  function step(n, q, inner, back){
+    return '<div class="taps-step" data-n="' + n + '"' + (n > 1 ? ' hidden' : '') + '>' +
+      '<h3 class="taps-q st-h3" tabindex="-1">' + q + '</h3>' +
+      '<div class="taps-options" role="group" aria-label="' + q + '">' + inner + '</div>' +
+      (back ? '<div class="taps-foot"><button type="button" class="taps-link taps-back">Back</button></div>' : '') + '</div>';
+  }
+  root.innerHTML =
+    '<div class="taps-progress" aria-hidden="true"><span></span><span></span><span></span></div>' +
+    '<p class="taps-count st-label" aria-live="polite"></p>' +
+    step(1, "What's going on?", opts(ASK), false) +
+    step(2, 'Which one?', '', true) +
+    step(3, 'When are you hoping to start?', opts(WHEN), true) +
+    '<div class="taps-result" hidden>' +
+      '<h3 class="taps-q st-h3" tabindex="-1">Your first message</h3>' +
+      '<p class="taps-subject st-small"></p><p class="taps-draft st-body"></p>' +
+      '<div class="taps-send">' +
+        '<a class="btn btn-primary taps-email" href="mailto:' + EMAIL + '">Send it by email</a>' +
+        '<button type="button" class="btn btn-secondary taps-copy">Copy it</button>' +
+        '<a class="btn btn-secondary taps-ig" href="' + IG + '">Send on Instagram</a>' +
+      '</div>' +
+      '<p class="taps-status st-small" role="status"></p>' +
+      '<p class="taps-note st-small">It goes to ' + EMAIL + '. Nothing is sent until you send it.</p>' +
+      '<div class="taps-foot"><button type="button" class="taps-link taps-restart">Start over</button></div>' +
+    '</div>';
+  var steps = Array.prototype.slice.call(root.querySelectorAll('.taps-step'));
+  var result = root.querySelector('.taps-result');
+  var bars = Array.prototype.slice.call(root.querySelectorAll('.taps-progress span'));
+  var count = root.querySelector('.taps-count');
+  var status = root.querySelector('.taps-status');
 
-  // On-device subject line: only where Chrome's built-in Summarizer is already on this computer.
-  // It never triggers the model download, and the text never leaves the browser.
-  var suggest = form.querySelector('.brief-suggest');
-  if (!suggest || !('Summarizer' in self)) return;
-  var opts = { type: 'headline', length: 'short', format: 'plain-text', expectedInputLanguages: ['en'], outputLanguage: 'en',
-    sharedContext: 'A short email from someone asking a one-person consultancy for help.' };
-  var suggestBtn = suggest.querySelector('button');
-  var note = suggest.querySelector('p');
-  Promise.resolve().then(function(){ return self.Summarizer.availability(opts); }).then(function(a){
-    if (a !== 'available') return;
-    suggest.hidden = false;
-    suggestBtn.addEventListener('click', function(){
-      var text = (working.value.trim() + '\n' + stuck.value.trim()).trim();
-      if (text.length < 20) { note.textContent = 'Write a sentence or two above first.'; return; }
-      suggestBtn.disabled = true;
-      note.textContent = 'Writing a subject on this device.';
-      var s;
-      self.Summarizer.create(opts).then(function(summarizer){
-        s = summarizer;
-        return s.summarize(text, { context: 'Write it as a short email subject line.' });
-      }).then(function(out){
-        var line = String(out || '').trim().replace(/^["'“]+|["'”]+$/g, '').replace(/\.$/, '');
-        if (line) { subject.value = 'Small Tech: ' + line; subjectEdited = true; update(); }
-        note.textContent = "Suggested by Chrome's built-in model, on this device. Nothing left your browser. Edit it as you like.";
-      }).catch(function(){
-        note.textContent = "Couldn't write a suggestion here. The subject above works as it is.";
-      }).then(function(){
-        suggestBtn.disabled = false;
-        if (s && s.destroy) s.destroy();
-      });
-    });
-  }).catch(function(){});
+  function group(){ for (var i = 0; i < ASK.length; i++) if (ASK[i].id === state.what) return ASK[i]; return null; }
+  function pick(){ var g = group(); if (!g) return null; for (var i = 0; i < g.next.length; i++) if (g.next[i].id === state.which) return g.next[i]; return null; }
+  function when(){ for (var i = 0; i < WHEN.length; i++) if (WHEN[i].id === state.when) return WHEN[i]; return null; }
+  function draft(){
+    var p = state.custom || pick(), w = when();
+    var subject = 'Small Tech: ' + (p ? p.subject : 'Starting a conversation');
+    var lines = ['Hi Paolo,', '', [p ? p.says + '.' : '', w ? w.says : ''].join(' ').trim()];
+    if (state.extra) lines.push('', state.extra);
+    lines.push('', 'Could we set up a free call?');
+    var body = lines.join('\n');
+    return { subject: subject, body: body,
+      mailto: 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body + '\n').replace(/%0A/g, '%0D%0A') };
+  }
+  function mark(el, v){ Array.prototype.forEach.call(el.querySelectorAll('.taps-opt'), function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === v)); }); }
+  function fillSecond(){ var g = group(); steps[1].querySelector('.taps-options').innerHTML = g ? opts(g.next, state.which) : ''; }
+  function show(n, focus){
+    state.step = n;
+    steps.forEach(function(s){ s.hidden = Number(s.getAttribute('data-n')) !== n; s.classList.remove('is-in'); });
+    result.hidden = n !== 4;
+    result.classList.remove('is-in');
+    var el = n === 4 ? result : steps[n - 1];
+    if (!reduce.matches) { void el.offsetWidth; el.classList.add('is-in'); }
+    bars.forEach(function(b, i){ b.classList.toggle('done', n === 4 || i < n); });
+    count.textContent = n === 4 ? 'Ready to send' : 'Step ' + n + ' of 3';
+    if (n === 4) {
+      var d = draft();
+      root.querySelector('.taps-subject').textContent = 'Subject: ' + d.subject;
+      root.querySelector('.taps-draft').textContent = d.body;
+      root.querySelector('.taps-email').href = d.mailto;
+      status.textContent = '';
+    }
+    if (focus) el.querySelector('.taps-q').focus({ preventScroll: true });
+  }
+  function serviceTitle(id){ for (var i = 0; i < SMALL_TECH_SERVICES.length; i++) if (SMALL_TECH_SERVICES[i][0] === id) return SMALL_TECH_SERVICES[i][1]; return ''; }
+  function preset(id){
+    var path = FOR_SERVICE[id], title = serviceTitle(id);
+    if (path) { state.what = path[0]; state.which = path[1]; state.custom = null; mark(steps[0], state.what); fillSecond(); return true; }
+    if (title) { state.what = state.which = null; state.custom = { says: "I'd like help with " + title.charAt(0).toLowerCase() + title.slice(1), subject: title }; return true; }
+    return false;
+  }
+
+  root.addEventListener('click', function(e){
+    var opt = e.target.closest('.taps-opt');
+    if (opt) {
+      var n = Number(opt.closest('.taps-step').getAttribute('data-n')), v = opt.getAttribute('data-v');
+      if (n === 1) { state.what = v; state.which = null; state.custom = null; mark(steps[0], v); fillSecond(); show(2, true); }
+      else if (n === 2) { state.which = v; mark(steps[1], v); show(3, true); }
+      else { state.when = v; mark(steps[2], v); show(4, true); }
+      return;
+    }
+    if (e.target.closest('.taps-back')) { show(state.step === 3 && state.custom ? 1 : state.step - 1, true); return; }
+    if (e.target.closest('.taps-restart')) { state.what = state.which = state.custom = state.when = null; state.extra = ''; steps.forEach(function(s){ mark(s, null); }); show(1, true); return; }
+    var copy = e.target.closest('.taps-copy'), ig = e.target.closest('.taps-ig');
+    if (copy || ig) {
+      var d = draft();
+      var text = ig ? d.body : 'To: ' + EMAIL + '\nSubject: ' + d.subject + '\n\n' + d.body;
+      var failed = function(){ status.textContent = ig ? '' : "Copy didn't work here. Select the message and copy it."; };
+      try {
+        navigator.clipboard.writeText(text).then(function(){ status.textContent = ig ? 'Copied. Paste it into the chat.' : 'Copied.'; }, failed);
+      } catch (err) { failed(); }
+    }
+  });
+
+  // Links can start it part-way: index.html?about=car-buying#contact (the menu's "Ask about this"), &when=month,
+  // or ?q=words from a menu search that found nothing.
+  var params = new URLSearchParams(location.search);
+  var about = params.get('about'), q = (params.get('q') || '').trim().slice(0, 80), w = params.get('when');
+  var started = false;
+  if (about && preset(about)) started = true;
+  else if (q) { state.custom = { says: "I'm looking for help with " + q, subject: q }; started = true; }
+  if (started && w && WHEN.some(function(x){ return x.id === w; })) { state.when = w; mark(steps[2], w); show(4, false); }
+  else show(started ? 3 : 1, false);
+
+  // For an AI agent working in the visitor's browser (see the WebMCP block below). It fills the page and never sends.
+  root.draftFor = function(input){
+    input = input || {};
+    state.extra = [input.working_on ? "What I'm working on: " + String(input.working_on).slice(0, 500) : '',
+                   input.not_working ? "What isn't working: " + String(input.not_working).slice(0, 500) : ''].filter(Boolean).join('\n');
+    if (!(input.service && preset(input.service))) { state.what = state.which = null; state.custom = { says: "I'd like to talk something through", subject: 'Starting a conversation' }; }
+    state.when = WHEN.some(function(x){ return x.id === input.start; }) ? input.start : 'exploring';
+    mark(steps[2], state.when);
+    show(4, false);
+    var d = draft();
+    return { subject: d.subject, body: d.body, mailto: d.mailto, note: 'Nothing was sent. The page now shows this draft; the person reads it and sends it from their own email app.' };
+  };
 })();
 
 (function(){
@@ -374,7 +383,7 @@
         first_call: 'Free',
         fees: 'Paid only by the person he helps; no commissions from sellers.',
         first_message: "Say what you're working on and what's not working about it.",
-        brief: base + 'index.html#brief',
+        first_message_tool: base + 'index.html#contact',
         location: 'Fremont, California',
         note: 'The site has no forms that submit anywhere. Inquiries go by email or message, sent by the person.'
       };
@@ -395,10 +404,7 @@
       var situation = section && section.querySelector('h2') ? section.querySelector('h2').textContent.trim() : '';
       return { id: s.id.replace(/^svc-/, ''), title: s.querySelector('h3').textContent.trim(), situation: situation, practice: s.getAttribute('data-practice'), description: desc, url: base + 'services.html#' + s.id };
     });
-    return Array.prototype.map.call(document.querySelectorAll('#brief-service option'), function(o){
-      if (!o.value) return null;
-      return { id: o.value, title: o.textContent.trim(), practice: o.parentNode.getAttribute('data-practice') || 'other', url: base + 'services.html#svc-' + o.value };
-    }).filter(Boolean);
+    return SMALL_TECH_SERVICES.map(function(s){ return { id: s[0], title: s[1], practice: s[2], url: base + 'services.html#svc-' + s[0] }; });
   }
   register({
     name: 'small_tech_services',
@@ -421,20 +427,19 @@
     }
   });
 
-  var form = document.querySelector('.brief');
-  if (form && typeof form.fillBrief === 'function') register({
+  var taps = document.getElementById('taps');
+  if (taps && typeof taps.draftFor === 'function') register({
     name: 'small_tech_draft_inquiry',
-    title: 'Draft an email to Small Tech',
-    description: 'Fills in the brief on this page and returns the draft email: subject, body and a mailto link. It does not send anything; the person reads it and sends it from their own email app.',
+    title: 'Draft a first message to Small Tech',
+    description: 'Fills in the three-tap first message on this page and returns the draft email: subject, body and a mailto link. It does not send anything; the person reads it and sends it from their own email app.',
     inputSchema: { type: 'object', properties: {
-      practice: { type: 'string', enum: ['cd', 'ai', 'fin', 'unsure'], description: 'cd = Creative Direction, ai = AI Training, fin = Personal Finance' },
       service: { type: 'string', description: 'A service id from small_tech_services, if one fits' },
+      start: { type: 'string', enum: ['week', 'month', 'exploring'], description: 'When they would like to start' },
       working_on: { type: 'string', maxLength: 500, description: 'What the person is working on, in their words' },
-      not_working: { type: 'string', maxLength: 500, description: "What isn't working about it" },
-      start: { type: 'string', enum: ['week', 'month', 'exploring'], description: 'When they would like to start' }
-    }, required: ['working_on'] },
+      not_working: { type: 'string', maxLength: 500, description: "What isn't working about it" }
+    } },
     annotations: { readOnlyHint: false },
-    execute: function(input){ return Promise.resolve(out(form.fillBrief(input))); }
+    execute: function(input){ return Promise.resolve(out(taps.draftFor(input))); }
   });
 })();
 

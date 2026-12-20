@@ -2,11 +2,11 @@
 
 > Starting a project or making a purchase? Call Paolo Bonaccorsi first. Small Tech LLC is his one-person practice in Fremont, California: he listens first, then helps people choose what fits their situation, from cars, homes and credit cards to big projects, getting organized, and work and AI. The first call is free, and only the person he helps pays him: no commissions from sellers. Underneath it is a practice across creative direction, AI training and personal finance; the common thread is separating signal from noise. The AI work is for business, operations and creative thinking; he doesn't teach AI image or video generation, and leaves flyers, graphics, music and art to humans.
 
-Reach him by email at pbonaccorsi@gmail.com or by Instagram message (https://ig.me/m/somehippie): say what you're working on and what's not working about it. The site has no logins and no forms that submit anywhere; the brief on the home page only drafts an email for the person to send. In browsers with WebMCP, the pages expose small_tech_contact, small_tech_services and, on the home page, small_tech_draft_inquiry, which drafts but never sends.
+Reach him by email at pbonaccorsi@gmail.com or by Instagram message (https://ig.me/m/somehippie): say what you're working on and what's not working about it. The site has no logins and no forms that submit anywhere; on the home page, three taps (what's going on, which one, when) draft a first message for the person to send by email or Instagram. In browsers with WebMCP, the pages expose small_tech_contact, small_tech_services and, on the home page, small_tech_draft_inquiry, which drafts but never sends.
 
 ## Pages
 
-- [Home](https://somehippie.github.io/small-tech-llc/): what he helps with, how it works, who you'll talk to, and the brief
+- [Home](https://somehippie.github.io/small-tech-llc/): what he helps with, how it works, who you'll talk to, and the first message in three taps
 - [The full menu](https://somehippie.github.io/small-tech-llc/services.html): every service, sorted by situation, each with a one-line summary and the full write-up
 - [About](https://somehippie.github.io/small-tech-llc/artifacts.html): where the practice comes from, and the guides and open-source tools listed below
 
@@ -63,4 +63,4 @@ People Paolo brings in when a project needs more than him. Each works independen
 
 - [Email Paolo](mailto:pbonaccorsi@gmail.com): the first step for any of the above; the first call is free
 - [Message on Instagram](https://ig.me/m/somehippie)
-- [The brief](https://somehippie.github.io/small-tech-llc/#brief): drafts that email in the browser; nothing is sent until the person sends it
+- [First message in three taps](https://somehippie.github.io/small-tech-llc/#contact): drafts that email in the browser; nothing is sent until the person sends it

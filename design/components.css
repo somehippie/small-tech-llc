@@ -5,6 +5,7 @@
   --rule: var(--st-rule); --accent: var(--st-accent); --accent-ink: var(--st-accent-ink);
   --on-accent: var(--st-on-accent);
   --btn-fill: var(--st-ink); --btn-text: var(--st-on-accent);
+  --sky: var(--st-sky); --on-sky: var(--st-on-sky); --sky-soft: var(--st-sky-soft); --sky-rule: var(--st-sky-rule); --sky-2: var(--st-sky-2);
   --face: var(--font-archivo, "Archivo", "Helvetica Neue", Arial, sans-serif);
 }
 [data-flavor] { background: var(--paper); color: var(--ink); font-family: var(--face); }
@@ -16,6 +17,8 @@
 .st-display { font-stretch: 125%; }
 .st-h2 { font-stretch: 112%; }
 .st-label { font-stretch: 75%; }
+.st-word { font-stretch: 125%; }
+.st-statement { font-stretch: 112%; }
 
 /* Button */
 .btn {

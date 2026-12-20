@@ -81,3 +81,17 @@
   .st-display .lead-in { font-size: 24px; line-height: 1.25; }
   .st-h2 { font-size: 27px; line-height: 1.15; }
 }
+
+/* Approved bends (Dec 2026, Paolo): the Orb's own sky as one colour field, for the conversation at the end of a page,
+   and two larger sizes for the steps and the thesis. Added in the Small Tech copy first; carry back to the shared system if they stay. */
+:root { --st-sky: #b9cfea; --st-on-sky: #17191b; --st-sky-soft: #33404d; --st-sky-rule: #8ea9cb; --st-sky-2: #cfdef2; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --st-sky: #16283d; --st-on-sky: #e6e8e6; --st-sky-soft: #b3c2d3; --st-sky-rule: #34506f; --st-sky-2: #1c3350; }
+}
+:root[data-theme="dark"] { --st-sky: #16283d; --st-on-sky: #e6e8e6; --st-sky-soft: #b3c2d3; --st-sky-rule: #34506f; --st-sky-2: #1c3350; }
+.st-word { font-family: var(--font-archivo); font-size: 64px; line-height: 1.0; font-weight: 800; letter-spacing: -0.02em; }
+.st-statement { font-family: var(--font-archivo); font-size: 48px; line-height: 1.1; font-weight: 700; letter-spacing: -0.01em; }
+@media (max-width: 720px) {
+  .st-word { font-size: 44px; }
+  .st-statement { font-size: 27px; line-height: 1.15; }
+}

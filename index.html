@@ -85,12 +85,18 @@
   </div>
 </header>
 
-<main class="wrap" id="top">
+<main id="top">
 
-  <section class="hero">
-    <div class="hero-text">
+  <section class="cover" aria-labelledby="headline">
+    <figure class="cover-photo">
+      <img src="assets/pavilion.jpg" width="1200" height="1200" alt="Looking up through the perforated white shell of The Orb, its openings framing a blue sky.">
+      <figcaption class="st-small">The Orb. Photograph by Paolo Bonaccorsi.</figcaption>
+    </figure>
+    <div class="cover-plate">
       <p class="byline st-label soft">Paolo Bonaccorsi, Fremont, CA</p>
-      <h1 class="st-display"><span class="lead-in">Starting a project?</span> <span class="lead-in">Making a purchase?</span> Call me first.</h1>
+      <h1 class="st-display" id="headline"><span class="lead-in">Starting a project?</span> <span class="lead-in">Making a purchase?</span> Call me first.</h1>
+    </div>
+    <div class="cover-rest">
       <p class="lede st-body soft">I listen first, then help you choose what fits your situation.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#contact">Set up a free call</a>
@@ -101,12 +107,9 @@
         <li>No commissions from sellers</li>
       </ul>
     </div>
-    <figure class="hero-figure">
-      <img class="hero-photo" src="assets/pavilion.jpg" width="1200" height="1200" alt="Looking up through the perforated white shell of The Orb, its openings framing a blue sky.">
-      <figcaption class="st-small">The Orb. Photograph by Paolo Bonaccorsi.</figcaption>
-    </figure>
   </section>
 
+  <div class="wrap">
   <section id="help">
     <div class="section-grid">
       <h2 class="st-h2">What I help with</h2>
@@ -125,130 +128,41 @@
   </section>
 
   <section id="how">
-    <div class="section-grid">
-      <h2 class="st-h2">How it works</h2>
-      <ol class="steps" role="list">
-        <li><span class="st-label">Call</span><span class="st-body">Tell me what's going on. The first call is free.</span></li>
-        <li><span class="st-label">Plan</span><span class="st-body">I listen, do the research, and lay out what fits.</span></li>
-        <li><span class="st-label">Decide</span><span class="st-body">You choose, with the numbers and next steps in hand.</span></li>
-      </ol>
-    </div>
+    <h2 class="st-h2">How it works</h2>
+    <ol class="steps" role="list">
+      <li><span class="st-word">Call</span><span class="st-body soft">Tell me what's going on. The first call is free.</span></li>
+      <li><span class="st-word">Plan</span><span class="st-body soft">I listen, do the research, and lay out what fits.</span></li>
+      <li><span class="st-word">Decide</span><span class="st-body soft">You choose, with the numbers and next steps in hand.</span></li>
+    </ol>
   </section>
 
   <section id="about">
-    <div class="section-grid">
-      <h2 class="st-h2">Who you'll talk to</h2>
-      <div class="flow">
-        <p class="st-body">I'm Paolo. During my time as a contractor at Google, Apple and Oculus VR, I've managed product launches, clinical research studies, and data curation teams for AI model training.</p>
-        <p class="thesis st-h3 soft">The job isn't to add more. It's to identify signal and get out of its way.</p>
-        <a class="more-link st-body" href="artifacts.html">More about me and what I've made</a>
-      </div>
+    <h2 class="st-h2">Who you'll talk to</h2>
+    <div class="about-body">
+      <p class="st-body">I'm Paolo. During my time as a contractor at Google, Apple and Oculus VR, I've managed product launches, clinical research studies, and data curation teams for AI model training.</p>
+      <p class="thesis st-statement">The job isn't to add more. It's to identify signal and get out of its way.</p>
+      <a class="more-link st-body" href="artifacts.html">More about me and what I've made</a>
     </div>
   </section>
+  </div>
 
-  <section id="contact">
-    <div class="section-grid">
-      <h2 class="st-h2">Start a conversation</h2>
-      <div class="contact-body">
-        <p class="st-body">The first call is free. Reach me however's easiest.</p>
-        <div class="contact-actions">
-          <!-- To turn these on, put the booking page's link in href and a phone number in tel:/sms:, then remove hidden. -->
-          <a class="btn btn-primary contact-book" data-contact="book" href="" hidden>Book a free call</a>
-          <a class="btn btn-secondary contact-call" data-contact="call" href="" hidden>Call or text</a>
-          <a class="btn btn-primary contact-email" href="mailto:pbonaccorsi@gmail.com">Email pbonaccorsi@gmail.com</a>
-          <a class="btn btn-secondary contact-ig" href="https://ig.me/m/somehippie">Message me on Instagram</a>
+  <section id="contact" class="field-sky" aria-labelledby="contact-title">
+    <span id="brief"></span>
+    <div class="wrap">
+      <div class="section-grid">
+        <div class="contact-head">
+          <h2 class="st-h2" id="contact-title">Start a conversation</h2>
+          <p class="st-body">The first call is free. Three taps, and I'll draft your first message.</p>
+          <div class="contact-actions">
+            <!-- To turn these on, put the booking page's link in href and a phone number in tel:/sms:, then remove hidden. -->
+            <a class="btn btn-primary contact-book" data-contact="book" href="" hidden>Book a free call</a>
+            <a class="btn btn-secondary contact-call" data-contact="call" href="" hidden>Call or text</a>
+          </div>
+          <p class="contact-direct st-small">Or reach me directly: <a class="contact-email" href="mailto:pbonaccorsi@gmail.com">pbonaccorsi@gmail.com</a> or <a class="contact-ig" href="https://ig.me/m/somehippie">an Instagram message</a>.</p>
         </div>
+        <div class="taps" id="taps"></div>
       </div>
     </div>
-
-    <details class="brief-more" id="brief">
-    <summary>
-      <h3 class="st-h3" id="brief-title">Or fill in a short brief</h3>
-      <span class="st-small soft">It turns into an email you can read before you send it.</span>
-    </summary>
-    <form class="brief st-body" aria-labelledby="brief-title">
-      <div class="brief-fields">
-        <fieldset class="group">
-          <legend class="st-label">What's it about?</legend>
-          <div class="chips">
-            <label class="chip st-label ch-cd"><input type="radio" name="practice" value="cd"><span class="knob" aria-hidden="true"></span>Creative Direction</label>
-            <label class="chip st-label ch-ai"><input type="radio" name="practice" value="ai"><span class="knob" aria-hidden="true"></span>AI Training</label>
-            <label class="chip st-label ch-fin"><input type="radio" name="practice" value="fin"><span class="knob" aria-hidden="true"></span>Personal Finance</label>
-            <label class="chip st-label"><input type="radio" name="practice" value="unsure" checked>Not sure yet</label>
-          </div>
-        </fieldset>
-        <div class="field">
-          <label class="st-label" for="brief-service">Which part of the menu <span class="faint">(optional)</span></label>
-          <select class="input" id="brief-service" name="service">
-            <option value="">Pick one, or leave it</option>
-            <optgroup label="Creative Direction" data-practice="cd">
-              <option value="artist-development">Artist and creator development</option>
-              <option value="web-presence">Web presence</option>
-            </optgroup>
-            <optgroup label="AI Training" data-practice="ai">
-              <option value="ai-consulting">AI consulting for professionals</option>
-              <option value="laptop-setup">New-laptop setup for Claude Code</option>
-              <option value="file-organization">File organization and backups</option>
-              <option value="ai-hobby">AI as a hobby</option>
-            </optgroup>
-            <optgroup label="Personal Finance" data-practice="fin">
-              <option value="credit-cards">Credit card strategy</option>
-              <option value="bills">Bills and the cost of living</option>
-              <option value="housing">Housing, jobs and commuting</option>
-              <option value="job-hunting">Resumes and staffing-agency job hunting</option>
-              <option value="home-buying">Home-buying math</option>
-              <option value="car-buying">Car buying</option>
-            </optgroup>
-            <optgroup label="Everything else" data-practice="">
-              <option value="big-projects">Starting a big project</option>
-              <option value="operations">Operations, QA and NPI</option>
-              <option value="hobbies">Hobbies and life coaching</option>
-              <option value="home-garden">Home and garden</option>
-            </optgroup>
-          </select>
-        </div>
-        <div class="field">
-          <label class="st-label" for="brief-working">What are you working on?</label>
-          <textarea class="input" id="brief-working" name="working" rows="4" maxlength="500"></textarea>
-        </div>
-        <div class="field">
-          <label class="st-label" for="brief-stuck">What's not working about it?</label>
-          <textarea class="input" id="brief-stuck" name="stuck" rows="4" maxlength="500"></textarea>
-        </div>
-        <fieldset class="group">
-          <legend class="st-label">When would you like to start?</legend>
-          <div class="chips">
-            <label class="chip st-label"><input type="radio" name="when" value="week">This week</label>
-            <label class="chip st-label"><input type="radio" name="when" value="month">This month</label>
-            <label class="chip st-label"><input type="radio" name="when" value="exploring" checked>Just exploring</label>
-          </div>
-        </fieldset>
-      </div>
-
-      <div class="brief-preview" role="group" aria-labelledby="preview-title">
-        <h3 class="st-label" id="preview-title">Your email</h3>
-        <dl class="brief-to st-small"><dt>To</dt><dd>pbonaccorsi@gmail.com</dd></dl>
-        <div class="field">
-          <label class="st-label" for="brief-subject">Subject</label>
-          <input class="input" id="brief-subject" name="subject" type="text" maxlength="120" autocomplete="off">
-        </div>
-        <div class="brief-suggest" hidden>
-          <button type="button" class="btn btn-secondary">Suggest a subject on this device</button>
-          <p class="st-small faint" role="status"></p>
-        </div>
-        <div class="field">
-          <p class="st-label" id="brief-message-label">Message</p>
-          <div class="brief-message st-small" role="region" aria-labelledby="brief-message-label" tabindex="0"></div>
-        </div>
-        <div class="brief-actions">
-          <a class="btn btn-primary brief-send" href="mailto:pbonaccorsi@gmail.com">Open in your email app</a>
-          <button type="button" class="btn btn-secondary brief-copy">Copy the message</button>
-        </div>
-        <p class="st-small faint">Nothing here is sent or saved. It only becomes an email when you send it.</p>
-        <p class="st-small brief-status" role="status"></p>
-      </div>
-    </form>
-    </details>
   </section>
 
 </main>

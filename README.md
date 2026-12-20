@@ -25,9 +25,10 @@ first."), one line on how he works, the two buttons, and a ruled strip with
 "First call free" and "No commissions from sellers". Under it, the situations people come with (buying a car, buying a
 home, credit cards and bills, starting a big project, feeling overwhelmed, work
 and AI), each opening its part of the menu; three steps named in words (Call,
-Plan, Decide); a short "Who you'll talk to"; and how to start a conversation.
-The brief stays folded under its heading until someone opens it or arrives to
-fill it in. The deeper material has its own pages: the full menu, and About.
+Plan, Decide, set large); "Who you'll talk to", with the thesis set as a
+statement; and "Start a conversation" on a field of the Orb's sky, where three
+taps draft a first message. The deeper material has its own pages: the full
+menu, and About.
 
 On phones (720px and under) the design system sets smaller, narrower headlines
 (display 44px at 108% width, h2 27px at 104%) and the main buttons run the full
@@ -35,11 +36,12 @@ width. The two questions in the headline are a softer lead-in (`.lead-in`)
 before "Call me first." These phone sizes were added to this copy of the design
 system first; carry them back to the shared system.
 
-The hero photograph is The Orb, a perforated pavilion, shot by Paolo
-Bonaccorsi: on phones a 5:2 band edge to edge above the headline, on wider
-screens a 4:5 panel beside it with its credit as a caption. Below the hero,
-every section shares one grid: the heading in a narrower left column, the
-content in the right. The masthead is one row, the wordmark and the three links
+The home page opens on a cover: The Orb, a perforated pavilion shot by Paolo
+Bonaccorsi, runs edge to edge, and the headline sits on a piece of the page cut
+into its lower left, like a magazine's cover lines; on phones the words start
+under the photo instead. The photo stays still; on wider screens its credit
+sits under it on the right. Below the cover, sections
+are set apart by space and their headings rather than rules. The masthead is one row, the wordmark and the three links
 (Menu, About, Contact); on the narrowest phones the links wrap under the
 wordmark. The theme switch sits in the footer of every page.
 
@@ -59,19 +61,18 @@ share the masthead, footer, theme switch and stylesheets.
 
 ## Interactive layer
 
-Everything below works on GitHub Pages with no server, sends nothing anywhere,
-and adds no motion. Without JavaScript the pages read as before: the console and
-the brief stay hidden and the plain email button does the job.
+Everything below works on GitHub Pages with no server and sends nothing
+anywhere. Without JavaScript the pages read as before: the console and the three
+taps stay hidden and the plain email and Instagram links do the job.
 
 | Feature | Where | How it works |
 |---|---|---|
 | Menu console | `services.html` | Search the menu; words match from their start, and a search opens the services it finds (clearing it folds them again). Links can narrow it to one practice or group (`?solo=ai`, from the "How I work" links and the ChannelStrip); "Show everything" clears both. The address keeps the filter (`?solo=ai&q=files`), so a filtered menu can be shared. `/` jumps to the search box. "Print this menu" (desktop only) prints what is showing, every write-up open, in the light theme. The Network section isn't part of the menu: it isn't counted and it hides while a filter is on. |
 | Folded services | `services.html` | A link to a service (`#svc-home-buying`) opens it; a link to a situation with one service (`#buying-a-car`) opens that one. Without JavaScript the services still fold and open. |
-| Contact | every page | Email and Instagram now. "Book a free call" and "Call or text" are in the markup, hidden: put the booking page's link and a `tel:` number in their `href` and remove `hidden`. Once booking shows, it is the main button and email steps back. |
-| Ask about this | `services.html` | Each service links to the brief with that service already picked and the brief open (`index.html?about=credit-cards#contact`). |
-| The brief | `index.html#brief` | Folded under "Or fill in a short brief" until opened; a link with `#brief` or any pre-fill opens it. A few choices and two short answers become an email the visitor reads, then sends from their own app, or copies. Links can pre-fill it: `?about=`, `?practice=`, `?when=`, `?q=`. |
-| On-device subject line | the brief | Shows only where Chrome's built-in Summarizer is already on the computer. It never starts the model download, and the text never leaves the browser. |
-| Agent tools (WebMCP) | every page | Feature-detected tools an AI agent in the visitor's browser can call: `small_tech_contact`, `small_tech_services`, and on the home page `small_tech_draft_inquiry`, which fills the brief but never sends. Inert in browsers without WebMCP. |
+| Contact | every page | "Start a conversation" on the sky field, with email and Instagram as plain links. "Book a free call" and "Call or text" are in the markup, hidden: put the booking page's link and a `tel:` number in their `href` and remove `hidden`. On the menu and About pages, "Set up a free call" goes to the three taps on the home page. |
+| Three taps | `index.html#contact` | What's going on, which one, and when become a first message the visitor reads, then sends by email, copies, or sends on Instagram (copied first). Each step slides in as it answers a tap; reduced motion turns that off. Links can start it part-way: `?about=<service id>` (the menu's "Ask about this"), `&when=week`, or `?q=` from a menu search that found nothing. Old `#brief` links land on it. |
+| Ask about this | `services.html` | Each service links to the three taps with that service filled in, at "when" (`index.html?about=credit-cards#contact`). |
+| Agent tools (WebMCP) | every page | Feature-detected tools an AI agent in the visitor's browser can call: `small_tech_contact`, `small_tech_services`, and on the home page `small_tech_draft_inquiry`, which fills the three taps but never sends. Inert in browsers without WebMCP. |
 | Structured data | home and services | schema.org JSON-LD: the business, Paolo, and the service catalog. |
 | `llms.txt` | root | A plain summary of the site for AI tools, linked from the footer. |
 | `404.html` | root | GitHub Pages serves it for any missing path. |
@@ -79,8 +80,10 @@ the brief stay hidden and the plain email button does the job.
 When you add or rename a service, update four places: the entry in
 `services.html` (a `<details class="service">` with its `id="svc-…"`,
 `data-practice` and a one-line `.service-sum`, under the right situation), its
-line in the JSON-LD catalog at the top of `services.html`, the option in the
-brief's list in `index.html`, and its line in `llms.txt`. A new situation also
+line in the JSON-LD catalog at the top of `services.html`, its entry in
+`SMALL_TECH_SERVICES` at the top of the three taps in `site.js` (and in the
+taps' `FOR_SERVICE` map if one of the taps fits it), and its line in
+`llms.txt`. A new situation also
 needs a row in the home page's "What I help with" and a link in the menu's
 index.
 
