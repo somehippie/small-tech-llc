@@ -37,10 +37,8 @@ before "Call me first." These phone sizes were added to this copy of the design
 system first; carry them back to the shared system.
 
 The home page opens on a cover: The Orb, a perforated pavilion shot by Paolo
-Bonaccorsi, runs edge to edge, and the headline sits on a piece of the page cut
-into its lower left, like a magazine's cover lines; on phones the words start
-under the photo instead. The photo stays still; on wider screens its credit
-sits under it on the right. Below the cover, sections
+Bonaccorsi, runs edge to edge as a still band, and the words start under it on
+every screen. On wider screens the photo's credit sits under it on the right. Below the cover, sections
 are set apart by space and their headings rather than rules. The masthead is one row, the wordmark and the three links
 (Menu, About, Contact); on the narrowest phones the links wrap under the
 wordmark. The theme switch sits in the footer of every page.
@@ -67,7 +65,7 @@ taps stay hidden and the plain email and Instagram links do the job.
 
 | Feature | Where | How it works |
 |---|---|---|
-| Menu console | `services.html` | Search the menu; words match from their start, and a search opens the services it finds (clearing it folds them again). Links can narrow it to one practice or group (`?solo=ai`, from the "How I work" links and the ChannelStrip); "Show everything" clears both. The address keeps the filter (`?solo=ai&q=files`), so a filtered menu can be shared. `/` jumps to the search box. "Print this menu" (desktop only) prints what is showing, every write-up open, in the light theme. The Network section isn't part of the menu: it isn't counted and it hides while a filter is on. |
+| Menu console | `services.html` | Links can narrow the menu to one practice or group (`?solo=ai`, from the "How I work" links and the ChannelStrip); "Show everything" clears it. The address keeps the filter, so a narrowed menu can be shared. "Print this menu" (desktop only) prints what is showing, every write-up open, in the light theme. The Network section isn't part of the menu: it isn't counted and it hides while a filter is on. The menu had a search box until Dec 2026; with 16 services it went unused, so it was taken out. |
 | Folded services | `services.html` | A link to a service (`#svc-home-buying`) opens it; a link to a situation with one service (`#buying-a-car`) opens that one. Without JavaScript the services still fold and open. |
 | Contact | every page | "Start a conversation" on the sky field, with email and Instagram as plain links. "Book a free call" and "Call or text" are in the markup, hidden: put the booking page's link and a `tel:` number in their `href` and remove `hidden`. On the menu and About pages, "Set up a free call" goes to the three taps on the home page. |
 | Three taps | `index.html#contact` | What's going on, which one, and when become a first message the visitor reads, then sends by email, copies, or sends on Instagram (copied first). Each step slides in as it answers a tap; reduced motion turns that off. Links can start it part-way: `?about=<service id>` (the menu's "Ask about this"), `&when=week`, or `?q=` from a menu search that found nothing. Old `#brief` links land on it. |

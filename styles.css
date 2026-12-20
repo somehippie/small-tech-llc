@@ -53,8 +53,8 @@ main:has(> .field-sky:last-child) + footer .footer { border-top: 0; }
 .cover-photo { position: relative; margin: 0; height: min(42svh, 400px); background: var(--surface-2); }
 .cover-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
 .cover-photo figcaption { display: none; color: var(--ink-faint); }
-/* on phones the words start under the photo; the cut-out into the photo is for wider screens, where it has room */
-.cover-plate { position: relative; z-index: 1; padding: var(--space-6) var(--space-4) 0; background: var(--paper); }
+/* the words start under the photo on every screen, so nothing cuts into it */
+.cover-plate { padding: var(--space-6) var(--space-4) 0; }
 .cover-plate .byline { margin-bottom: var(--space-3); }
 .cover-plate h1 { text-wrap: balance; }
 .cover-rest { display: flex; flex-direction: column; gap: var(--space-6); padding: var(--space-6) var(--space-4) 0; }
@@ -188,7 +188,8 @@ details.service > summary:hover::after { border-color: var(--ink); }
 details.service h3 { max-width: none; }
 .service-sum { color: var(--ink-soft); text-wrap: pretty; }
 details.service > .service-body { padding-bottom: var(--space-8); }
-.menu-status { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-4); }
+.menu-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+.menu-print { margin-left: auto; }
 [data-flavor] .menu-reset { font-family: inherit; background: none; border: 0; padding: var(--space-2) 0; cursor: pointer; }
 .how-copy { display: flex; flex-direction: column; gap: var(--space-4); }
 .how-copy + .section-body { margin-top: var(--space-8); }
@@ -252,8 +253,6 @@ html:has(.lightbox[open]) { overflow: hidden; }
 
 /* ---- services page: the console above the menu ---- */
 .menu-console { align-self: stretch; display: flex; flex-direction: column; gap: var(--space-4); padding-top: var(--space-2); }
-.menu-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3) var(--space-6); }
-.menu-search { flex: 1 1 18ch; max-width: 40ch; }
 .menu-count { color: var(--ink-faint); }
 [data-flavor] .ask { color: var(--ink-faint); text-decoration: underline; padding-block: var(--space-1); }
 [data-flavor] .ask:hover { color: var(--ink); }
@@ -320,9 +319,9 @@ html:has(.lightbox[open]) { overflow: hidden; }
   section { padding-block: var(--space-16); }
   .masthead { padding-block: var(--space-4); }
   nav.top { gap: var(--space-2) var(--space-6); }
-  .cover-photo { height: min(60vh, 600px); }
-  .cover-photo figcaption { display: block; position: absolute; right: var(--space-6); top: calc(100% + var(--space-3)); }
-  .cover-plate { width: min(680px, 62%); margin-top: -180px; padding: var(--space-12) var(--space-12) 0 max(var(--space-6), calc((100% - 1080px) / 2 + var(--space-6))); }
+  .cover-photo { height: min(46vh, 480px); }
+  .cover-photo figcaption { display: block; position: absolute; right: max(var(--space-6), calc((100% - 1080px) / 2 + var(--space-6))); top: calc(100% + var(--space-3)); }
+  .cover-plate { padding: var(--space-6) var(--space-6) 0 max(var(--space-6), calc((100% - 1080px) / 2 + var(--space-6))); }
   .cover-rest { padding-left: max(var(--space-6), calc((100% - 1080px) / 2 + var(--space-6))); padding-right: var(--space-6); }
   .cover { padding-top: 0; padding-bottom: var(--space-8); }
   .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); border-top: 0; }

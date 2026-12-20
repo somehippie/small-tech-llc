@@ -86,76 +86,41 @@
 
 (function(){
   // Services page: the menu, sorted by situation. Each service is folded to its title and one line until opened.
-  // Links can narrow it to one practice (?solo=ai) and the search box narrows it by words; the address keeps both, so a filtered menu can be shared.
+  // Links can narrow it to one practice (?solo=ai); the address keeps the filter, so a narrowed menu can be shared.
   var panel = document.querySelector('.menu-console');
   if (!panel) return;
   var services = Array.prototype.slice.call(document.querySelectorAll('.service[data-practice]'));
   var sections = Array.prototype.slice.call(document.querySelectorAll('[data-menu-section]'));
-  var search = panel.querySelector('#menu-q');
   var count = panel.querySelector('.menu-count');
   var reset = panel.querySelector('.menu-reset');
-  var empty = panel.querySelector('.menu-empty');
-  var emptyLink = empty ? empty.querySelector('a') : null;
   var print = panel.querySelector('.menu-print');
   var network = document.getElementById('network');
   var NAMES = { cd: 'Creative Direction', ai: 'AI Training', fin: 'Personal Finance', pgm: 'Program management', life: 'For life', home: 'For the home' };
-  var texts = services.map(function(s){ return s.textContent.replace(/\s+/g, ' ').toLowerCase(); });
-  // Words match from their start, so "tub" finds "hot tub" but not "YouTube".
-  function finds(text, term){ return new RegExp('(^|[^a-z0-9])' + term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(text); }
   var params = new URLSearchParams(location.search);
   var solo = params.get('solo') || 'all';
   if (solo === 'teams') solo = 'pgm'; // the group was called For teams until Dec 2026; old links still work
   if (!NAMES[solo]) solo = 'all';
-  search.value = params.get('q') || '';
-
-  // A search opens what it finds; clearing it folds them again. One the visitor folds during a search stays folded.
-  services.forEach(function(s){
-    s.addEventListener('toggle', function(){ if (!s.open && s.hasAttribute('data-auto-open')) s.setAttribute('data-kept-folded', ''); });
-  });
 
   function apply(){
-    var raw = search.value.trim();
-    var terms = raw.toLowerCase().split(/\s+/).filter(Boolean);
     var shown = 0;
-    services.forEach(function(s, i){
-      var match = (solo === 'all' || s.getAttribute('data-practice') === solo) &&
-        terms.every(function(t){ return finds(texts[i], t); });
+    services.forEach(function(s){
+      var match = solo === 'all' || s.getAttribute('data-practice') === solo;
       s.hidden = !match;
       if (match) shown++;
-      if (terms.length) {
-        if (match && !s.open && !s.hasAttribute('data-kept-folded')) { s.open = true; s.setAttribute('data-auto-open', ''); }
-      } else {
-        if (s.hasAttribute('data-auto-open')) s.open = false;
-        s.removeAttribute('data-auto-open');
-        s.removeAttribute('data-kept-folded');
-      }
     });
     sections.forEach(function(sec){ sec.hidden = !sec.querySelector('.service[data-practice]:not([hidden])'); });
-    if (network) network.hidden = solo !== 'all' || terms.length > 0;
-    var all = shown === services.length;
-    count.textContent = (all ? services.length + ' services' : 'Showing ' + shown + ' of ' + services.length + ' services') +
-      (solo !== 'all' ? ', ' + NAMES[solo] + ' only' : '');
-    if (reset) reset.hidden = solo === 'all' && !terms.length;
-    if (empty) empty.hidden = shown !== 0;
-    if (emptyLink) emptyLink.href = 'index.html' + (raw ? '?q=' + encodeURIComponent(raw) : '') + '#contact';
-    var p = new URLSearchParams();
-    if (solo !== 'all') p.set('solo', solo);
-    if (raw) p.set('q', raw);
-    var qs = p.toString();
-    try { history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash); } catch (e) {} // sandboxed previews may refuse
+    if (network) network.hidden = solo !== 'all';
+    count.textContent = solo === 'all' ? services.length + ' services' :
+      'Showing ' + shown + ' of ' + services.length + ' services, ' + NAMES[solo] + ' only';
+    if (reset) reset.hidden = solo === 'all';
+    // old links may carry ?q= from the search box the menu had until Dec 2026; the address keeps only the filter
+    var qs = solo === 'all' ? '' : '?solo=' + solo;
+    try { history.replaceState(null, '', location.pathname + qs + location.hash); } catch (e) {} // sandboxed previews may refuse
   }
 
-  search.addEventListener('input', apply);
-  if (reset) reset.addEventListener('click', function(){ solo = 'all'; search.value = ''; apply(); search.focus(); });
+  // the button hides once clicked, so focus moves to the count it just changed
+  if (reset) reset.addEventListener('click', function(){ solo = 'all'; apply(); count.setAttribute('tabindex', '-1'); count.focus(); });
   if (print) print.addEventListener('click', function(){ window.print(); });
-  // "/" jumps to the search box; typing in a field is left alone.
-  document.addEventListener('keydown', function(e){
-    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
-    var t = e.target;
-    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    e.preventDefault();
-    search.focus();
-  });
 
   // Arriving at a service opens it; arriving at a situation with a single service opens that one.
   function openTarget(){
@@ -337,7 +302,7 @@ var SMALL_TECH_SERVICES = [
   });
 
   // Links can start it part-way: index.html?about=car-buying#contact (the menu's "Ask about this"), &when=month,
-  // or ?q=words from a menu search that found nothing.
+  // or ?q=words (from the menu's old search box).
   var params = new URLSearchParams(location.search);
   var about = params.get('about'), q = (params.get('q') || '').trim().slice(0, 80), w = params.get('when');
   var started = false;
