@@ -14,17 +14,16 @@ channel knobs, engraved labels. One typeface, Archivo, does all the work, and
 its width axis is the voice: expanded for headlines, condensed for labels and
 buttons. Pine is the only accent.
 
-The practices sit in a ChannelStrip, laid out like channels on a desk, one
-soloed at a time, under "How I work" on the menu page. Each practice keeps its
-own channel colour. The solo bar sliding in when you pick a channel is the only
-motion on the site.
+Each practice keeps its own channel colour, shown as the knob on every
+service's tag. The menu dropped its "How I work" ChannelStrip in December 2026,
+so the three taps sliding in as they answer is the only motion on the site.
 
 The home page says what Paolo does in the first phone screen, for people
 skimming: the headline ("Starting a project? Making a purchase? Call me
 first."), one line on how he works, the two buttons, and a ruled strip with
 "First call free" and "No commissions from sellers". Under it, the situations people come with (buying a car, buying a
 home, credit cards and bills, starting a big project, feeling overwhelmed, work
-and AI, learning a new skill), each opening its part of the menu; three steps named in words (Call,
+and AI), each opening its part of the menu; three steps named in words (Call,
 Plan, Decide, set large); "Who you'll talk to", with the thesis set as a
 statement; and "Start a conversation" on a field of the Orb's sky, where three
 taps draft a first message. The deeper material has its own pages: the full
@@ -65,7 +64,7 @@ taps stay hidden and the plain email and Instagram links do the job.
 
 | Feature | Where | How it works |
 |---|---|---|
-| Menu console | `services.html` | Links can narrow the menu to one practice or group (`?solo=ai`, from the "How I work" links and the ChannelStrip); "Show everything" clears it. The address keeps the filter, so a narrowed menu can be shared. "Print this menu" (desktop only) prints what is showing, every write-up open, in the light theme. The Network section isn't part of the menu: it isn't counted and it hides while a filter is on. The menu had a search box until Dec 2026; with 16 services it went unused, so it was taken out. |
+| Menu console | `services.html` | Links can narrow the menu to one practice or group (`?solo=ai`, so older shared links still work); "Show everything" clears it. The address keeps the filter, so a narrowed menu can be shared. "Print this menu" (desktop only) prints what is showing, every write-up open, in the light theme. The Network section isn't part of the menu: it isn't counted and it hides while a filter is on. The menu had a search box until Dec 2026; with 16 services it went unused, so it was taken out. |
 | Folded services | `services.html` | A link to a service (`#svc-home-buying`) opens it; a link to a situation with one service (`#buying-a-car`) opens that one. Without JavaScript the services still fold and open. |
 | Contact | every page | "Start a conversation" on the sky field, with email and Instagram as plain links. "Book a free call" and "Call or text" are in the markup, hidden: put the booking page's link and a `tel:` number in their `href` and remove `hidden`. On the menu and About pages, "Set up a free call" goes to the three taps on the home page. |
 | Three taps | `index.html#contact` | What's going on, which one, and when become a first message the visitor reads, then sends by email, copies, or sends on Instagram (copied first). Each step slides in as it answers a tap; reduced motion turns that off. Links can start it part-way: `?about=<service id>` (the menu's "Ask about this"), `&when=week`, or `?q=` from a menu search that found nothing. Old `#brief` links land on it. |
@@ -82,8 +81,8 @@ line in the JSON-LD catalog at the top of `services.html`, its entry in
 `SMALL_TECH_SERVICES` at the top of the three taps in `site.js` (and in the
 taps' `FOR_SERVICE` map if one of the taps fits it), and its line in
 `llms.txt`. A new situation also
-needs a row in the home page's "What I help with" and a link in the menu's
-index.
+needs a link in the menu's index, and a row in the home page's "What I help with"
+only if Paolo wants it on the home page ("Learning a new skill" is in the menu only).
 
 Two settings depend on where the site lives. `404.html` has
 `<base href="/small-tech-llc/">`; change it to `/` if the site moves to its own
@@ -112,7 +111,7 @@ design/tokens.css    design system tokens and type classes
 design/components.css  st flavor roles, buttons, ChannelStrip
 design/components/ChannelStrip/  component notes and example
 styles.css           page layout only, no colours or fonts
-site.js              ChannelStrip solo, theme switch, screenshot viewer,
+site.js              theme switch, screenshot viewer,
                      menu console, the brief, WebMCP tools
 llms.txt             plain summary of the site for AI tools
 sitemap.xml          the two pages, for search consoles

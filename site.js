@@ -1,21 +1,4 @@
-/* Small Tech LLC: page behaviour. Nothing here animates; the ChannelStrip's solo bar is the only motion, and it lives in CSS. */
-
-(function(){
-  // ChannelStrip: solo one practice at a time. Once a visitor picks one, the menu button below follows it.
-  var channels = document.querySelectorAll('.channel');
-  var menuLink = document.querySelector('.practice-more a');
-  var names = { cd: 'Creative Direction', ai: 'AI Training', fin: 'Personal Finance' };
-  channels.forEach(function(ch){
-    ch.addEventListener('click', function(){
-      channels.forEach(function(o){ o.setAttribute('aria-pressed', o === ch ? 'true' : 'false'); });
-      var m = ch.className.match(/\bch-(cd|ai|fin)\b/);
-      if (menuLink && m) {
-        menuLink.href = 'services.html?solo=' + m[1] + '#menu-count'; // lands on the filtered menu, its count first
-        menuLink.textContent = 'See the ' + names[m[1]] + ' services';
-      }
-    });
-  });
-})();
+/* Small Tech LLC: page behaviour. Nothing here animates; the three taps' slide-in is the only motion, and it lives in CSS. */
 
 (function(){
   // Theme switch: override the system setting, remembered in this browser.

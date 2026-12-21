@@ -94,22 +94,6 @@ section .flow > * + * { margin-top: var(--space-4); }
 .about-body .st-body { max-width: 58ch; text-wrap: pretty; }
 .about-body .thesis { max-width: 20ch; }
 
-/* ---- buses: the strip is split into direction and coaching ---- */
-/* only the soloed channel shows its description, so the strip reads as names and titles */
-.buses .channel[aria-pressed="false"] .desc { display: none; }
-.buses { display: grid; gap: var(--space-8); }
-.bus { display: flex; flex-direction: column; gap: var(--space-4); }
-.bus-head { display: flex; flex-direction: column; gap: var(--space-1); padding-bottom: var(--space-3); border-bottom: 1px solid var(--rule); }
-.bus .channels { grid-template-columns: 1fr; }
-@media (min-width: 721px) {
-  .buses { grid-template-columns: 1fr 2fr; gap: var(--space-6); }
-  .bus-coaching .channels, .bus:last-child .channels { grid-template-columns: 1fr 1fr; }
-}
-.practice-more { margin-top: var(--space-8); }
-
-/* ---- channels: the soloed channel reads at full ink ---- */
-.channel[aria-pressed="true"] .desc { color: var(--ink); }
-
 /* ---- home: what I help with, as a list of situations that open their part of the menu ---- */
 .situations { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
 .situations li { border-bottom: 1px solid var(--rule); }
@@ -133,7 +117,7 @@ section .flow > * + * { margin-top: var(--space-4); }
 
 /* ---- artifacts and services: ruled entries, not boxes ---- */
 .artifacts, .services { display: grid; }
-.artifact, .service, .network-entry {
+.artifact, .service {
   display: grid; gap: var(--space-4);
   padding-block: var(--space-8); border-top: 1px solid var(--rule);
 }
@@ -141,13 +125,17 @@ section .flow > * + * { margin-top: var(--space-4); }
 .artifact-head, .service-head { display: flex; flex-direction: column; gap: var(--space-2); }
 .artifact-tag, .service-tag { display: flex; align-items: center; gap: var(--space-2); color: var(--ink-faint); }
 .artifact-tag .knob, .service-tag .knob { width: var(--space-3); height: var(--space-3); flex: none; border-radius: var(--radius-knob); background: var(--ch); }
-.artifact h2, .artifact h3, .service h3, .network-entry h3 { text-wrap: balance; max-width: 24ch; }
+.artifact h2, .artifact h3, .service h3 { text-wrap: balance; max-width: 24ch; }
 .artifact-body, .service-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
 .artifact-desc, .service-desc { color: var(--ink-soft); }
-.artifact-facts, .service-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-1) var(--space-4); max-width: 52ch; }
-.artifact-facts dt, .service-facts dt { color: var(--ink-faint); }
-.artifact-facts dd, .service-facts dd { margin: 0; text-wrap: pretty; }
-.artifact-facts a, .service-facts a { padding-block: var(--space-1); }
+.service-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-1) var(--space-4); max-width: 52ch; }
+.service-facts dt { color: var(--ink-faint); }
+.service-facts dd { margin: 0; text-wrap: pretty; }
+.service-facts a { padding-block: var(--space-1); }
+/* ---- network: one line per person, the field first ---- */
+.network-list { display: grid; margin: 0; border-top: 1px solid var(--rule); }
+.network-list > div { display: grid; gap: var(--space-1); align-items: baseline; padding-block: var(--space-4); border-bottom: 1px solid var(--rule); }
+.network-list dd { margin: 0; text-wrap: pretty; }
 /* "this site" on Web presence: looks like a link, stays put, and says so. Plain text without scripts. */
 [data-flavor] .here-link { font: inherit; color: var(--accent); background: none; border: 0; padding: var(--space-1) 0; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: pointer; }
 [data-flavor] .here-link:hover { color: var(--accent-ink); }
@@ -193,8 +181,6 @@ details.service > .service-body { padding-bottom: var(--space-8); }
 .menu-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
 .menu-print { margin-left: auto; }
 [data-flavor] .menu-reset { font-family: inherit; background: none; border: 0; padding: var(--space-2) 0; cursor: pointer; }
-.how-copy { display: flex; flex-direction: column; gap: var(--space-4); }
-.how-copy + .section-body { margin-top: var(--space-8); }
 
 /* ---- services page: intro, hobby list, home and garden parts ---- */
 .page-intro { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-6); }
@@ -330,7 +316,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .steps li { border-bottom: 0; border-top: 1px solid var(--ink); padding-top: var(--space-4); }
   .taps-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .section-grid { grid-template-columns: 5fr 7fr; gap: var(--space-12); align-items: start; }
-  .artifact, .service, .network-entry { grid-template-columns: 5fr 7fr; gap: var(--space-12); }
+  .artifact, .service, .network-list > div { grid-template-columns: 5fr 7fr; gap: var(--space-12); }
   .menu-index ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .menu-index li:nth-last-child(-n+3) { border-bottom: 1px solid var(--rule); }
   /* a folded service reads as a menu line: the title on the left, its one line on the right; the write-up opens in the right column */
@@ -342,7 +328,6 @@ html:has(.lightbox[open]) { overflow: hidden; }
   details.service[open] > summary::after { top: calc(var(--space-6) + var(--space-4)); }
   details.service > .service-body { row-gap: var(--space-4); justify-items: start; }
   details.service > .service-body > * { grid-column: 2; }
-  .how-copy { max-width: 62ch; }
 }
 @media (min-width: 981px) {
   .page-intro { padding-block: var(--space-24) var(--space-16); }
@@ -359,11 +344,11 @@ html:has(.lightbox[open]) { overflow: hidden; }
 
 /* ---- print: the menu on paper, without the controls (site.js switches to the light theme while printing) ---- */
 @media print {
-  .skip-link, nav.top, .theme-toggle, .menu-console, .menu-index, .ask, .practice-more, .hero-cta, .taps, .artifact-foot, .contact-actions, .contact-body > .more-link, .lightbox, #how-i-work .buses { display: none !important; }
+  .skip-link, nav.top, .theme-toggle, .menu-console, .menu-index, .ask, .hero-cta, .taps, .artifact-foot, .contact-actions, .contact-body > .more-link, .lightbox { display: none !important; }
   .field-sky { background: none; }
   details.service > summary::after { display: none; }
   .wrap { max-width: none; }
   section, .cover, .page-intro { padding-block: var(--space-6); }
   .services, .artifacts { display: block; }
-  .service, .artifact, .network-entry { break-inside: avoid; }
+  .service, .artifact, .network-list > div { break-inside: avoid; }
 }
