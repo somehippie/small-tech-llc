@@ -36,8 +36,10 @@ before "Call me first." These phone sizes were added to this copy of the design
 system first; carry them back to the shared system.
 
 The home page opens on a cover: The Orb in Mountain View, a perforated pavilion
-shot by Paolo Bonaccorsi, runs edge to edge as a still band, and the words start under it on
-every screen. On wider screens the photo's credit sits under it on the right. Below the cover, sections
+shot by Paolo Bonaccorsi. On phones and tablets it runs edge to edge as a still band and the
+words start under it. On PC screens (981px and wider) the words sit on the left and the photo
+fills the right half to the window's edge, from his full frame (`assets/pavilion-wide.webp`),
+drawn at about its own size so it stays sharp. On wider screens the photo's credit sits under it on the right. Below the cover, sections
 are set apart by space and their headings rather than rules. The masthead is one row, the wordmark and the three links
 (Menu, About, Contact); on the narrowest phones the links wrap under the
 wordmark. The theme switch sits in the footer of every page.
@@ -117,6 +119,7 @@ llms.txt             plain summary of the site for AI tools
 sitemap.xml          the two pages, for search consoles
 LICENSE              MIT, scoped to styles.css and site.js only
 assets/pavilion.jpg  hero photograph (1029x1029, 299 KB)
+assets/pavilion-wide.webp the cover on PC screens, his full frame (1648x1360, 341 KB)
 assets/*-thumb.webp  artifact thumbnails; the .png beside each is the fallback
 ```
 
@@ -153,7 +156,7 @@ Licensing is split by file.
 |---|---|
 | `styles.css`, `site.js` | **MIT License.** See [LICENSE](LICENSE). Reuse freely. |
 | `index.html`, `services.html`, `404.html`, `llms.txt` | All rights reserved, Paolo Bonaccorsi. |
-| `assets/pavilion.jpg` | All rights reserved, Paolo Bonaccorsi. |
+| `assets/pavilion.jpg`, `assets/pavilion-wide.webp` | All rights reserved, Paolo Bonaccorsi. |
 
 `index.html` and `services.html` stay reserved even though they link to the two
 MIT files. They are markup interleaved with copy, and the two are not cleanly
