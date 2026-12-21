@@ -117,7 +117,7 @@ site.js              ChannelStrip solo, theme switch, screenshot viewer,
 llms.txt             plain summary of the site for AI tools
 sitemap.xml          the two pages, for search consoles
 LICENSE              MIT, scoped to styles.css and site.js only
-assets/pavilion.jpg  hero photograph (1200x1200, 249 KB)
+assets/pavilion.jpg  hero photograph (1029x1029, 299 KB)
 assets/*-thumb.webp  artifact thumbnails; the .png beside each is the fallback
 ```
 
