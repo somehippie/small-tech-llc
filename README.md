@@ -37,9 +37,9 @@ system first; carry them back to the shared system.
 
 The home page opens on a cover: The Orb in Mountain View, a perforated pavilion
 shot by Paolo Bonaccorsi. On phones and tablets a tighter square shot of it (from his 3072 px
-original, served at 1200 or 2000 px) runs edge to edge as a still band and the words start under it. On PC screens (981px and wider) the words sit on the left and the photo
-fills the right half to the window's edge, from his wide shot (`assets/pavilion-wide.webp`),
-drawn at about its own size so it stays sharp. On wider screens the photo's credit sits under it on the right. Below the cover, sections
+original, served at 1200 or 2000 px) runs edge to edge as a still band and the words start under it. On PC screens (981px and wider) the words and the same square photo share the
+content column, 5 to 7 like the sections below, so the page stays balanced at any width; every
+screen draws the photo at its own size or smaller. On wider screens the photo's credit sits under it on the right. Below the cover, sections
 are set apart by space and their headings rather than rules. The masthead is one row, the wordmark and the three links
 (Menu, About, Contact); on the narrowest phones the links wrap under the
 wordmark. The theme switch sits in the footer of every page.
@@ -120,8 +120,7 @@ sitemap.xml          the two pages, for search consoles
 LICENSE              MIT, scoped to styles.css and site.js only
 assets/pavilion.jpg  the phone shot as a fallback and search image (1200x1200, 370 KB)
 assets/pavilion-1200.webp the cover on phones (1200x1200, 284 KB)
-assets/pavilion-2000.webp the cover on tablets and big phones (2000x2000, 547 KB)
-assets/pavilion-wide.webp the cover on PC screens, his wide shot (1648x1360, 341 KB)
+assets/pavilion-2000.webp the cover on tablets, big phones and HiDPI PCs (2000x2000, 547 KB)
 assets/*-thumb.webp  artifact thumbnails; the .png beside each is the fallback
 ```
 
@@ -158,7 +157,7 @@ Licensing is split by file.
 |---|---|
 | `styles.css`, `site.js` | **MIT License.** See [LICENSE](LICENSE). Reuse freely. |
 | `index.html`, `services.html`, `404.html`, `llms.txt` | All rights reserved, Paolo Bonaccorsi. |
-| `assets/pavilion.jpg`, `assets/pavilion-1200.webp`, `assets/pavilion-2000.webp`, `assets/pavilion-wide.webp` | All rights reserved, Paolo Bonaccorsi. |
+| `assets/pavilion.jpg`, `assets/pavilion-1200.webp`, `assets/pavilion-2000.webp` | All rights reserved, Paolo Bonaccorsi. |
 
 `index.html` and `services.html` stay reserved even though they link to the two
 MIT files. They are markup interleaved with copy, and the two are not cleanly
