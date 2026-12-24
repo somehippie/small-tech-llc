@@ -182,8 +182,12 @@ details.service > .service-body { padding-bottom: var(--space-8); }
 /* the menu's icons (Lucide line icons, ISC; see LICENSE): one per service, in the soft ink, in a column left of the
    titles, so a long menu scans by picture first; the one-line summary and the write-up keep the same indent */
 details.service > summary, details.service > .service-body { padding-left: calc(var(--space-6) + var(--space-3)); }
-.service-icon { position: absolute; left: 0; top: var(--space-6); width: var(--space-6); height: var(--space-6); color: var(--ink-soft); fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.service-icon, .network-icon { position: absolute; left: 0; top: var(--space-6); width: var(--space-6); height: var(--space-6); color: var(--ink-soft); fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 details.service > summary:hover .service-icon, details.service[open] > summary .service-icon { color: var(--ink); }
+/* the network's lines carry theirs in the same column, level with the label */
+.network-list > div { padding-left: calc(var(--space-6) + var(--space-3)); }
+.network-list dt { position: relative; }
+.network-icon { left: calc(-1 * (var(--space-6) + var(--space-3))); top: 50%; transform: translateY(-50%); }
 .icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .menu-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
 .menu-print { margin-left: auto; }
@@ -324,6 +328,8 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .taps-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .section-grid { grid-template-columns: 5fr 7fr; gap: var(--space-12); align-items: start; }
   .artifact, .service, .network-list > div { grid-template-columns: 5fr 7fr; gap: var(--space-12); }
+  /* the services' columns, so the text starts level with theirs; it runs on to the edge, with no chevron to clear */
+  .network-list > div { grid-template-columns: calc((100% - var(--space-8) - var(--space-12)) * 5 / 12) minmax(0, 1fr); }
   .menu-index ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .menu-index li:nth-last-child(-n+3) { border-bottom: 1px solid var(--rule); }
   /* a folded service reads as a menu line: the title on the left, its one line on the right; the write-up opens in the right column */
