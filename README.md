@@ -52,7 +52,7 @@ carries that practice's channel colour as a small knob; anything else gets a
 plain label.
 
 The services page, `services.html`, is the full menu, sorted by situation, with
-an index of the situations at the top. Each service is a `<details>` folded to
+an index of icons at the top, one per service. Each service is a `<details>` folded to
 its title and one line (`.service-sum`); the full write-up opens under it, with
 the practice's knob or a plain label first. On desktop a folded service reads
 as a menu line: the title on the left, its one line on the right. All pages
@@ -66,7 +66,7 @@ taps stay hidden and the plain email and Instagram links do the job.
 
 | Feature | Where | How it works |
 |---|---|---|
-| Menu console | `services.html` | Links can narrow the menu to one practice or group (`?solo=ai`, so older shared links still work); "Show everything" clears it. The address keeps the filter, so a narrowed menu can be shared. "Print this menu" (desktop only) prints what is showing, every write-up open, in the light theme. The Network section isn't part of the menu: it isn't counted and it hides while a filter is on. The menu had a search box until Dec 2026; with 16 services it went unused, so it was taken out. |
+| Menu console | `services.html` | An index of icons sits at the top, one per service and one for the Network; picking one jumps to it and opens it. With a mouse or the keyboard on a wide screen, the line above the icons shows the one-line summary of the icon in hand (phones show a hint instead, and every icon has its name). Links can narrow the menu to one practice or group (`?solo=ai`, so older shared links still work); "Show everything" clears it. The address keeps the filter, so a narrowed menu can be shared. "Print this menu" (desktop only) prints what is showing, every write-up open, in the light theme. The Network section isn't part of the menu: it isn't counted and it hides while a filter is on. The menu had a search box until Dec 2026; with 16 services it went unused, so it was taken out. |
 | Folded services | `services.html` | A link to a service (`#svc-home-buying`) opens it; a link to a situation with one service (`#buying-a-car`) opens that one. Without JavaScript the services still fold and open. |
 | Contact | every page | "Start a conversation" on the sky field, with email and Instagram as plain links. "Book a free call" and "Call or text" are in the markup, hidden: put the booking page's link and a `tel:` number in their `href` and remove `hidden`. On the menu and About pages, "Set up a free call" goes to the three taps on the home page. |
 | Three taps | `index.html#contact` | What's going on, which one, and when become a first message the visitor reads, then sends by email, copies, or sends on Instagram (copied first). Each step slides in as it answers a tap; reduced motion turns that off. Links can start it part-way: `?about=<service id>` (the menu's "Ask about this"), `&when=week`, or `?q=` from a menu search that found nothing. Old `#brief` links land on it. |
@@ -76,17 +76,19 @@ taps stay hidden and the plain email and Instagram links do the job.
 | `llms.txt` | root | A plain summary of the site for AI tools, linked from the footer. |
 | `404.html` | root | GitHub Pages serves it for any missing path. |
 
-When you add or rename a service, update five places: the entry in
+When you add or rename a service, update six places: the entry in
 `services.html` (a `<details class="service">` with its `id="svc-…"`,
 `data-practice` and a one-line `.service-sum`, under the right situation), its
 line in the JSON-LD catalog at the top of `services.html`, its entry in
 `SMALL_TECH_SERVICES` at the top of the three taps in `site.js` (and in the
 taps' `FOR_SERVICE` map if one of the taps fits it), its line in `llms.txt`,
-and its icon: a `<svg class="service-icon">` first in its summary, pointing at a
-Lucide symbol in the sprite at the top of `services.html` (copy a new one from
-lucide.dev, stroke settings come from `styles.css`). A new situation also
-needs a link in the menu's index, and a row in the home page's "What I help with"
-only if Paolo wants it on the home page ("Learning a new skill" is in the menu only).
+its icon (a `<svg class="service-icon">` first in its summary, pointing at a
+Lucide symbol in the sprite at the top of `services.html`; copy a new one from
+lucide.dev, stroke settings come from `styles.css`), and its tile in the icon
+index at the top of the menu (`.menu-index`), with the same icon and a short name,
+in the menu's order. Each Network line carries an icon too (`network-icon`, inside
+its `<dt>`). A new situation gets a row in the home page's "What I help with" only
+if Paolo wants it there ("Learning a new skill" is in the menu only).
 
 Two settings depend on where the site lives. `404.html` has
 `<base href="/small-tech-llc/">`; change it to `/` if the site moves to its own

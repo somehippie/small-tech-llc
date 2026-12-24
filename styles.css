@@ -147,17 +147,15 @@ html:not(.js) .here-link { color: inherit; text-decoration: none; cursor: auto; 
 [data-flavor] .artifacts-note a:hover { color: var(--ink); }
 
 /* ---- the menu: sorted by situation; each service folds to its title and one line, and its write-up opens under it ---- */
-.menu-index { align-self: stretch; }
-.menu-index ul {
-  list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6);
-}
+/* the index: every service as an icon and a short name, and the network last; three across on phones, six on wide screens */
+.menu-index ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-3); border-bottom: 1px solid var(--rule); }
 .menu-index li { border-top: 1px solid var(--rule); }
-.menu-index li:nth-last-child(-n+2) { border-bottom: 1px solid var(--rule); }
-[data-flavor] .menu-index a { display: block; padding-block: var(--space-3); color: var(--ink); text-decoration: none; }
-.menu-index a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-/* a situation closes on its last service's rule, so the next heading needs no second line above it */
-.situation { border-bottom: 0; padding-bottom: 0; }
+[data-flavor] .menu-index a { display: flex; flex-direction: column; gap: var(--space-2); height: 100%; box-sizing: border-box; padding-block: var(--space-3); color: var(--ink); text-decoration: none; }
+.menu-index-icon { width: var(--space-6); height: var(--space-6); color: var(--ink-soft); fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.menu-index a:hover span { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.menu-index a:hover .menu-index-icon, .menu-index a:focus-visible .menu-index-icon { color: var(--ink); }
+/* the index and each situation close on their last rule, so the next heading needs no second line above it */
+.page-intro.menu-intro, .situation { border-bottom: 0; padding-bottom: 0; }
 .situation > h2 { text-wrap: balance; }
 .situation > .services { margin-top: var(--space-6); }
 details.service { display: block; padding-block: 0; }
@@ -190,6 +188,9 @@ details.service > summary:hover .service-icon, details.service[open] > summary .
 .network-icon { left: calc(-1 * (var(--space-6) + var(--space-3))); top: 50%; transform: translateY(-50%); }
 .icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .menu-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+/* the line over the index: a hint, and with a mouse or the keyboard the one-line summary of the icon in hand */
+.menu-readout { max-width: none; color: var(--ink-soft); }
+.menu-readout b { color: var(--ink); font-weight: 600; }
 .menu-print { margin-left: auto; }
 [data-flavor] .menu-reset { font-family: inherit; background: none; border: 0; padding: var(--space-2) 0; cursor: pointer; }
 
@@ -330,8 +331,12 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .artifact, .service, .network-list > div { grid-template-columns: 5fr 7fr; gap: var(--space-12); }
   /* the services' columns, so the text starts level with theirs; it runs on to the edge, with no chevron to clear */
   .network-list > div { grid-template-columns: calc((100% - var(--space-8) - var(--space-12)) * 5 / 12) minmax(0, 1fr); }
-  .menu-index ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .menu-index li:nth-last-child(-n+3) { border-bottom: 1px solid var(--rule); }
+  .menu-index ul { grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--space-6); }
+  [data-flavor] .menu-index a { padding-block: var(--space-4); }
+  .menu-index-icon { width: var(--space-8); height: var(--space-8); stroke-width: 1.5; }
+  /* room for a summary on two lines, so the icons never move under the pointer */
+  .menu-status { min-height: calc(var(--space-12) + var(--space-2)); }
+  .menu-readout { flex: 1 1 0; }
   /* a folded service reads as a menu line: the title on the left, its one line on the right; the write-up opens in the right column */
   details.service > summary, details.service > .service-body {
     display: grid; grid-template-columns: 5fr 7fr; column-gap: var(--space-12); padding-right: var(--space-8);

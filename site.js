@@ -77,6 +77,8 @@
   var count = panel.querySelector('.menu-count');
   var reset = panel.querySelector('.menu-reset');
   var print = panel.querySelector('.menu-print');
+  var readout = panel.querySelector('.menu-readout');
+  var tiles = Array.prototype.slice.call(panel.querySelectorAll('.menu-index a'));
   var network = document.getElementById('network');
   var NAMES = { cd: 'Creative Direction', ai: 'AI Training', fin: 'Personal Finance', pgm: 'Program management', life: 'For life', home: 'For the home' };
   var params = new URLSearchParams(location.search);
@@ -93,6 +95,8 @@
     });
     sections.forEach(function(sec){ sec.hidden = !sec.querySelector('.service[data-practice]:not([hidden])'); });
     if (network) network.hidden = solo !== 'all';
+    // the index shows an icon only for what is on the page
+    tiles.forEach(function(t){ var el = target(t); t.parentElement.hidden = !el || el.hidden; });
     count.textContent = solo === 'all' ? services.length + ' services' :
       'Showing ' + shown + ' of ' + services.length + ' services, ' + NAMES[solo] + ' only';
     if (reset) reset.hidden = solo === 'all';
@@ -105,10 +109,34 @@
   if (reset) reset.addEventListener('click', function(){ solo = 'all'; apply(); count.setAttribute('tabindex', '-1'); count.focus(); });
   if (print) print.addEventListener('click', function(){ window.print(); });
 
+  // The index: with a mouse or the keyboard, the line above it shows the summary of the icon in hand. It stays until
+  // the next one, so it can be read and pointed at. Screen readers get the same summary as the link's description.
+  function target(t){ return document.getElementById(t.getAttribute('href').slice(1)); }
+  function summary(el){
+    var sum = el.querySelector('.service-sum'), lede = el.querySelector('.lede');
+    return sum ? sum.textContent : lede ? lede.textContent.split('. ')[0] + '.' : '';
+  }
+  var wide = window.matchMedia('(hover: hover) and (min-width: 721px)'); // phones keep the hint: a tap goes straight there
+  function read(e){
+    var t = e.target.closest('a'), el = t && target(t);
+    if (!el || !readout || !wide.matches) return;
+    var name = document.createElement('b');
+    name.textContent = el.querySelector('h2, h3').textContent;
+    readout.textContent = ' ' + summary(el);
+    readout.insertBefore(name, readout.firstChild);
+  }
+  tiles.forEach(function(t){
+    var sum = target(t) && target(t).querySelector('.service-sum');
+    if (sum) { sum.id = 'about-' + target(t).id; t.setAttribute('aria-describedby', sum.id); }
+    // the same icon twice in a row leaves the address as it was, so opening can't wait for hashchange
+    t.addEventListener('click', function(){ openTarget(target(t)); });
+    t.addEventListener('mouseenter', read);
+    t.addEventListener('focus', read);
+  });
+
   // Arriving at a service opens it; arriving at a situation with a single service opens that one.
-  function openTarget(){
-    var id = decodeURIComponent(location.hash.slice(1));
-    var el = id && document.getElementById(id);
+  function openTarget(el){
+    if (!el || !el.matches) el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (!el) return;
     if (el.matches('details.service')) el.open = true;
     else if (el.hasAttribute('data-menu-section')) {
