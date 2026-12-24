@@ -179,6 +179,12 @@ details.service > summary:hover::after { border-color: var(--ink); }
 details.service h3 { max-width: none; }
 .service-sum { color: var(--ink-soft); text-wrap: pretty; }
 details.service > .service-body { padding-bottom: var(--space-8); }
+/* the menu's icons (Lucide line icons, ISC; see LICENSE): one per service, in the soft ink, in a column left of the
+   titles, so a long menu scans by picture first; the one-line summary and the write-up keep the same indent */
+details.service > summary, details.service > .service-body { padding-left: calc(var(--space-6) + var(--space-3)); }
+.service-icon { position: absolute; left: 0; top: var(--space-6); width: var(--space-6); height: var(--space-6); color: var(--ink-soft); fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+details.service > summary:hover .service-icon, details.service[open] > summary .service-icon { color: var(--ink); }
+.icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .menu-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
 .menu-print { margin-left: auto; }
 [data-flavor] .menu-reset { font-family: inherit; background: none; border: 0; padding: var(--space-2) 0; cursor: pointer; }

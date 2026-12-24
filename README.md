@@ -76,13 +76,15 @@ taps stay hidden and the plain email and Instagram links do the job.
 | `llms.txt` | root | A plain summary of the site for AI tools, linked from the footer. |
 | `404.html` | root | GitHub Pages serves it for any missing path. |
 
-When you add or rename a service, update four places: the entry in
+When you add or rename a service, update five places: the entry in
 `services.html` (a `<details class="service">` with its `id="svc-…"`,
 `data-practice` and a one-line `.service-sum`, under the right situation), its
 line in the JSON-LD catalog at the top of `services.html`, its entry in
 `SMALL_TECH_SERVICES` at the top of the three taps in `site.js` (and in the
-taps' `FOR_SERVICE` map if one of the taps fits it), and its line in
-`llms.txt`. A new situation also
+taps' `FOR_SERVICE` map if one of the taps fits it), its line in `llms.txt`,
+and its icon: a `<svg class="service-icon">` first in its summary, pointing at a
+Lucide symbol in the sprite at the top of `services.html` (copy a new one from
+lucide.dev, stroke settings come from `styles.css`). A new situation also
 needs a link in the menu's index, and a row in the home page's "What I help with"
 only if Paolo wants it on the home page ("Learning a new skill" is in the menu only).
 
@@ -158,6 +160,7 @@ Licensing is split by file.
 | `styles.css`, `site.js` | **MIT License.** See [LICENSE](LICENSE). Reuse freely. |
 | `index.html`, `services.html`, `404.html`, `llms.txt` | All rights reserved, Paolo Bonaccorsi. |
 | `assets/pavilion.jpg`, `assets/pavilion-1200.webp`, `assets/pavilion-2000.webp` | All rights reserved, Paolo Bonaccorsi. |
+| The menu icons (the sprite at the top of `services.html`) | ISC License, Lucide Icons and Contributors. Notice in [LICENSE](LICENSE). |
 
 `index.html` and `services.html` stay reserved even though they link to the two
 MIT files. They are markup interleaved with copy, and the two are not cleanly
