@@ -21,14 +21,14 @@ Reach him by email at pbonaccorsi@gmail.com or by Instagram message (https://ig.
 
 ## Credit cards and bills
 
-- [Credit card strategy](https://somehippie.github.io/small-tech-llc/services.html#svc-credit-cards): Personal Finance. The card, or combination of cards, that fits how you actually spend.
+- [Credit card strategy](https://somehippie.github.io/small-tech-llc/services.html#svc-credit-cards): Personal Finance. The card, or combination of cards, that fits how you spend.
 - [Bills and the cost of living](https://somehippie.github.io/small-tech-llc/services.html#svc-bills): Personal Finance. A plan for annual bills, and spending less on food, travel and housing.
 
 ## Starting a big project
 
 - [Big-project planning](https://somehippie.github.io/small-tech-llc/services.html#svc-big-projects): Program management. For renovations, moves, new businesses and builds: what to buy, which tools to use, and in what order. A plan, a budget and a first step.
 - [New-laptop setup for Claude Code](https://somehippie.github.io/small-tech-llc/services.html#svc-laptop-setup): AI Training. A new laptop set up for professional work with Claude Code, with guardrails, backups and phone alerts, and a first real project done with it.
-- [Web presence](https://somehippie.github.io/small-tech-llc/services.html#svc-web-presence): Creative Direction. A GitHub portfolio site, a Linktree landing page, and LinkedIn and GitHub profiles that point to each other.
+- [Web presence](https://somehippie.github.io/small-tech-llc/services.html#svc-web-presence): Creative Direction. A GitHub portfolio site, a Linktree page, and LinkedIn and GitHub profiles, all linked together.
 - [Artist and creator development](https://somehippie.github.io/small-tech-llc/services.html#svc-artist-development): Creative Direction. Shaping a release and finding the pocket for musicians; a theme you can run with for YouTubers.
 
 ## Feeling overwhelmed
