@@ -28,8 +28,8 @@
 <link rel="stylesheet" href="design/components.css">
 <link rel="stylesheet" href="styles.css">
 <script>
-/* Marks that scripts run, so the interactive parts show from the first paint. Theme: follows the system unless the visitor chose one here. Runs before paint to avoid a flash. */
-(function(){document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();
+/* Marks that scripts run, so the interactive parts show from the first paint. Theme: follows the system unless the visitor chose one here. Toolbox: its link joins the top bar once this browser has found it. Runs before paint to avoid a flash. */
+(function(){var r=document.documentElement;r.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){r.setAttribute('data-theme',t);}if(localStorage.getItem('toolbox')){r.classList.add('toolbox-found');}}catch(e){}})();
 </script>
 </head>
 <body data-flavor="st">
@@ -40,6 +40,7 @@
     <a class="wordmark st-h3" href="index.html"><img src="favicon.svg" alt="">Small Tech LLC</a>
     <nav class="top st-label" aria-label="Primary">
       <a href="services.html">Menu</a>
+      <a class="nav-toolbox" href="toolbox.html">Toolbox</a>
       <a href="artifacts.html" aria-current="page">About</a>
       <a href="#contact">Contact</a>
     </nav>

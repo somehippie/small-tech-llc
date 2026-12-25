@@ -28,8 +28,8 @@
 <link rel="stylesheet" href="design/components.css">
 <link rel="stylesheet" href="styles.css">
 <script>
-/* Marks that scripts run, so the interactive parts show from the first paint. Theme: follows the system unless the visitor chose one here. Runs before paint to avoid a flash. */
-(function(){document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();
+/* Marks that scripts run, so the interactive parts show from the first paint. Theme: follows the system unless the visitor chose one here. Toolbox: its link joins the top bar once this browser has found it. Runs before paint to avoid a flash. */
+(function(){var r=document.documentElement;r.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){r.setAttribute('data-theme',t);}if(localStorage.getItem('toolbox')){r.classList.add('toolbox-found');}}catch(e){}})();
 </script>
 <script type="application/ld+json">
 {
@@ -79,6 +79,7 @@
     <a class="wordmark st-h3" href="#top"><img src="favicon.svg" alt="">Small Tech LLC</a>
     <nav class="top st-label" aria-label="Primary">
       <a href="services.html">Menu</a>
+      <a class="nav-toolbox" href="toolbox.html">Toolbox</a>
       <a href="artifacts.html">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -93,6 +94,7 @@
         <source srcset="assets/pavilion-1200.webp 1200w, assets/pavilion-2000.webp 2000w" sizes="(min-width: 1080px) 584px, (min-width: 981px) 55vw, 100vw" type="image/webp" width="1200" height="1200">
         <img src="assets/pavilion.jpg" width="1200" height="1200" alt="Looking up through the perforated white shell of The Orb in Mountain View, its openings framing a blue sky.">
       </picture>
+      <a class="egg" href="toolbox.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 12v4" /> <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" /> <path d="M17 6a2 2 0 0 1 1.414.586l3 3A2 2 0 0 1 22 11v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 .586-1.414l3-3A2 2 0 0 1 7 6z" /> <path d="M2 14h20" /> <path d="M8 12v4" /></svg><span class="visually-hidden">My toolbox</span></a>
       <figcaption class="st-small">The Orb, Mountain View. Photograph by Paolo Bonaccorsi.</figcaption>
     </figure>
     <div class="cover-plate">

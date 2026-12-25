@@ -24,7 +24,7 @@ strong { font-weight: 600; }
 [data-flavor] .skip-link { color: var(--ink); text-decoration: none; }
 .skip-link:focus { top: var(--space-2); }
 
-/* ---- masthead: the wordmark and the three links share one row; on the narrowest phones the links wrap under it ---- */
+/* ---- masthead: the wordmark and the links share one row; the toolbox is an easter egg, so its link joins them once this browser has found it ---- */
 .masthead {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: var(--space-2) var(--space-4); padding-block: var(--space-3);
@@ -37,6 +37,8 @@ nav.top { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
 nav.top a { color: var(--ink-soft); text-decoration: none; padding-block: var(--space-2); }
 nav.top a:hover { color: var(--ink); text-decoration: underline; }
 nav.top a[aria-current="page"] { color: var(--ink); text-decoration: underline; }
+.nav-toolbox { display: none; }
+.toolbox-found .nav-toolbox { display: inline; }
 /* the theme switch lives in the footer, a quiet text control on every page */
 .theme-toggle {
   font-family: inherit; color: var(--ink-faint); background: none; border: 0; border-radius: var(--radius-sm);
@@ -54,6 +56,18 @@ main:has(> .field-sky:last-child) + footer .footer { border-top: 0; }
 .cover-photo picture { display: block; width: 100%; height: 100%; }
 .cover-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
 .cover-photo figcaption { display: none; color: var(--ink-faint); }
+/* the easter egg: one opening in the Orb is an egg of clear sky, with the toolbox in it. It shows under a mouse or the
+   keyboard's focus; on a touch screen the first tap shows it and the second opens it. Placed by the photo's own crop. */
+.cover-photo { container-type: inline-size; }
+.egg {
+  position: absolute; left: 57.6%; width: 15.4%; top: 40.4%; top: calc((100% - 100cqw) * 0.42 + 40.4cqw); height: 24.6cqw;
+  display: grid; place-items: center; border-radius: 50% / 60% 60% 40% 40%; color: var(--st-on-photo); -webkit-tap-highlight-color: transparent;
+}
+[data-flavor] .egg, [data-flavor] .egg:hover { color: var(--st-on-photo); }
+[data-flavor] .egg:focus-visible { outline-color: var(--st-on-photo); outline-offset: -3px; }
+.egg svg { width: 46%; height: auto; opacity: 0; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.egg.seen svg, .egg:focus-visible svg { opacity: 1; }
+@media (hover: hover) { .egg:hover svg { opacity: 1; } }
 /* the words start under the photo on every screen, so nothing cuts into it */
 .cover-plate { padding: var(--space-6) var(--space-4) 0; }
 .cover-plate .byline { margin-bottom: var(--space-3); }
@@ -113,7 +127,7 @@ section .flow > * + * { margin-top: var(--space-4); }
 
 /* ---- home: how it works, three steps named in words and set wide ---- */
 .steps { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; border-top: 1px solid var(--rule); }
-.steps li { display: grid; gap: var(--space-2); padding-block: var(--space-6); border-bottom: 1px solid var(--rule); }
+.steps li { display: grid; align-content: start; gap: var(--space-2); padding-block: var(--space-6); border-bottom: 1px solid var(--rule); }
 .steps .st-body { color: var(--ink-soft); max-width: 36ch; }
 
 /* ---- artifacts and services: ruled entries, not boxes ---- */
@@ -126,7 +140,7 @@ section .flow > * + * { margin-top: var(--space-4); }
 .artifact-head, .service-head { display: flex; flex-direction: column; gap: var(--space-2); }
 .artifact-tag, .service-tag { display: flex; align-items: center; gap: var(--space-2); color: var(--ink-faint); }
 .artifact-tag .knob, .service-tag .knob { width: var(--space-3); height: var(--space-3); flex: none; border-radius: var(--radius-knob); background: var(--ch); }
-.artifact h2, .artifact h3, .service h3 { text-wrap: balance; max-width: 24ch; }
+.artifact h2, .artifact h3, .service h2, .service h3 { text-wrap: balance; max-width: 24ch; }
 .artifact-body, .service-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
 .artifact-desc, .service-desc { color: var(--ink-soft); }
 .service-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-1) var(--space-4); max-width: 52ch; }
@@ -158,6 +172,10 @@ html:not(.js) .here-link { color: inherit; text-decoration: none; cursor: auto; 
 .page-intro.menu-intro, .situation { border-bottom: 0; padding-bottom: 0; }
 .situation > h2 { text-wrap: balance; }
 .situation > .services { margin-top: var(--space-6); }
+.situation > .services:first-child { margin-top: 0; }
+/* the space before the sky field belongs to the page, not to its last section, so it holds whichever rows are showing */
+.wrap:has(> .situation) { padding-bottom: var(--space-12); }
+#network { padding-bottom: 0; }
 details.service { display: block; padding-block: 0; }
 details.service:last-child { border-bottom: 1px solid var(--rule); }
 details.service > summary {
@@ -172,9 +190,9 @@ details.service > summary::after {
   border-right: 2px solid var(--ink-faint); border-bottom: 2px solid var(--ink-faint); transform: rotate(45deg);
 }
 details.service[open] > summary::after { transform: rotate(-135deg); top: calc(var(--space-6) + var(--space-3)); }
-details.service > summary:hover h3 { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+details.service > summary:hover :is(h2, h3) { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 details.service > summary:hover::after { border-color: var(--ink); }
-details.service h3 { max-width: none; }
+details.service :is(h2, h3) { max-width: none; }
 .service-sum { color: var(--ink-soft); text-wrap: pretty; }
 details.service > .service-body { padding-bottom: var(--space-8); }
 /* the menu's icons (Lucide line icons, ISC; see LICENSE): one per service, in the soft ink, in a column left of the
@@ -187,9 +205,21 @@ details.service > summary:hover .service-icon, details.service[open] > summary .
 .network-list dt { position: relative; }
 .network-icon { left: calc(-1 * (var(--space-6) + var(--space-3))); top: 50%; transform: translateY(-50%); }
 .icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+/* the menu's easter egg: one more icon under the network's, in the same column, with no name on it. It opens the toolbox */
+.end-mark { margin: var(--space-2) 0 0 calc(-1 * var(--space-2)); }
+[data-flavor] .end-mark a { display: inline-flex; padding: var(--space-2); color: var(--ink-faint); }
+[data-flavor] .end-mark a:hover { color: var(--ink); }
+.end-mark svg { width: var(--space-6); height: var(--space-6); fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+/* what kind of business this is, before the list of what it does */
+.menu-summary { display: flex; flex-direction: column; gap: var(--space-3); }
+.menu-summary p { max-width: 52ch; text-wrap: pretty; }
+/* the toolbox greets whoever finds it, once */
+.first-find, .toolbox-new .again { display: none; }
+.toolbox-new .first-find { display: inline; }
 .menu-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
 /* the line over the index: a hint, and with a mouse or the keyboard the one-line summary of the icon in hand */
 .menu-readout { max-width: none; color: var(--ink-soft); }
+.menu-count { scroll-margin-top: var(--space-12); }
 .menu-readout b { color: var(--ink); font-weight: 600; }
 .menu-print { margin-left: auto; }
 [data-flavor] .menu-reset { font-family: inherit; background: none; border: 0; padding: var(--space-2) 0; cursor: pointer; }
@@ -203,10 +233,26 @@ details.service > summary:hover .service-icon, details.service[open] > summary .
   align-self: stretch; list-style: none; margin: 0; padding: 0;
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2) var(--space-6);
 }
+.service-list li { text-wrap: balance; }
 .service-list .wide { grid-column: 1 / -1; }
 .service-parts { align-self: stretch; display: flex; flex-direction: column; gap: var(--space-4); }
 .service-part { display: flex; flex-direction: column; gap: var(--space-1); }
 .service-part h4 { margin: 0; font-weight: 600; }
+
+/* ---- toolbox: the menu's rows again, one per tool; a tool opens to its parts, each a name and a sentence ---- */
+.tool-parts { align-self: stretch; justify-self: stretch; display: grid; gap: var(--space-4); }
+.tool-parts > div { display: grid; gap: var(--space-1); }
+.tool-parts dt { font-weight: 600; text-wrap: balance; }
+.tool-parts dd { margin: 0; color: var(--ink-soft); text-wrap: pretty; }
+/* the life tree, drawn as one: a trunk down the left and a twig to each branch */
+.tree, .tree ul { list-style: none; margin: 0; padding: 0; }
+.tree { margin-top: var(--space-3); color: var(--ink); }
+.tree ul { color: var(--ink-soft); }
+.tree li { position: relative; padding-left: var(--space-6); }
+.tree li::before, .tree li::after { content: ""; position: absolute; left: 0; }
+.tree li::before { top: 0; bottom: 0; border-left: 1px solid var(--ink-faint); }
+.tree li:last-child::before { bottom: auto; height: calc(1lh / 2); }
+.tree li::after { top: calc(1lh / 2); width: var(--space-4); border-top: 1px solid var(--ink-faint); }
 
 /* artifact screenshots: a 16:9 thumbnail that opens the full image */
 .artifact-shot { margin: var(--space-2) 0 0; display: flex; flex-direction: column; gap: var(--space-2); }
@@ -346,9 +392,17 @@ html:has(.lightbox[open]) { overflow: hidden; }
   details.service[open] > summary::after { top: calc(var(--space-6) + var(--space-4)); }
   details.service > .service-body { row-gap: var(--space-4); justify-items: start; }
   details.service > .service-body > * { grid-column: 2; }
+  .tool-parts > div { grid-template-columns: 2fr 5fr; column-gap: var(--space-6); }
+  .wrap:has(> .situation) { padding-bottom: var(--space-16); }
 }
 @media (min-width: 981px) {
   .page-intro { padding-block: var(--space-24) var(--space-16); }
+  /* the menu and the toolbox open with their words beside the headline, level with the rows' right column, so the top isn't half empty */
+  .menu-intro {
+    display: grid; column-gap: var(--space-12); align-items: start;
+    grid-template-columns: calc((100% - var(--space-6) - var(--space-3) - var(--space-8) - var(--space-12)) * 5 / 12 + var(--space-6) + var(--space-3)) minmax(0, 1fr);
+  }
+  .menu-intro > .menu-console { grid-column: 1 / -1; }
   /* PC: the words and the square photo share the content column, 5 to 7 like the sections below, so the page
      stays balanced at any width; the words sit level with the photo's middle. The photo is drawn at its own size or smaller. */
   .cover { display: grid; grid-template-columns: 5fr 7fr; grid-template-rows: 1fr auto auto 1fr; column-gap: var(--space-12); max-width: 1080px; margin-inline: auto; padding: var(--space-12) var(--space-6) var(--space-16); }
@@ -381,13 +435,57 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .menu-print { display: none; }
 }
 
-/* ---- print: the menu on paper, without the controls (site.js switches to the light theme while printing) ---- */
+/* with the toolbox found, four links don't fit beside the name on a phone, so Contact steps out: every page ends with it */
+@media (max-width: 480px) {
+  .toolbox-found nav.top { gap: var(--space-2) var(--space-3); }
+  .toolbox-found nav.top a[href$="#contact"] { display: none; }
+}
+
+/* ---- print: light, compact, without the controls (site.js switches to the light theme while printing) ---- */
+.paper-only { display: none; }
 @media print {
-  .skip-link, nav.top, .theme-toggle, .menu-console, .menu-index, .ask, .hero-cta, .taps, .artifact-foot, .contact-actions, .contact-body > .more-link, .lightbox { display: none !important; }
+  @page { margin: 0.5in; }
+  .skip-link, nav.top, .theme-toggle, .menu-console, .ask, .hero-cta, .taps, .artifact-foot, .contact-actions, .contact-body > .more-link, .lightbox, .egg, .end-mark { display: none !important; }
   .field-sky { background: none; }
   details.service > summary::after { display: none; }
-  .wrap { max-width: none; }
+  .wrap { max-width: none; padding-inline: 0; }
   section, .cover, .page-intro { padding-block: var(--space-6); }
   .services, .artifacts { display: block; }
   .service, .artifact, .network-list > div { break-inside: avoid; }
+
+  /* the menu is one sheet: every title and its one line, in two columns, under their situations. The write-ups stay
+     online, one scan away. It holds for a filtered menu too, which just prints fewer lines. */
+  .menu-page { zoom: 0.8; }
+  .menu-page > .wrap { columns: 2; column-gap: var(--space-12); padding-bottom: 0; }
+  .menu-page .page-intro { column-span: all; break-after: avoid; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-12); align-items: end; padding-block: var(--space-4) var(--space-6); border: 0; }
+  .menu-page .situation, .menu-page #network { break-inside: avoid; padding-block: 0 var(--space-6); border: 0; }
+  .menu-page .situation > h2, .menu-page #network h2 { max-width: none; padding-bottom: var(--space-1); border-bottom: 1px solid var(--ink); }
+  .menu-page .situation > .services, .menu-page #network .section-body { margin-top: var(--space-2); }
+  .menu-page details.service { border: 0; }
+  .menu-page details.service > .service-body { display: none; }
+  .menu-page details.service > summary { display: block; padding: var(--space-1) 0 var(--space-1) calc(var(--space-6) + var(--space-2)); }
+  .menu-page details.service > summary > * { display: block; }
+  .menu-page .service-icon, .menu-page .network-icon { top: var(--space-1); width: 20px; height: 20px; }
+  .menu-page .network-list, .menu-page .network-list > div { display: block; border: 0; }
+  .menu-page .network-list > div { padding: var(--space-1) 0 var(--space-1) calc(var(--space-6) + var(--space-2)); }
+  .menu-page .network-icon { left: calc(-1 * (var(--space-6) + var(--space-2))); top: 0; transform: none; }
+  .menu-page #contact, .menu-page + footer { display: none; }
+  .menu-page .paper-only { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-1) var(--space-4); align-items: end; break-inside: avoid; border-top: 1px solid var(--ink); padding-top: var(--space-3); }
+  .menu-page .paper-code { grid-row: 1 / span 2; grid-column: 2; }
+  .paper-code { width: 88px; height: 88px; fill: #000; }
+
+  /* the toolbox, every tool open, in two columns */
+  .toolbox-page { zoom: 0.8; }
+  .toolbox-page > .wrap { padding-bottom: 0; }
+  .toolbox-page .page-intro { display: block; padding-block: var(--space-4); }
+  .toolbox-page .services { columns: 2; column-gap: var(--space-12); }
+  .toolbox-page .situation { padding-block: 0; }
+  .toolbox-page details.service, .toolbox-page details.service > .service-body { display: block; }
+  .toolbox-page details.service > summary { display: block; padding: var(--space-3) 0 var(--space-1) calc(var(--space-6) + var(--space-2)); }
+  .toolbox-page details.service > summary > * { display: block; }
+  .toolbox-page .service-icon { top: var(--space-3); width: 20px; height: 20px; }
+  .toolbox-page details.service > .service-body { padding: 0 0 var(--space-3) calc(var(--space-6) + var(--space-2)); }
+  .toolbox-page .tool-parts { gap: var(--space-2); }
+  .toolbox-page .tool-parts > div { display: block; }
+  .toolbox-page #contact { padding-block: var(--space-4) 0; }
 }

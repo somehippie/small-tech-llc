@@ -27,7 +27,7 @@ and AI), each opening its part of the menu; three steps named in words (Call,
 Plan, Decide, set large); "Who you'll talk to", with the thesis set as a
 statement; and "Start a conversation" on a field of the Orb's sky, where three
 taps draft a first message. The deeper material has its own pages: the full
-menu, and About.
+menu and About, and a toolbox to be found.
 
 On phones (720px and under) the design system sets smaller, narrower headlines
 (display 44px at 108% width, h2 27px at 104%) and the main buttons run the full
@@ -40,9 +40,10 @@ shot by Paolo Bonaccorsi. On phones and tablets a tighter square shot of it (fro
 original, served at 1200 or 2000 px) runs edge to edge as a still band and the words start under it. On PC screens (981px and wider) the words and the same square photo share the
 content column, 5 to 7 like the sections below, so the page stays balanced at any width; every
 screen draws the photo at its own size or smaller. On wider screens the photo's credit sits under it on the right. Below the cover, sections
-are set apart by space and their headings rather than rules. The masthead is one row, the wordmark and the three links
-(Menu, About, Contact); on the narrowest phones the links wrap under the
-wordmark. The theme switch sits in the footer of every page.
+are set apart by space and their headings rather than rules. The masthead is one row, the wordmark and three links
+(Menu, About, Contact), plus Toolbox once a visitor has found it. At 480px and under
+four links don't fit beside the wordmark, so Contact then steps out: every page ends
+with the contact section. The theme switch sits in the footer of every page.
 
 The About page, `artifacts.html`, opens with where the practice comes from, then
 links to plain-language guides hosted on claude.ai and to open-source tools. Artifacts are ruled entries rather than
@@ -50,6 +51,20 @@ boxed cards. Each states the date its facts were last checked, so when a guide
 is revised, update that date here too. An entry tied to one of the practices
 carries that practice's channel colour as a small knob; anything else gets a
 plain label.
+
+The toolbox, `toolbox.html`, holds the ideas and methods Paolo lives and works by,
+in the order he gave them. Each tool is the menu's row again (icon, title, one line)
+and opens to its parts, each a name and a sentence (`.tool-parts`). The life tree is
+drawn as a tree with plain rules (`.tree`). Entries are short on purpose; he plans to
+write more about each, maybe as case studies or small articles.
+
+The toolbox is an easter egg for now, with two ways in: the egg-shaped opening in the
+Orb on the home page (`.egg`; a mouse or the keyboard shows the toolbox in it, on a
+touch screen the first tap shows it and the second opens it), and an icon with no name
+under the Network at the end of the menu (`.end-mark`). Finding it sets `toolbox` in
+`localStorage`, which adds its link to the top bar in that browser, and the first visit
+is greeted with "You found my toolbox." It stays out of `llms.txt` and `sitemap.xml`
+until Paolo features it.
 
 The services page, `services.html`, is the full menu, sorted by situation, with
 an index of icons at the top, one per service. Each service is a `<details>` folded to
@@ -66,8 +81,8 @@ taps stay hidden and the plain email and Instagram links do the job.
 
 | Feature | Where | How it works |
 |---|---|---|
-| Menu console | `services.html` | An index of icons sits at the top, one per service and one for the Network; picking one jumps to it and opens it. With a mouse or the keyboard on a wide screen, the line above the icons shows the one-line summary of the icon in hand (phones show a hint instead, and every icon has its name). Links can narrow the menu to one practice or group (`?solo=ai`, so older shared links still work); "Show everything" clears it. The address keeps the filter, so a narrowed menu can be shared. "Print this menu" (desktop only) prints what is showing, every write-up open, in the light theme. The Network section isn't part of the menu: it isn't counted and it hides while a filter is on. The menu had a search box until Dec 2026; with 16 services it went unused, so it was taken out. |
-| Folded services | `services.html` | A link to a service (`#svc-home-buying`) opens it; a link to a situation with one service (`#buying-a-car`) opens that one. Without JavaScript the services still fold and open. |
+| Menu console | `services.html` | An index of icons sits at the top, one per service and one for the Network; picking one jumps to it and opens it. With a mouse or the keyboard on a wide screen, the line above the icons shows the one-line summary of the icon in hand (phones show a hint instead, and every icon has its name). Links can narrow the menu to one practice or group (`?solo=ai`, so older shared links still work); "Show everything" clears it. The address keeps the filter, so a narrowed menu can be shared. "Print this menu" (desktop only) prints one sheet, in the light theme: the summary, every title and its one line in two columns, the Network, contact details, and a code that opens the full menu online. The write-ups stay online. The Network section isn't part of the menu: it isn't counted and it hides while a filter is on. The menu had a search box until Dec 2026; with 16 services it went unused, so it was taken out. |
+| Folded rows | `services.html`, `toolbox.html` | A link to a service (`#svc-home-buying`) or a tool (`toolbox.html#tool-life-tree`) opens it; a link to a situation with one service (`#buying-a-car`) opens that one. Printing the toolbox opens every tool and folds them again after. Without JavaScript the rows still fold and open. |
 | Contact | every page | "Start a conversation" on the sky field, with email and Instagram as plain links. "Book a free call" and "Call or text" are in the markup, hidden: put the booking page's link and a `tel:` number in their `href` and remove `hidden`. On the menu and About pages, "Set up a free call" goes to the three taps on the home page. |
 | Three taps | `index.html#contact` | What's going on, which one, and when become a first message the visitor reads, then sends by email, copies, or sends on Instagram (copied first). Each step slides in as it answers a tap; reduced motion turns that off. Links can start it part-way: `?about=<service id>` (the menu's "Ask about this"), `&when=week`, or `?q=` from a menu search that found nothing. Old `#brief` links land on it. |
 | Ask about this | `services.html` | Each service links to the three taps with that service filled in, at "when" (`index.html?about=credit-cards#contact`). |
@@ -89,6 +104,11 @@ index at the top of the menu (`.menu-index`), with the same icon and a short nam
 in the menu's order. Each Network line carries an icon too (`network-icon`, inside
 its `<dt>`). A new situation gets a row in the home page's "What I help with" only
 if Paolo wants it there ("Learning a new skill" is in the menu only).
+
+When you add a tool to the toolbox, update two places: the entry in
+`toolbox.html` (a `<details class="service">` with its `id="tool-…"`, a `.service-sum`
+line and its `.tool-parts`), and its icon in the sprite at the top of that page. The
+printed menu's code points at this address; make a new one if the site moves.
 
 Two settings depend on where the site lives. `404.html` has
 `<base href="/small-tech-llc/">`; change it to `/` if the site moves to its own
@@ -112,6 +132,8 @@ No build step, no dependencies, no framework. Flat files served as-is.
 ```
 index.html           home page: markup, copy and the brief
 services.html        services page: markup, copy and the menu console
+toolbox.html         the toolbox: ideas and methods, one folded row each
+artifacts.html       About, and the published guides and tools
 404.html             not-found page, served by GitHub Pages for missing paths
 design/tokens.css    design system tokens and type classes
 design/components.css  st flavor roles, buttons, ChannelStrip
@@ -120,7 +142,7 @@ styles.css           page layout only, no colours or fonts
 site.js              theme switch, screenshot viewer,
                      menu console, the brief, WebMCP tools
 llms.txt             plain summary of the site for AI tools
-sitemap.xml          the two pages, for search consoles
+sitemap.xml          home, menu and About, for search consoles
 LICENSE              MIT, scoped to styles.css and site.js only
 assets/pavilion.jpg  the phone shot as a fallback and search image (1200x1200, 370 KB)
 assets/pavilion-1200.webp the cover on phones (1200x1200, 284 KB)
@@ -160,9 +182,9 @@ Licensing is split by file.
 | | |
 |---|---|
 | `styles.css`, `site.js` | **MIT License.** See [LICENSE](LICENSE). Reuse freely. |
-| `index.html`, `services.html`, `404.html`, `llms.txt` | All rights reserved, Paolo Bonaccorsi. |
+| `index.html`, `services.html`, `toolbox.html`, `artifacts.html`, `404.html`, `llms.txt` | All rights reserved, Paolo Bonaccorsi. |
 | `assets/pavilion.jpg`, `assets/pavilion-1200.webp`, `assets/pavilion-2000.webp` | All rights reserved, Paolo Bonaccorsi. |
-| The menu icons (the sprite at the top of `services.html`) | ISC License, Lucide Icons and Contributors. Notice in [LICENSE](LICENSE). |
+| The menu and toolbox icons (the sprites at the top of `services.html` and `toolbox.html`) | ISC License, Lucide Icons and Contributors. Notice in [LICENSE](LICENSE). |
 
 `index.html` and `services.html` stay reserved even though they link to the two
 MIT files. They are markup interleaved with copy, and the two are not cleanly

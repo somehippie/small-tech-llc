@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en" class="toolbox-found">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small Tech LLC: Toolbox</title>
+<meta name="description" content="The ideas and methods Paolo Bonaccorsi lives and works by, from ikigai and Rick Rubin to housing, transportation, kanban, the Laws of UX and running lean.">
+<meta name="theme-color" content="#e4e6e3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141618" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Small Tech LLC: Toolbox">
+<meta property="og:description" content="The ideas and methods I live and work by.">
+<meta property="og:url" content="https://somehippie.github.io/small-tech-llc/toolbox.html">
+<meta property="og:image" content="https://somehippie.github.io/small-tech-llc/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Small Tech LLC mark: a sage-green wave band swelling across a near-black ground">
+<meta property="og:site_name" content="Small Tech LLC">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://somehippie.github.io/small-tech-llc/toolbox.html">
+<link rel="icon" href="favicon.ico?v=3" sizes="any">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design/tokens.css">
+<link rel="stylesheet" href="design/components.css">
+<link rel="stylesheet" href="styles.css">
+<script>
+/* Marks that scripts run, so the interactive parts show from the first paint. Theme: follows the system unless the visitor chose one here. Toolbox: finding it is remembered in this browser, so its link joins the top bar, and the first visit gets a greeting. Runs before paint to avoid a flash. */
+(function(){var r=document.documentElement;r.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){r.setAttribute('data-theme',t);}if(!localStorage.getItem('toolbox')){localStorage.setItem('toolbox','found');r.classList.add('toolbox-new');}}catch(e){}})();
+</script>
+</head>
+<body data-flavor="st">
+<svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <!-- The toolbox icons: Lucide (https://lucide.dev), ISC License; see LICENSE -->
+  <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol>
+  <symbol id="i-bus" viewBox="0 0 24 24"><path d="M8 6v6" /> <path d="M15 6v6" /> <path d="M2 12h19.6" /> <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" /> <circle cx="7" cy="18" r="2" /> <path d="M9 18h5" /> <circle cx="16" cy="18" r="2" /></symbol>
+  <symbol id="i-flower" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /> <path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5" /> <path d="M12 7.5V9" /> <path d="M7.5 12H9" /> <path d="M16.5 12H15" /> <path d="M12 16.5V15" /> <path d="m8 8 1.88 1.88" /> <path d="M14.12 9.88 16 8" /> <path d="m8 16 1.88-1.88" /> <path d="M14.12 14.12 16 16" /></symbol>
+  <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" /></symbol>
+  <symbol id="i-key-round" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></symbol>
+  <symbol id="i-mouse-pointer-click" viewBox="0 0 24 24"><path d="M14 4.1 12 6" /> <path d="m5.1 8-2.9-.8" /> <path d="m6 12-1.9 2" /> <path d="M7.2 2.2 8 5.1" /> <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" /></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></symbol>
+  <symbol id="i-piggy-bank" viewBox="0 0 24 24"><path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z" /> <path d="M16 10h.01" /> <path d="M2 8v1a2 2 0 0 0 2 2h1" /></symbol>
+  <symbol id="i-square-kanban" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M8 7v7" /> <path d="M12 7v4" /> <path d="M16 7v9" /></symbol>
+</svg>
+<a class="skip-link st-label" href="#top">Skip to content</a>
+
+<header class="wrap">
+  <div class="masthead">
+    <a class="wordmark st-h3" href="index.html"><img src="favicon.svg" alt="">Small Tech LLC</a>
+    <nav class="top st-label" aria-label="Primary">
+      <a href="services.html">Menu</a>
+      <a class="nav-toolbox" href="toolbox.html" aria-current="page">Toolbox</a>
+      <a href="artifacts.html">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="toolbox-page">
+  <div class="wrap">
+
+  <section class="page-intro menu-intro">
+    <h1 class="st-display"><span class="first-find">You found my toolbox.</span><span class="again">My toolbox.</span></h1>
+    <p class="lede st-body soft">The ideas and methods I live and work by. <span class="first-find">From now on, it's in the bar at the top.</span><span class="again">I'll write more about each one over time.</span></p>
+  </section>
+
+  <section class="situation" aria-label="The tools">
+    <div class="services">
+        <details class="service" id="tool-ikigai">
+          <summary class="service-head">
+            <svg class="service-icon" aria-hidden="true" focusable="false"><use href="#i-flower"></use></svg>
+            <h2 class="st-h3">Ikigai, nagomi, kintsugi and wabi-sabi</h2>
+            <span class="service-sum st-body">Four Japanese ideas about purpose, balance and imperfection.</span>
+          </summary>
+          <div class="service-body">
+            <dl class="tool-parts st-body">
+              <div>
+                <dt>Ikigai</dt>
+                <dd>Your reasons to get up in the morning, big or small.</dd>
+              </div>
+              <div>
+                <dt>Nagomi</dt>
+                <dd>Feeling at ease because the parts of your life are in balance, the hard ones included.</dd>
+              </div>
+              <div>
+                <dt>Kintsugi</dt>
+                <dd>Mending broken pottery with lacquer and gold. The cracks stay visible and become part of the piece.</dd>
+              </div>
+              <div>
+                <dt>Wabi-sabi</dt>
+                <dd>Seeing the beauty in things that are simple, aging or imperfect.</dd>
+              </div>
+            </dl>
+          </div>
+        </details>
+        <details class="service" id="tool-rick-rubin">
+          <summary class="service-head">
+            <svg class="service-icon" aria-hidden="true" focusable="false"><use href="#i-headphones"></use></svg>
+            <h2 class="st-h3">Rick Rubin on art, hobbies and life</h2>
+            <span class="service-sum st-body">Ideas from the music producer's book, The Creative Act.</span>
+          </summary>
+          <div class="service-body">
+            <dl class="tool-parts st-body">
+              <div>
+                <dt>Art</dt>
+                <dd>Make the work you believe in first, and think about the audience last.</dd>
+              </div>
+              <div>
+                <dt>Hobbies</dt>
+                <dd>Stay a beginner. Not knowing the rules helps you see new options.</dd>
+              </div>
+              <div>
+                <dt>Life</dt>
+                <dd>Everyone is creative. It shows in how you live and what you notice, not only in what you make.</dd>
+              </div>
+            </dl>
+          </div>
+        </details>
+        <details class="service" id="tool-housing">
+          <summary class="service-head">
+            <svg class="service-icon" aria-hidden="true" focusable="false"><use href="#i-key-round"></use></svg>
+            <h2 class="st-h3">Housing: renting, owning, hacking or homesteading</h2>
+            <span class="service-sum st-body">Four ways to have a home, each with its own trade-offs.</span>
+          </summary>
+          <div class="service-body">
+            <dl class="tool-parts st-body">
+              <div>
+                <dt>Renting</dt>
+                <dd>You can move when the lease is up, and the landlord handles repairs. The rent doesn't go toward owning anything.</dd>
+              </div>
+              <div>
+                <dt>Owning</dt>
+                <dd>Part of each payment goes toward owning the home. Repairs, taxes and insurance are on you.</dd>
+              </div>
+              <div>
+                <dt>House hacking</dt>
+                <dd>You live in one part of the home and rent out the rest, so the rent helps pay the mortgage.</dd>
+              </div>
+              <div>
+                <dt>Homesteading</dt>
+                <dd>You live on land that covers some of what you need, like food, water and power.</dd>
+              </div>
+            </dl>
+          </div>
+        </details>
+        <details class="service" id="tool-business-as-art">
+          <summary class="service-head">
+            <svg class="service-icon" aria-hidden="true" focusable="false"><use href="#i-palette"></use></svg>
+            <h2 class="st-h3">Business as art and civic service</h2>
+            <span class="service-sum st-body">A business can also be an economic engine for social change.</span>
+          </summary>
+          <div class="service-body">
+            <dl class="tool-parts st-body">
+              <div>
+                <dt>Art</dt>
+                <dd>How a business looks, works and treats people is a creative choice.</dd>
+              </div>
+              <div>
+                <dt>Civic service</dt>
+                <dd>A business can take care of something its community needs.</dd>
+              </div>
+              <div>
+                <dt>Social change</dt>
+                <dd>The jobs and money a business brings in can pay for change.</dd>
+              </div>
+            </dl>
+          </div>
+        </details>
+        <details class="service" id="tool-life-tree">
+          <summary class="service-head">
+            <svg class="service-icon" aria-hidden="true" focusable="false"><use href="#i-square-kanban"></use></svg>
+            <h2 class="st-h3">Kanban and the life tree</h2>
+            <span class="service-sum st-body">One place for every task, thought and idea, so I can see what matters now.</span>
+          </summary>
+          <div class="service-body">
+            <dl class="tool-parts st-body">
+              <div>
+                <dt>Kanban</dt>
+                <dd>Put every task on a board where you can see it, and only work on a few at a time. The method comes from Toyota.</dd>
+              </div>
+              <div>
+                <dt>Life tree</dt>
+                <dd>Use the same idea for your whole life. Every task, thought and idea gets a branch.
+                <ul class="tree">
+                  <li>Life maintenance
+                    <ul>
+                      <li>Home</li>
+                      <li>Health</li>
+                      <li>Bills</li>
+                    </ul>
+                  </li>
+                  <li>Mental maintenance
+                    <ul>
+                      <li>Fun</li>
+                      <li>Hobbies</li>
+                      <li>Projects</li>
+                      <li>Work/life balance</li>
+                    </ul>
+                  </li>
+                </ul>
+              </dd>
+              </div>
+              <div>
+                <dt>Automated or manual</dt>
+                <dd>For anything on the tree, decide what can run by itself and what needs you.</dd>
+              </div>
+              <div>
+                <dt>Why a tree</dt>
+                <dd>It's easy to see, change and archive, so you can focus on what matters now and how it relates to everything else.</dd>
+              </div>
+            </dl>
+          </div>
+        </details>
+        <details class="service" id="tool-laws-of-ux">
+          <summary class="service-head">
+            <svg class="service-icon" aria-hidden="true" focusable="false"><use href="#i-mouse-pointer-click"></use></svg>
+            <h2 class="st-h3">Laws of UX</h2>
+            <span class="service-sum st-body">Rules of thumb for design, based on how people think.</span>
+          </summary>
+          <div class="service-body">
+            <dl class="tool-parts st-body">
+              <div>
+                <dt>Jakob's law</dt>
+                <dd>People expect your site to work like the other sites they use.</dd>
+              </div>
+              <div>
+                <dt>Hick's law</dt>
+                <dd>The more choices you offer, the longer it takes to pick one.</dd>
+              </div>
+              <div>
+                <dt>Fitts's law</dt>
+                <dd>Buttons that are bigger and closer are quicker to tap.</dd>
+              </div>
+            </dl>
+            <p class="st-body service-desc">Jon Yablonski collects them at <a href="https://lawsofux.com/" target="_blank" rel="noopener">lawsofux.com</a>.</p>
+          </div>
+        </details>
+        <details class="service" id="tool-running-lean">
+          <summary class="service-head">
+            <svg class="service-icon" aria-hidden="true" focusable="false"><use href="#i-piggy-bank"></use></svg>
+            <h2 class="st-h3">Running lean and living below your means</h2>
+            <span class="service-sum st-body">Spend less, be happy with it, and still be valuable to the world.</span>
+          </summary>
+          <div class="service-body">
+            <dl class="tool-parts st-body">
+              <div>
+                <dt>Running lean</dt>
+                <dd>Keep what's useful and cut the waste. Lean comes from how Toyota runs its factories, and so does kanban.</dd>
+              </div>
+              <div>
+                <dt>Living below your means</dt>
+                <dd>Spend less than you make, and be happy with that. The movement is called voluntary simplicity, a name Richard Gregg came up with in 1936.</dd>
+              </div>
+              <div>
+                <dt>Being valuable to others</dt>
+                <dd>Be responsible with money and do work the world can use. Hopefully it also pays for the life you want.</dd>
+              </div>
+            </dl>
+          </div>
+        </details>
+        <details class="service" id="tool-transportation">
+          <summary class="service-head">
+            <svg class="service-icon" aria-hidden="true" focusable="false"><use href="#i-bus"></use></svg>
+            <h2 class="st-h3">Transportation: riding, driving, renting or sharing</h2>
+            <span class="service-sum st-body">Every option I compare, from the bus to a toy hauler.</span>
+          </summary>
+          <div class="service-body">
+            <dl class="tool-parts st-body">
+              <div>
+                <dt>Transit and two wheels</dt>
+                <dd>Public transit, a bicycle, an e-scooter, a moped or a motorcycle.</dd>
+              </div>
+              <div>
+                <dt>Cars</dt>
+                <dd>A small car or a road trip car.</dd>
+              </div>
+              <div>
+                <dt>Help with the driving</dt>
+                <dd>Cruise control that keeps its distance and helps steer, like Subaru EyeSight, or any car with full self-driving (FSD), which you still have to supervise.</dd>
+              </div>
+              <div>
+                <dt>Trucks and campers</dt>
+                <dd>A gas or electric truck, a diesel truck, van or RV, or a camper, fifth wheel or toy hauler.</dd>
+              </div>
+              <div>
+                <dt>Rides</dt>
+                <dd>Uber, Lyft, robotaxis like Waymo and Tesla's Cybercab, and whatever new ride service comes along.</dd>
+              </div>
+              <div>
+                <dt>Renting, leasing and sharing</dt>
+                <dd>Rentals, business leases and car sharing.</dd>
+              </div>
+            </dl>
+          </div>
+        </details>
+        <details class="service" id="tool-kaizen">
+          <summary class="service-head">
+            <svg class="service-icon" aria-hidden="true" focusable="false"><use href="#i-book-open"></use></svg>
+            <h2 class="st-h3">Kaizen and learning every day</h2>
+            <span class="service-sum st-body">A little each day builds up, like compound interest.</span>
+          </summary>
+          <div class="service-body">
+            <dl class="tool-parts st-body">
+              <div>
+                <dt>Kaizen</dt>
+                <dd>Make small improvements all the time. It's Japanese for change for the better, and Toyota is known for it.</dd>
+              </div>
+              <div>
+                <dt>Daily learning</dt>
+                <dd>Learn something every day. What you already know makes the next thing easier to learn.</dd>
+              </div>
+              <div>
+                <dt>Polymath habits</dt>
+                <dd>Keep more than one subject going, and let them feed each other. Scientists who win a Nobel Prize are more likely than other scientists to have arts and crafts hobbies.</dd>
+              </div>
+              <div>
+                <dt>Many arts</dt>
+                <dd>Work across several arts and ideas, the way Rick Rubin has produced hip-hop, metal and country. It stretches your creative reach.</dd>
+              </div>
+            </dl>
+          </div>
+        </details>
+    </div>
+  </section>
+
+  </div>
+
+  <section id="contact" class="field-sky" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="section-grid">
+        <h2 class="st-h2" id="contact-title">Start a conversation</h2>
+        <div class="contact-body">
+          <p class="st-body">The first call is free. Three taps, and I'll draft your first message.</p>
+          <div class="contact-actions">
+            <a class="btn btn-primary contact-book" data-contact="book" href="" hidden>Book a free call</a>
+            <a class="btn btn-secondary contact-call" data-contact="call" href="" hidden>Call or text</a>
+            <a class="btn btn-primary contact-start" href="index.html#contact">Set up a free call</a>
+          </div>
+          <p class="contact-direct st-small">Or reach me directly: <a class="contact-email" href="mailto:pbonaccorsi@gmail.com">pbonaccorsi@gmail.com</a> or <a class="contact-ig" href="https://ig.me/m/somehippie">an Instagram message</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div class="footer">
+    <div class="fmark st-label"><img src="favicon.svg" alt="">Small Tech LLC</div>
+    <div class="st-small">California LLC, B20250439627, formed 2026</div>
+    <div class="st-small">&copy; 2026 Paolo Bonaccorsi &middot; <a href="llms.txt">llms.txt</a></div>
+    <button type="button" class="theme-toggle st-small">Dark theme</button>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

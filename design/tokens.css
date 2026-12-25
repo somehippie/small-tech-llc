@@ -89,9 +89,22 @@
   :root:not([data-theme="light"]) { --st-sky: #16283d; --st-on-sky: #e6e8e6; --st-sky-soft: #b3c2d3; --st-sky-rule: #34506f; --st-sky-2: #1c3350; }
 }
 :root[data-theme="dark"] { --st-sky: #16283d; --st-on-sky: #e6e8e6; --st-sky-soft: #b3c2d3; --st-sky-rule: #34506f; --st-sky-2: #1c3350; }
+/* the light paper tone, held steady in both themes for a mark on the photo */
+:root { --st-on-photo: #e4e6e3; }
 .st-word { font-family: var(--font-archivo); font-size: 64px; line-height: 1.0; font-weight: 800; letter-spacing: -0.02em; }
 .st-statement { font-family: var(--font-archivo); font-size: 48px; line-height: 1.1; font-weight: 700; letter-spacing: -0.01em; }
-@media (max-width: 720px) {
+/* the three words sit side by side from 721px, and at 64px "Decide" doesn't fit a tablet's third */
+@media (max-width: 980px) {
   .st-word { font-size: 44px; }
+}
+@media (max-width: 720px) {
   .st-statement { font-size: 27px; line-height: 1.15; }
+}
+/* paper: each text style steps down to the next size in the scale, so a printed page holds more */
+@media print {
+  .st-display, .st-statement { font-size: 33px; line-height: 1.1; }
+  .st-word { font-size: 33px; }
+  .st-h2, .st-display .lead-in { font-size: 21px; line-height: 1.25; }
+  .st-h3 { font-size: 17px; line-height: 1.3; }
+  .st-body { font-size: 14px; line-height: 1.45; }
 }

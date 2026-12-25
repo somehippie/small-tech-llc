@@ -5,8 +5,8 @@ The MIT License below applies ONLY to the following files in this repository:
     styles.css
     site.js
 
-It does NOT apply to index.html or services.html, to the text and copy
-contained in them, or to any file under assets/, including assets/pavilion.jpg.
+It does NOT apply to index.html, services.html or toolbox.html, to the text and
+copy contained in them, or to any file under assets/, including assets/pavilion.jpg.
 Those are all rights reserved. See the Rights section of README.md.
 
 --------------------------------------------------------------------------------
@@ -37,8 +37,8 @@ SOFTWARE.
 
 THIRD-PARTY: THE MENU ICONS
 
-The icon shapes in the sprite at the top of services.html (the <symbol> elements)
-come from Lucide (https://lucide.dev) and are used under its ISC License. The
+The icon shapes in the sprites at the top of services.html and toolbox.html (the
+<symbol> elements) come from Lucide (https://lucide.dev) and are used under its ISC License. The
 all-rights-reserved note above does not cover them.
 
 ISC License

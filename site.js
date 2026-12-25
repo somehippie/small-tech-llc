@@ -128,15 +128,20 @@
   tiles.forEach(function(t){
     var sum = target(t) && target(t).querySelector('.service-sum');
     if (sum) { sum.id = 'about-' + target(t).id; t.setAttribute('aria-describedby', sum.id); }
-    // the same icon twice in a row leaves the address as it was, so opening can't wait for hashchange
-    t.addEventListener('click', function(){ openTarget(target(t)); });
     t.addEventListener('mouseenter', read);
     t.addEventListener('focus', read);
   });
 
-  // Arriving at a service opens it; arriving at a situation with a single service opens that one.
-  function openTarget(el){
-    if (!el || !el.matches) el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  apply();
+})();
+
+(function(){
+  // Folded write-ups, the menu's services and the toolbox's tools: a link to one opens it, and a link to a situation
+  // with a single service opens that one.
+  var folds = Array.prototype.slice.call(document.querySelectorAll('details.service'));
+  if (!folds.length) return;
+  function open(id){
+    var el = id && document.getElementById(id);
     if (!el) return;
     if (el.matches('details.service')) el.open = true;
     else if (el.hasAttribute('data-menu-section')) {
@@ -144,21 +149,48 @@
       if (list.length === 1) list[0].open = true;
     }
   }
-  window.addEventListener('hashchange', openTarget);
+  function arrive(){ open(decodeURIComponent(location.hash.slice(1))); }
+  // the same link twice in a row leaves the address as it was, so opening can't wait for hashchange
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[href^="#"]');
+    if (a) open(a.getAttribute('href').slice(1));
+  });
+  window.addEventListener('hashchange', arrive);
+  arrive();
 
-  // Paper shows every write-up: folded services open for printing and fold again after.
+  // On paper the toolbox shows every tool, so folded ones open for printing and fold again after. The menu prints as one
+  // sheet of titles and lines instead (styles.css), so its rows stay as they are.
   var foldedForPrint = [];
   window.addEventListener('beforeprint', function(){
-    foldedForPrint = services.filter(function(s){ return !s.open; });
-    foldedForPrint.forEach(function(s){ s.open = true; });
+    foldedForPrint = folds.filter(function(f){ return !f.open && !f.hasAttribute('data-practice'); });
+    foldedForPrint.forEach(function(f){ f.open = true; });
   });
   window.addEventListener('afterprint', function(){
-    foldedForPrint.forEach(function(s){ s.open = false; });
+    foldedForPrint.forEach(function(f){ f.open = false; });
     foldedForPrint = [];
   });
+})();
 
-  apply();
-  openTarget();
+(function(){
+  // The toolbox is an easter egg: an opening in the Orb on the home page, and an unnamed icon at the end of the menu.
+  // Finding it is remembered in this browser, and its link joins the top bar (each page's head script, styles.css).
+  // Going back to a page the browser kept in memory skips the head script, so check again here.
+  window.addEventListener('pageshow', function(){
+    try { if (localStorage.getItem('toolbox')) document.documentElement.classList.add('toolbox-found'); } catch (e) {}
+  });
+  var egg = document.querySelector('.egg');
+  if (!egg) return;
+  // A finger can't hover: the first tap shows what's in the opening and the second opens it, so a stray tap goes nowhere.
+  var touch = false;
+  document.addEventListener('pointerdown', function(e){
+    touch = e.pointerType === 'touch';
+    if (!egg.contains(e.target)) egg.classList.remove('seen');
+  });
+  egg.addEventListener('click', function(e){
+    if (!touch || egg.classList.contains('seen')) return;
+    e.preventDefault();
+    egg.classList.add('seen');
+  });
 })();
 
 // The services, by id: what the three taps, the agent tools and the menu's "Ask about this" links share.
