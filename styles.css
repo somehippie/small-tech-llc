@@ -56,8 +56,8 @@ main:has(> .field-sky:last-child) + footer .footer { border-top: 0; }
 .cover-photo picture { display: block; width: 100%; height: 100%; }
 .cover-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
 .cover-photo figcaption { display: none; color: var(--ink-faint); }
-/* the easter egg: one opening in the Orb is an egg of clear sky, with the toolbox in it. It shows under a mouse or the
-   keyboard's focus; on a touch screen the first tap shows it and the second opens it. Placed by the photo's own crop. */
+/* the easter egg: one opening in the Orb is an egg of clear sky, with the toolbox in it. It's faint, enough to say
+   there's something to touch, and solid under a mouse, a finger or the keyboard's focus. Placed by the photo's own crop. */
 .cover-photo { container-type: inline-size; }
 .egg {
   position: absolute; left: 57.6%; width: 15.4%; top: 40.4%; top: calc((100% - 100cqw) * 0.42 + 40.4cqw); height: 24.6cqw;
@@ -65,8 +65,8 @@ main:has(> .field-sky:last-child) + footer .footer { border-top: 0; }
 }
 [data-flavor] .egg, [data-flavor] .egg:hover { color: var(--st-on-photo); }
 [data-flavor] .egg:focus-visible { outline-color: var(--st-on-photo); outline-offset: -3px; }
-.egg svg { width: 46%; height: auto; opacity: 0; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.egg.seen svg, .egg:focus-visible svg { opacity: 1; }
+.egg svg { width: 46%; height: auto; opacity: 0.45; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.egg:active svg, .egg:focus-visible svg { opacity: 1; }
 @media (hover: hover) { .egg:hover svg { opacity: 1; } }
 /* the words start under the photo on every screen, so nothing cuts into it */
 .cover-plate { padding: var(--space-6) var(--space-4) 0; }
@@ -205,11 +205,16 @@ details.service > summary:hover .service-icon, details.service[open] > summary .
 .network-list dt { position: relative; }
 .network-icon { left: calc(-1 * (var(--space-6) + var(--space-3))); top: 50%; transform: translateY(-50%); }
 .icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
-/* the menu's easter egg: one more icon under the network's, in the same column, with no name on it. It opens the toolbox */
-.end-mark { margin: var(--space-2) 0 0 calc(-1 * var(--space-2)); }
-[data-flavor] .end-mark a { display: inline-flex; padding: var(--space-2); color: var(--ink-faint); }
-[data-flavor] .end-mark a:hover { color: var(--ink); }
-.end-mark svg { width: var(--space-6); height: var(--space-6); fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+/* the toolbox's other ways in, beside "See the full menu" on the home page and under the network at the end of the
+   menu: its icon with no name, in a thin outline like a small button, so it looks touchable without saying what it is */
+.menu-way { display: flex; align-items: center; gap: var(--space-4); }
+.end-mark { margin: var(--space-4) 0 0; }
+[data-flavor] .toolbox-key {
+  display: inline-grid; place-items: center; width: calc(var(--space-12) - var(--space-1)); height: calc(var(--space-12) - var(--space-1));
+  color: var(--ink-soft); border: 1px solid var(--rule); border-radius: var(--radius-sm);
+}
+[data-flavor] .toolbox-key:hover { color: var(--ink); border-color: var(--ink-faint); }
+.toolbox-key svg { width: var(--space-6); height: var(--space-6); fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 /* what kind of business this is, before the list of what it does */
 .menu-summary { display: flex; flex-direction: column; gap: var(--space-3); }
 .menu-summary p { max-width: 52ch; text-wrap: pretty; }
@@ -445,7 +450,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .paper-only { display: none; }
 @media print {
   @page { margin: 0.5in; }
-  .skip-link, nav.top, .theme-toggle, .menu-console, .ask, .hero-cta, .taps, .artifact-foot, .contact-actions, .contact-body > .more-link, .lightbox, .egg, .end-mark { display: none !important; }
+  .skip-link, nav.top, .theme-toggle, .menu-console, .ask, .hero-cta, .taps, .artifact-foot, .contact-actions, .contact-body > .more-link, .lightbox, .egg, .toolbox-key { display: none !important; }
   .field-sky { background: none; }
   details.service > summary::after { display: none; }
   .wrap { max-width: none; padding-inline: 0; }

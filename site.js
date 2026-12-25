@@ -172,24 +172,11 @@
 })();
 
 (function(){
-  // The toolbox is an easter egg: an opening in the Orb on the home page, and an unnamed icon at the end of the menu.
+  // The toolbox is an easter egg: an opening in the Orb, and an unnamed icon by the home page's menu link and at the menu's end.
   // Finding it is remembered in this browser, and its link joins the top bar (each page's head script, styles.css).
   // Going back to a page the browser kept in memory skips the head script, so check again here.
   window.addEventListener('pageshow', function(){
     try { if (localStorage.getItem('toolbox')) document.documentElement.classList.add('toolbox-found'); } catch (e) {}
-  });
-  var egg = document.querySelector('.egg');
-  if (!egg) return;
-  // A finger can't hover: the first tap shows what's in the opening and the second opens it, so a stray tap goes nowhere.
-  var touch = false;
-  document.addEventListener('pointerdown', function(e){
-    touch = e.pointerType === 'touch';
-    if (!egg.contains(e.target)) egg.classList.remove('seen');
-  });
-  egg.addEventListener('click', function(e){
-    if (!touch || egg.classList.contains('seen')) return;
-    e.preventDefault();
-    egg.classList.add('seen');
   });
 })();
 

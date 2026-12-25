@@ -58,10 +58,10 @@ and opens to its parts, each a name and a sentence (`.tool-parts`). The life tre
 drawn as a tree with plain rules (`.tree`). Entries are short on purpose; he plans to
 write more about each, maybe as case studies or small articles.
 
-The toolbox is an easter egg for now, with two ways in: the egg-shaped opening in the
-Orb on the home page (`.egg`; a mouse or the keyboard shows the toolbox in it, on a
-touch screen the first tap shows it and the second opens it), and an icon with no name
-under the Network at the end of the menu (`.end-mark`). Finding it sets `toolbox` in
+The toolbox is an easter egg for now, with three ways in: the egg-shaped opening in the
+Orb on the home page (`.egg`, a faint toolbox that turns solid when touched), and its
+icon with no name in a thin outline (`.toolbox-key`), beside "See the full menu" on the
+home page and under the Network at the end of the menu. Finding it sets `toolbox` in
 `localStorage`, which adds its link to the top bar in that browser, and the first visit
 is greeted with "You found my toolbox." It stays out of `llms.txt` and `sitemap.xml`
 until Paolo features it.
