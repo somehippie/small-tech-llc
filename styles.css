@@ -56,18 +56,6 @@ main:has(> .field-sky:last-child) + footer .footer { border-top: 0; }
 .cover-photo picture { display: block; width: 100%; height: 100%; }
 .cover-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
 .cover-photo figcaption { display: none; color: var(--ink-faint); }
-/* the easter egg: one opening in the Orb is an egg of clear sky, with the toolbox in it. It's faint, enough to say
-   there's something to touch, and solid under a mouse, a finger or the keyboard's focus. Placed by the photo's own crop. */
-.cover-photo { container-type: inline-size; }
-.egg {
-  position: absolute; left: 57.6%; width: 15.4%; top: 40.4%; top: calc((100% - 100cqw) * 0.42 + 40.4cqw); height: 24.6cqw;
-  display: grid; place-items: center; border-radius: 50% / 60% 60% 40% 40%; color: var(--st-on-photo); -webkit-tap-highlight-color: transparent;
-}
-[data-flavor] .egg, [data-flavor] .egg:hover { color: var(--st-on-photo); }
-[data-flavor] .egg:focus-visible { outline-color: var(--st-on-photo); outline-offset: -3px; }
-.egg svg { width: 46%; height: auto; opacity: 0.45; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.egg:active svg, .egg:focus-visible svg { opacity: 1; }
-@media (hover: hover) { .egg:hover svg { opacity: 1; } }
 /* the words start under the photo on every screen, so nothing cuts into it */
 .cover-plate { padding: var(--space-6) var(--space-4) 0; }
 .cover-plate .byline { margin-bottom: var(--space-3); }
@@ -450,7 +438,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .paper-only { display: none; }
 @media print {
   @page { margin: 0.5in; }
-  .skip-link, nav.top, .theme-toggle, .menu-console, .ask, .hero-cta, .taps, .artifact-foot, .contact-actions, .contact-body > .more-link, .lightbox, .egg, .toolbox-key { display: none !important; }
+  .skip-link, nav.top, .theme-toggle, .menu-console, .ask, .hero-cta, .taps, .artifact-foot, .contact-actions, .contact-body > .more-link, .lightbox, .toolbox-key { display: none !important; }
   .field-sky { background: none; }
   details.service > summary::after { display: none; }
   .wrap { max-width: none; padding-inline: 0; }

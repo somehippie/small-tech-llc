@@ -172,7 +172,7 @@
 })();
 
 (function(){
-  // The toolbox is an easter egg: an opening in the Orb, and an unnamed icon by the home page's menu link and at the menu's end.
+  // The toolbox is an easter egg: an unnamed icon by the home page's menu link and at the menu's end.
   // Finding it is remembered in this browser, and its link joins the top bar (each page's head script, styles.css).
   // Going back to a page the browser kept in memory skips the head script, so check again here.
   window.addEventListener('pageshow', function(){
