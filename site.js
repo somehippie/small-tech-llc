@@ -109,12 +109,24 @@
   if (reset) reset.addEventListener('click', function(){ solo = 'all'; apply(); count.setAttribute('tabindex', '-1'); count.focus(); });
   if (print) print.addEventListener('click', function(){ window.print(); });
 
-  // The index: with a mouse or the keyboard, the line above it shows the summary of the icon in hand. It stays until
-  // the next one, so it can be read and pointed at. Screen readers get the same summary as the link's description.
+  // The index: with a mouse or the keyboard, the line above it shows the summary of the icon in hand, then goes
+  // back to the hint. Screen readers get the same summary as the link's description.
   function target(t){ return document.getElementById(t.getAttribute('href').slice(1)); }
   function summary(el){
     var sum = el.querySelector('.service-sum'), lede = el.querySelector('.lede');
     return sum ? sum.textContent : lede ? lede.textContent.split('. ')[0] + '.' : '';
+  }
+  // the hint holds the toolbox's link, so it comes back once the mouse or the focus has left the icons
+  var hint = readout ? Array.prototype.slice.call(readout.childNodes) : [];
+  var index = panel.querySelector('.menu-index');
+  function rest(){
+    if (!readout || hint[0].parentNode === readout) return;
+    readout.textContent = '';
+    hint.forEach(function(n){ readout.appendChild(n); });
+  }
+  if (index) {
+    index.addEventListener('mouseleave', rest);
+    index.addEventListener('focusout', function(e){ if (!index.contains(e.relatedTarget)) rest(); });
   }
   var wide = window.matchMedia('(hover: hover) and (min-width: 721px)'); // phones keep the hint: a tap goes straight there
   function read(e){
@@ -172,7 +184,7 @@
 })();
 
 (function(){
-  // The toolbox is an easter egg: an unnamed icon by the home page's menu link and at the menu's end.
+  // The toolbox is an easter egg: an unnamed icon by the home page's menu link, and a link in the line over the menu's icons.
   // Finding it is remembered in this browser, and its link joins the top bar (each page's head script, styles.css).
   // Going back to a page the browser kept in memory skips the head script, so check again here.
   window.addEventListener('pageshow', function(){

@@ -193,10 +193,9 @@ details.service > summary:hover .service-icon, details.service[open] > summary .
 .network-list dt { position: relative; }
 .network-icon { left: calc(-1 * (var(--space-6) + var(--space-3))); top: 50%; transform: translateY(-50%); }
 .icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
-/* the toolbox's other ways in, beside "See the full menu" on the home page and under the network at the end of the
-   menu: its icon with no name, in a thin outline like a small button, so it looks touchable without saying what it is */
+/* the way into the toolbox beside "See the full menu" on the home page: its icon with no name, in a thin outline like a
+   small button, so it looks touchable without saying what it is. The menu names it, in the line over its icons */
 .menu-way { display: flex; align-items: center; gap: var(--space-4); }
-.end-mark { margin: var(--space-4) 0 0; }
 [data-flavor] .toolbox-key {
   display: inline-grid; place-items: center; width: calc(var(--space-12) - var(--space-1)); height: calc(var(--space-12) - var(--space-1));
   color: var(--ink-soft); border: 1px solid var(--rule); border-radius: var(--radius-sm);
@@ -210,7 +209,7 @@ details.service > summary:hover .service-icon, details.service[open] > summary .
 .first-find, .toolbox-new .again { display: none; }
 .toolbox-new .first-find { display: inline; }
 .menu-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
-/* the line over the index: a hint, and with a mouse or the keyboard the one-line summary of the icon in hand */
+/* the line over the index: a hint with the toolbox's link, and with a mouse or the keyboard the one-line summary of the icon in hand */
 .menu-readout { max-width: none; color: var(--ink-soft); }
 .menu-count { scroll-margin-top: var(--space-12); }
 .menu-readout b { color: var(--ink); font-weight: 600; }
